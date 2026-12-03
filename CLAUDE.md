@@ -13,5 +13,7 @@
 - Každý vzorec a každá konštanta, ktorú level používa vo výklade, kvíze, príkladoch alebo generátoroch, musí byť na karte Vzorce toho levelu. Značky sú vždy tie z prednášky (napr. τ dĺžková hustota, β odpor prostredia, r\* hmotný stred).
 - Počítacie úlohy majú čísla počítateľné z hlavy, na teste nie je kalkulačka (platí pre Fyziku 1; v Materiáloch v elektrotechnike je kalkulačka povolená).
 - Vysvetlenie každej počítacej úlohy (aj generovanej) je postup po krokoch: ktorá karta zo Vzorcov, prevody jednotiek, dosadenie s číslami, výsledok.
+- Každá počítacia úloha je označená `kalk(true, …)` (S kalkulačkou) alebo `kalk(false, …)` (Bez kalkulačky, čísla z hlavy) a každý level s výpočtami má oba druhy celých príkladov.
+- Počítacie úlohy v kvíze sú rovnakého typu ako príklady zo zadaní predmetu (cvičenia, riešené príklady z prednášok), len s inými číslami alebo funkciami.
 - Nový predmet a každú várku materiálov over cez `/deep-research` a skill `fact-check`. Študentove materiály majú prednosť pri značení a rozsahu.
 - O študentovi píš ako o „študentovi“, nie menom.

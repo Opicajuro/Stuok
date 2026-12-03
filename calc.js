@@ -1,4 +1,4 @@
-/* Vstavaná vedecká kalkulačka, dostupná v každom predmete (tlačidlo vpravo dole).
+/* Vstavaná vedecká kalkulačka, dostupná v každom predmete (tlačidlo vpravo dole); pri úlohe „Bez kalkulačky“ sa schová.
    Výraz sa vyhodnocuje vlastným parserom (bez eval): + − × ÷ ^, zátvorky, čísla s e-notáciou a desatinnou čiarkou,
    funkcie sqrt cbrt ln log exp sin cos tan asin acos atan abs, konštanty pi a e. */
 
@@ -67,7 +67,7 @@ function calcEval(src){
 }
 
 /* panel kalkulačky: tlačidlo vpravo dole a vysúvací panel; žije mimo #app, takže ho prekresľovanie hry nemaže */
-const calcUI = { open: false, hist: [] };
+const calcUI = { open: false, locked: false, hist: [] };
 const calcBtn = document.createElement("button");
 calcBtn.className = "calc-toggle"; calcBtn.type = "button"; calcBtn.textContent = "Kalkulačka"; calcBtn.setAttribute("aria-expanded", "false");
 const calcPanel = document.createElement("section");
@@ -83,9 +83,9 @@ document.body.append(calcBtn, calcPanel);
 const calcIn = calcPanel.querySelector(".calc-in"), calcOut = calcPanel.querySelector(".calc-out"), calcHist = calcPanel.querySelector(".calc-hist");
 
 function calcShow(open){
-  calcUI.open = open; calcPanel.hidden = !open; calcBtn.hidden = open; calcBtn.setAttribute("aria-expanded", String(open));
+  calcUI.open = open; calcPanel.hidden = !open; calcBtn.hidden = open || calcUI.locked; calcBtn.setAttribute("aria-expanded", String(open));
   document.body.classList.toggle("calc-open", open);
-  if (open) calcIn.focus(); else calcBtn.focus();
+  if (open) calcIn.focus(); else if (!calcBtn.hidden) calcBtn.focus();
 }
 function calcShowResult(fn){
   try { calcOut.textContent = "= " + num(fn(), 6); calcOut.classList.remove("err"); }
@@ -120,3 +120,11 @@ calcPanel.addEventListener("click", ev => {
   else if (b.dataset.calc === "eq") calcCommit();
   else if (b.dataset.h) { calcIn.value = calcUI.hist[+b.dataset.h].src; calcPreview(); calcIn.focus(); }
 });
+
+/* úloha označená „Bez kalkulačky“ (data-calc="off" v kvíze) kalkulačku schová, kým je na obrazovke */
+function calcSync(){
+  calcUI.locked = !!document.querySelector('#app [data-calc="off"]');
+  if (calcUI.locked && calcUI.open) calcShow(false);
+  calcBtn.hidden = calcUI.open || calcUI.locked;
+}
+new MutationObserver(calcSync).observe(document.getElementById("app"), { childList: true, subtree: true });

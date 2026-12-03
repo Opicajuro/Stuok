@@ -470,7 +470,8 @@ formulas: [
  { n: "Impulzové vety", f: "ΣF<sub>ext</sub> = dP/dt,  ΣM<sub>ext</sub> = dL/dt", w: "1.: pohyb ťažiska, 2.: rotácia (pevná os: ΣM = Jε)" },
  { n: "Konštanty", f: "g ≈ 9,81 m/s² (v úlohách z hlavy 10 m/s²)", w: "tiaž mg, energia mgh pri valení" },
  { n: "Moment hybnosti bodu", f: "L = r × p = r × mv,  M = dL/dt", w: "jeden hmotný bod" },
- { n: "Hmotnosť a hustota", f: "m = Σm<sub>i</sub> = ∫dm = ∫ρ dV,  ρ = dm/dV", w: "spojité teleso" }
+ { n: "Hmotnosť a hustota", f: "m = Σm<sub>i</sub> = ∫dm = ∫ρ dV,  ρ = dm/dV", w: "spojité teleso" },
+ { n: "Valenie zo svahu", f: "v = √(2gh / (1 + J/(mR²)))", w: "z mgh = ½mv² + ½Jω² a ω = v/R; valec J/(mR²) = ½, guľa 2/5, obruč 1" }
 ],
 explain: { q: "Vysvetli, prečo plný valec, ktorý sa valí z kopca, príde dole pomalšie, než keby z rovnakej výšky bez trenia kĺzal.", keys: ["Potenciálna energia mgh sa mení na kinetickú", "Pri valení sa kinetická energia delí na posuvnú ½mv² a rotačnú ½Jω²", "Podmienka valenia v = ωR zviaže obe časti", "Časť energie ide do rotácie, na posuvný pohyb ostane menej"] },
 quiz: [
@@ -1053,102 +1054,148 @@ Object.assign(PICS, (() => {
 GEN.fy1 = {
  l1: [
   () => { const a = rnd([2, 3, 4]), b = rnd([1, 2, 3, 5]), t = rnd([2, 3]), v = 2 * a * t + b;
-    return hint("Rýchlosť je derivácia polohy: v = dx/dt. Derivuj člen po člene a dosaď čas.", mk(`Poloha je x(t) = ${a}t² + ${b}t (m, s). Aká je rýchlosť v čase t = ${t} s?`, v, "m/s", [a * t + b, a * t * t + b * t, 2 * a * t], `v = dx/dt = ${2 * a}t + ${b}. V čase ${t} s je to ${v} m/s.`)); },
+    return kalk(false, hint("Rýchlosť je derivácia polohy: v = dx/dt. Derivuj člen po člene a dosaď čas.", mk(`Poloha je x(t) = ${a}t² + ${b}t (m, s). Aká je rýchlosť v čase t = ${t} s?`, v, "m/s", [a * t + b, a * t * t + b * t, 2 * a * t], `v = dx/dt = ${2 * a}t + ${b}. V čase ${t} s je to ${v} m/s.`))); },
   () => { const t = rnd([2, 3, 4, 5]), h = 5 * t * t;
-    return hint("Voľný pád: h = ½gt².", mk(`Kameň padá voľným pádom ${t} s (g = 10 m/s²). Akú výšku prepadol?`, h, "m", [10 * t, 10 * t * t, 5 * t], `h = ½gt² = ½·10·${t}² = ${h} m.`)); },
+    return kalk(false, hint("Voľný pád: h = ½gt².", mk(`Kameň padá voľným pádom ${t} s (g = 10 m/s²). Akú výšku prepadol?`, h, "m", [10 * t, 10 * t * t, 5 * t], `h = ½gt² = ½·10·${t}² = ${h} m.`))); },
   () => { const v = rnd([10, 20, 30]), R = rnd([50, 100, 200]), a = v * v / R;
-    return hint("Normálové zrýchlenie: a<sub>n</sub> = v²/R.", mk(`Auto ide zákrutou s polomerom ${R} m stálou rýchlosťou ${v} m/s. Aké je jeho normálové zrýchlenie?`, a, "m/s²", [v / R, 0, 2 * a], `a<sub>n</sub> = v²/R = ${v * v}/${R} = ${num(a)} m/s².`)); },
+    return kalk(false, hint("Normálové zrýchlenie: a<sub>n</sub> = v²/R.", mk(`Auto ide zákrutou s polomerom ${R} m stálou rýchlosťou ${v} m/s. Aké je jeho normálové zrýchlenie?`, a, "m/s²", [v / R, 0, 2 * a], `a<sub>n</sub> = v²/R = ${v * v}/${R} = ${num(a)} m/s².`))); },
   () => { const t = rnd([1, 2, 3]), h = 5 * t * t, v = rnd([4, 6, 8, 12]), D = v * t;
-    return hint("Najprv doba pádu t = √(2h/g), potom dolet D = v·t.", mk(`Guľku vystrelíš vodorovne rýchlosťou ${v} m/s z výšky ${h} m (g = 10 m/s²). Ako ďaleko dopadne?`, D, "m", [v * h / 10, v, h], `Doba pádu t = √(2·${h}/10) = ${t} s, dolet ${v}·${t} = ${D} m.`)); },
+    return kalk(false, hint("Najprv doba pádu t = √(2h/g), potom dolet D = v·t.", mk(`Guľku vystrelíš vodorovne rýchlosťou ${v} m/s z výšky ${h} m (g = 10 m/s²). Ako ďaleko dopadne?`, D, "m", [v * h / 10, v, h], `Doba pádu t = √(2·${h}/10) = ${t} s, dolet ${v}·${t} = ${D} m.`))); },
   () => { const w = rnd([2, 4, 5]), R = rnd([0.2, 0.5, 1.5]), v = w * R;
-    return hint("Rýchlosť bodu na obvode: v = ωR.", mk(`Koleso s polomerom ${num(R)} m sa otáča uhlovou rýchlosťou ${w} rad/s. Aká je rýchlosť bodu na obvode?`, v, "m/s", [w / R, w * w * R, w * R * R], `v = ωR = ${w}·${num(R)} = ${num(v)} m/s.`)); },
+    return kalk(false, hint("Rýchlosť bodu na obvode: v = ωR.", mk(`Koleso s polomerom ${num(R)} m sa otáča uhlovou rýchlosťou ${w} rad/s. Aká je rýchlosť bodu na obvode?`, v, "m/s", [w / R, w * w * R, w * R * R], `v = ωR = ${w}·${num(R)} = ${num(v)} m/s.`))); },
   () => { const v = rnd([10, 20, 30]), a = rnd([2, 4, 5]), s = v * v / (2 * a);
-    return hint("Čas v zadaní nie je. Použi v² = v₀² − 2as a koncovú rýchlosť 0.", mk(`Auto brzdí z rýchlosti ${v} m/s so stálym spomalením ${a} m/s². Aká je brzdná dráha?`, s, "m", [v * v / a, v / a, v / (2 * a)], `Z v² = v₀² − 2as: s = v₀²/(2a) = ${v * v}/${2 * a} = ${num(s)} m.`)); }
+    return kalk(false, hint("Čas v zadaní nie je. Použi v² = v₀² − 2as a koncovú rýchlosť 0.", mk(`Auto brzdí z rýchlosti ${v} m/s so stálym spomalením ${a} m/s². Aká je brzdná dráha?`, s, "m", [v * v / a, v / a, v / (2 * a)], `Z v² = v₀² − 2as: s = v₀²/(2a) = ${v * v}/${2 * a} = ${num(s)} m.`))); },
+  () => { const v0 = rnd([18.5, 23.5, 27.2, 31.4]), al = rnd([25, 37, 42, 53]), g = 9.81, ar = al * Math.PI / 180, vx = v0 * Math.cos(ar), vy = v0 * Math.sin(ar), T = 2 * vy / g, D = vx * T;
+    return kalk(true, hint("Rozlož v₀ na v₀cos α a v₀sin α; doba letu T = 2v₀sin α/g, dolet D = v₀cos α·T = v₀²sin 2α/g.", mk(`Loptu vykopneš rýchlosťou ${num(v0)} m/s pod uhlom ${al}° nad vodorovnou rovinou (g = 9,81 m/s², odpor vzduchu zanedbaj). Ako ďaleko dopadne na rovnakú výšku?`, D, "m", [v0 * v0 / g, vx * vy / g, D * 2], kroky(
+      "Karty: <b>Šikmý vrh – výška a doba letu</b> a <b>Šikmý vrh – dolet</b>. Vodorovne je pohyb rovnomerný, zvislo ako vrh nahor.",
+      `Rozklad rýchlosti: v₀cos α = ${num(v0)} · cos ${al}° = ${num(vx)} m/s; v₀sin α = ${num(v0)} · sin ${al}° = ${num(vy)} m/s.`,
+      `Doba letu: T = 2v₀sin α/g = 2 · ${num(vy)} / 9,81 = ${num(T)} s.`,
+      `Dolet: D = v₀cos α · T = ${num(vx)} · ${num(T)} = ${num(D)} m.`,
+      `Kontrola vzorcom: D = v₀²·sin 2α/g = ${num(v0)}² · sin ${2 * al}° / 9,81 = ${num(v0 * v0 * Math.sin(2 * ar) / g)} m. Kalkulačka v hre počíta v radiánoch: píš sin(${al}*pi/180).`)))); }
  ],
  l2: [
   () => { const m = rnd([2, 4, 5]), F = rnd([10, 20, 30]), a = F / m;
-    return hint("Druhý Newtonov zákon: a = F/m.", mk(`Na teleso s hmotnosťou ${m} kg pôsobí výsledná sila ${F} N. Aké má zrýchlenie?`, a, "m/s²", [F * m, m / F, F / (2 * m)], `a = F/m = ${F}/${m} = ${num(a)} m/s².`)); },
+    return kalk(false, hint("Druhý Newtonov zákon: a = F/m.", mk(`Na teleso s hmotnosťou ${m} kg pôsobí výsledná sila ${F} N. Aké má zrýchlenie?`, a, "m/s²", [F * m, m / F, F / (2 * m)], `a = F/m = ${F}/${m} = ${num(a)} m/s².`))); },
   () => { const m = rnd([50, 60, 80]), a = rnd([1, 2, 3]), N = m * (10 + a);
-    return hint("Váha ukazuje normálovú silu. Pri zrýchlení nahor N = m(g + a).", mk(`Človek s hmotnosťou ${m} kg stojí na váhe vo výťahu, ktorý zrýchľuje nahor ${a} m/s² (g = 10 m/s²). Akú silu váha ukáže?`, N, "N", [m * (10 - a), m * 10, m * a], `N = m(g + a) = ${m}·${10 + a} = ${N} N.`)); },
+    return kalk(false, hint("Váha ukazuje normálovú silu. Pri zrýchlení nahor N = m(g + a).", mk(`Človek s hmotnosťou ${m} kg stojí na váhe vo výťahu, ktorý zrýchľuje nahor ${a} m/s² (g = 10 m/s²). Akú silu váha ukáže?`, N, "N", [m * (10 - a), m * 10, m * a], `N = m(g + a) = ${m}·${10 + a} = ${N} N.`))); },
   () => { const F = rnd([20, 40, 100]), s = rnd([2, 5, 10]), W = F * s / 2;
-    return hint("W = F·s·cos α, cos 60° = 0,5.", mk(`Sila ${F} N pôsobí pod uhlom 60° k smeru pohybu na dráhe ${s} m. Akú prácu vykoná?`, W, "J", [F * s, F * s * 0.866, 0], `W = F·s·cos 60° = ${F}·${s}·0,5 = ${W} J.`)); },
+    return kalk(false, hint("W = F·s·cos α, cos 60° = 0,5.", mk(`Sila ${F} N pôsobí pod uhlom 60° k smeru pohybu na dráhe ${s} m. Akú prácu vykoná?`, W, "J", [F * s, F * s * 0.866, 0], `W = F·s·cos 60° = ${F}·${s}·0,5 = ${W} J.`))); },
   () => { const m = rnd([2, 4, 10]), v = rnd([3, 5, 10]), E = m * v * v / 2;
-    return hint("E<sub>k</sub> = ½mv².", mk(`Aká je kinetická energia telesa s hmotnosťou ${m} kg pri rýchlosti ${v} m/s?`, E, "J", [m * v * v, m * v, m * v / 2], `E<sub>k</sub> = ½mv² = ½·${m}·${v * v} = ${E} J.`)); },
+    return kalk(false, hint("E<sub>k</sub> = ½mv².", mk(`Aká je kinetická energia telesa s hmotnosťou ${m} kg pri rýchlosti ${v} m/s?`, E, "J", [m * v * v, m * v, m * v / 2], `E<sub>k</sub> = ½mv² = ½·${m}·${v * v} = ${E} J.`))); },
   () => { const m1 = rnd([2, 3, 4]), v = rnd([6, 12]), m2 = rnd([1, 2]), V = m1 * v / (m1 + m2);
-    return hint("Zachovanie hybnosti: m₁v = (m₁ + m₂)V.", mk(`Vozík ${m1} kg idúci ${v} m/s narazí do stojaceho vozíka ${m2} kg a spoja sa. Aká je spoločná rýchlosť?`, V, "m/s", [v, v / 2, m2 * v / (m1 + m2)], `Hybnosť: ${m1}·${v} = (${m1} + ${m2})·V, teda V = ${num(V)} m/s.`)); },
+    return kalk(false, hint("Zachovanie hybnosti: m₁v = (m₁ + m₂)V.", mk(`Vozík ${m1} kg idúci ${v} m/s narazí do stojaceho vozíka ${m2} kg a spoja sa. Aká je spoločná rýchlosť?`, V, "m/s", [v, v / 2, m2 * v / (m1 + m2)], `Hybnosť: ${m1}·${v} = (${m1} + ${m2})·V, teda V = ${num(V)} m/s.`))); },
   () => { const k = rnd([100, 200, 400]), x = rnd([5, 10, 20]), E = k * x * x / 20000;
-    return hint("E<sub>p</sub> = ½kx². Stlačenie prepočítaj z cm na metre.", mk(`Pružina s tuhosťou ${k} N/m je stlačená o ${x} cm. Aká je jej potenciálna energia?`, E, "J", [2 * E, k * x / 200, k * x / 100], `E<sub>p</sub> = ½kx² = ½·${k}·${num(x / 100)}² = ${num(E)} J.`)); },
+    return kalk(false, hint("E<sub>p</sub> = ½kx². Stlačenie prepočítaj z cm na metre.", mk(`Pružina s tuhosťou ${k} N/m je stlačená o ${x} cm. Aká je jej potenciálna energia?`, E, "J", [2 * E, k * x / 200, k * x / 100], `E<sub>p</sub> = ½kx² = ½·${k}·${num(x / 100)}² = ${num(E)} J.`))); },
   () => { const m = rnd([0.5, 1, 2]), v = rnd([10, 20]), t = rnd([0.01, 0.05, 0.1]), F = m * v / t;
-    return hint("Impulz sily: F = m·Δv/Δt.", mk(`Teleso s hmotnosťou ${num(m)} kg zastaví z rýchlosti ${v} m/s za ${num(t)} s. Aká stredná sila naň pôsobila?`, F, "N", [m * v, m * v * t, m * v / (2 * t)], `F = Δp/Δt = ${num(m * v)}/${num(t)} = ${num(F)} N.`)); }
+    return kalk(false, hint("Impulz sily: F = m·Δv/Δt.", mk(`Teleso s hmotnosťou ${num(m)} kg zastaví z rýchlosti ${v} m/s za ${num(t)} s. Aká stredná sila naň pôsobila?`, F, "N", [m * v, m * v * t, m * v / (2 * t)], `F = Δp/Δt = ${num(m * v)}/${num(t)} = ${num(F)} N.`))); },
+  () => { const al = rnd([20, 25, 30, 35]), f = rnd([0.12, 0.15, 0.2, 0.25]), s = rnd([2.5, 4, 6.5, 8]), g = 9.81, ar = al * Math.PI / 180, a = g * (Math.sin(ar) - f * Math.cos(ar)), v = Math.sqrt(2 * a * s);
+    return kalk(true, hint("a = g(sin α − f cos α); prácou výslednej sily na dráhe s: ½mv² = m·a·s, teda v = √(2as).", mk(`Teleso sa pustí z pokoja na naklonenej rovine so sklonom ${al}° a koeficientom trenia ${num(f)}. Akou rýchlosťou dôjde na koniec dráhy dlhej ${num(s)} m (g = 9,81 m/s²)?`, v, "m/s", [Math.sqrt(2 * g * Math.sin(ar) * s), Math.sqrt(2 * g * s), a * s], kroky(
+      "Karty: <b>Naklonená rovina s trením</b> a <b>Kinetická energia a veta o práci</b> (práca výslednej sily = zmena kinetickej energie).",
+      `Zrýchlenie: a = g(sin α − f cos α) = 9,81 · (sin ${al}° − ${num(f)} · cos ${al}°) = 9,81 · (${num(Math.sin(ar), 4)} − ${num(f * Math.cos(ar), 4)}) = ${num(a)} m/s².`,
+      `Veta o práci: ½mv² = m·a·s, hmotnosť sa vykráti: v = √(2·a·s).`,
+      `v = √(2 · ${num(a)} · ${num(s)}) = √${num(2 * a * s)} = ${num(v)} m/s.`,
+      "Bez trenia by vyšlo viac: trenie berie časť energie.")))); }
  ],
  l3: [
   () => { const F = rnd([10, 20, 50]), d = rnd([0.2, 0.4, 0.5]), M = F * d;
-    return hint("Moment sily: M = F·d.", mk(`Sila ${F} N pôsobí kolmo na rameno dlhé ${num(d)} m. Aký je moment sily?`, M, "N·m", [F / d, F * d * d, F], `M = F·d = ${F}·${num(d)} = ${num(M)} N·m.`)); },
+    return kalk(false, hint("Moment sily: M = F·d.", mk(`Sila ${F} N pôsobí kolmo na rameno dlhé ${num(d)} m. Aký je moment sily?`, M, "N·m", [F / d, F * d * d, F], `M = F·d = ${F}·${num(d)} = ${num(M)} N·m.`))); },
   () => { const m1 = rnd([1, 2]), m2 = rnd([3, 6]), L = rnd([4, 8]), x = m2 * L / (m1 + m2);
-    return hint("Ťažisko: x<sub>T</sub> = (m₁·0 + m₂·L)/(m₁ + m₂).", mk(`Teleso ${m1} kg je v bode x = 0 a teleso ${m2} kg v bode x = ${L} m. Kde je ťažisko?`, x, "m", [L / 2, m1 * L / (m1 + m2), L], `x<sub>T</sub> = (${m1}·0 + ${m2}·${L})/(${m1} + ${m2}) = ${num(x)} m.`)); },
+    return kalk(false, hint("Ťažisko: x<sub>T</sub> = (m₁·0 + m₂·L)/(m₁ + m₂).", mk(`Teleso ${m1} kg je v bode x = 0 a teleso ${m2} kg v bode x = ${L} m. Kde je ťažisko?`, x, "m", [L / 2, m1 * L / (m1 + m2), L], `x<sub>T</sub> = (${m1}·0 + ${m2}·${L})/(${m1} + ${m2}) = ${num(x)} m.`))); },
   () => { const m = rnd([2, 4, 10]), R = rnd([0.1, 0.2, 0.5]), J = m * R * R / 2;
-    return hint("Plný disk: J = ½mR².", mk(`Aký je moment zotrvačnosti plného disku s hmotnosťou ${m} kg a polomerom ${num(R)} m okolo jeho osi?`, J, "kg·m²", [m * R * R, m * R / 2, 0.4 * m * R * R], `J = ½mR² = ½·${m}·${num(R)}² = ${num(J)} kg·m².`)); },
+    return kalk(false, hint("Plný disk: J = ½mR².", mk(`Aký je moment zotrvačnosti plného disku s hmotnosťou ${m} kg a polomerom ${num(R)} m okolo jeho osi?`, J, "kg·m²", [m * R * R, m * R / 2, 0.4 * m * R * R], `J = ½mR² = ½·${m}·${num(R)}² = ${num(J)} kg·m².`))); },
   () => { const J1 = rnd([4, 6, 8]), w = rnd([1, 2, 3]), J2 = rnd([1, 2]), w2 = J1 * w / J2;
-    return hint("Zachovanie momentu hybnosti: J₁ω₁ = J₂ω₂.", mk(`Krasokorčuliarka sa točí ${w} rad/s s momentom zotrvačnosti ${J1} kg·m². Pritiahne ruky a ten klesne na ${J2} kg·m². Aká bude uhlová rýchlosť?`, w2, "rad/s", [w, J2 * w / J1, J1 * w], `J₁ω₁ = J₂ω₂, teda ω₂ = ${J1}·${w}/${J2} = ${num(w2)} rad/s.`)); },
+    return kalk(false, hint("Zachovanie momentu hybnosti: J₁ω₁ = J₂ω₂.", mk(`Krasokorčuliarka sa točí ${w} rad/s s momentom zotrvačnosti ${J1} kg·m². Pritiahne ruky a ten klesne na ${J2} kg·m². Aká bude uhlová rýchlosť?`, w2, "rad/s", [w, J2 * w / J1, J1 * w], `J₁ω₁ = J₂ω₂, teda ω₂ = ${J1}·${w}/${J2} = ${num(w2)} rad/s.`))); },
   () => { const J = rnd([0.5, 2, 4]), w = rnd([2, 4, 10]), E = J * w * w / 2;
-    return hint("Kinetická energia rotácie: E<sub>k</sub> = ½Jω².", mk(`Zotrvačník s momentom zotrvačnosti ${num(J)} kg·m² sa otáča ${w} rad/s. Akú má kinetickú energiu?`, E, "J", [J * w * w, J * w, J * w / 2], `E<sub>k</sub> = ½Jω² = ½·${num(J)}·${w * w} = ${num(E)} J.`)); },
+    return kalk(false, hint("Kinetická energia rotácie: E<sub>k</sub> = ½Jω².", mk(`Zotrvačník s momentom zotrvačnosti ${num(J)} kg·m² sa otáča ${w} rad/s. Akú má kinetickú energiu?`, E, "J", [J * w * w, J * w, J * w / 2], `E<sub>k</sub> = ½Jω² = ½·${num(J)}·${w * w} = ${num(E)} J.`))); },
   () => { const M = rnd([2, 6, 10]), J = rnd([0.5, 2, 4]), e = M / J;
-    return hint("Pohybová rovnica rotácie: ε = M/J.", mk(`Na teleso s momentom zotrvačnosti ${num(J)} kg·m² pôsobí moment sily ${M} N·m. Aké je uhlové zrýchlenie?`, e, "rad/s²", [M * J, J / M, M], `ε = M/J = ${M}/${num(J)} = ${num(e)} rad/s².`)); }
+    return kalk(false, hint("Pohybová rovnica rotácie: ε = M/J.", mk(`Na teleso s momentom zotrvačnosti ${num(J)} kg·m² pôsobí moment sily ${M} N·m. Aké je uhlové zrýchlenie?`, e, "rad/s²", [M * J, J / M, M], `ε = M/J = ${M}/${num(J)} = ${num(e)} rad/s².`))); },
+  () => { const [nm, k] = rnd([["plný valec", 0.5], ["plná guľa", 0.4], ["obruč", 1], ["dutá guľa", 2 / 3]]), h = rnd([0.75, 1.2, 1.85, 2.4]), g = 9.81, v = Math.sqrt(2 * g * h / (1 + k));
+    return kalk(true, hint("mgh = ½mv² + ½Jω², pri valení ω = v/R; J = k·mR².", mk(`Teleso (${nm}) sa valí bez kĺzania z pokoja dolu svahom, ktorý klesne o ${num(h)} m. Akú rýchlosť má ťažisko dole (g = 9,81 m/s²)?`, v, "m/s", [Math.sqrt(2 * g * h), Math.sqrt(g * h), Math.sqrt(2 * g * h / (2 + k))], kroky(
+      "Karty: <b>Königova veta</b>, <b>Valenie bez kĺzania</b>, <b>J obruče, disku, gule</b> (alebo <b>Dutá guľa</b>) a <b>Valenie zo svahu</b>.",
+      `Energia: mgh = ½mv² + ½Jω², pri valení ω = v/R a pre teleso ${nm} je J = ${num(k, 3)}·mR².`,
+      `Rotačný člen: ½·${num(k, 3)}mR²·v²/R² = ${num(k / 2, 3)}·mv². Spolu mgh = ½mv²·(1 + ${num(k, 3)}), m sa vykráti.`,
+      `v = √(2gh/(1 + ${num(k, 3)})) = √(2 · 9,81 · ${num(h)} / ${num(1 + k, 3)}) = ${num(v)} m/s.`,
+      `Pri kĺzaní bez rotácie by bolo √(2gh) = ${num(Math.sqrt(2 * g * h))} m/s; časť energie ide do otáčania.`)))); }
  ],
  l4: [
   () => { const k = rnd([2, 3, 4, 5]);
-    return hint("Sila klesá s druhou mocninou vzdialenosti: F ~ 1/r².", mk(`Vzdialenosť stredov dvoch telies sa zväčší ${k}-krát. Koľkokrát klesne gravitačná sila?`, k * k, "-krát", [k, 2 * k, k * k * k], `Sila je úmerná 1/r², klesne teda ${k}² = ${k * k}-krát.`)); },
+    return kalk(false, hint("Sila klesá s druhou mocninou vzdialenosti: F ~ 1/r².", mk(`Vzdialenosť stredov dvoch telies sa zväčší ${k}-krát. Koľkokrát klesne gravitačná sila?`, k * k, "-krát", [k, 2 * k, k * k * k], `Sila je úmerná 1/r², klesne teda ${k}² = ${k * k}-krát.`))); },
   () => { const n = rnd([1, 2, 3]), a = 9.8 / ((n + 1) * (n + 1));
-    return hint("Vzdialenosť od stredu je R + h, takže a<sub>g</sub> = 9,8·(R/(R + h))².", mk(`Aké je gravitačné zrýchlenie vo výške ${n === 1 ? "R" : n + "R"} nad povrchom Zeme (na povrchu 9,8 m/s²)?`, a, "m/s²", [9.8 / (n + 1), 9.8 / (n * n + 1), 9.8 / (2 * n + 2) / 2], `Vzdialenosť od stredu je ${n + 1}R, zrýchlenie je 9,8/${(n + 1) * (n + 1)} = ${num(a)} m/s².`)); },
+    return kalk(false, hint("Vzdialenosť od stredu je R + h, takže a<sub>g</sub> = 9,8·(R/(R + h))².", mk(`Aké je gravitačné zrýchlenie vo výške ${n === 1 ? "R" : n + "R"} nad povrchom Zeme (na povrchu 9,8 m/s²)?`, a, "m/s²", [9.8 / (n + 1), 9.8 / (n * n + 1), 9.8 / (2 * n + 2) / 2], `Vzdialenosť od stredu je ${n + 1}R, zrýchlenie je 9,8/${(n + 1) * (n + 1)} = ${num(a)} m/s².`))); },
   () => { const a = rnd([2, 4, 8]), b = rnd([2, 4]), r = a / (b * b);
-    return hint("g ~ M/R²: vynásob pomerom hmotností a vydeľ druhou mocninou pomeru polomerov.", mk(`Planéta má ${a}-krát väčšiu hmotnosť a ${b}-krát väčší polomer než Zem. Koľkonásobok zemského g je zrýchlenie na jej povrchu?`, r, "g", [a / b, a * b, b * b / a], `a<sub>g</sub> = GM/R², teda ${a}/${b}² = ${num(r)} g.`)); },
+    return kalk(false, hint("g ~ M/R²: vynásob pomerom hmotností a vydeľ druhou mocninou pomeru polomerov.", mk(`Planéta má ${a}-krát väčšiu hmotnosť a ${b}-krát väčší polomer než Zem. Koľkonásobok zemského g je zrýchlenie na jej povrchu?`, r, "g", [a / b, a * b, b * b / a], `a<sub>g</sub> = GM/R², teda ${a}/${b}² = ${num(r)} g.`))); },
   () => { const a = rnd([2, 4, 8]), b = rnd([2, 4]), r = a / (b * b);
-    return hint("F ~ m₁m₂/r²: vynásob pomerom hmotnosti a vydeľ druhou mocninou pomeru vzdialeností.", mk(`Hmotnosť jedného z dvoch telies sa zväčší ${a}-krát a vzdialenosť ich stredov ${b}-krát. Na koľkonásobok sa zmení gravitačná sila?`, r, "-násobok", [a / b, a * b, b * b / a], `F je úmerná m₁m₂/r²: ${a}/${b}² = ${num(r)}-násobok.`)); }
+    return kalk(false, hint("F ~ m₁m₂/r²: vynásob pomerom hmotnosti a vydeľ druhou mocninou pomeru vzdialeností.", mk(`Hmotnosť jedného z dvoch telies sa zväčší ${a}-krát a vzdialenosť ich stredov ${b}-krát. Na koľkonásobok sa zmení gravitačná sila?`, r, "-násobok", [a / b, a * b, b * b / a], `F je úmerná m₁m₂/r²: ${a}/${b}² = ${num(r)}-násobok.`))); },
+  () => { const h = rnd([350, 420, 800, 1500, 3600, 20200]), G = 6.67e-11, M = 5.98e24, R = 6.37e6, r = R + h * 1e3, a = G * M / (r * r);
+    return kalk(true, hint("a_g = GM/(R + h)², h preveď na metre a pripočítaj polomer Zeme.", mk(`Aké je gravitačné zrýchlenie vo výške ${h} km nad povrchom Zeme (G = 6,67·10⁻¹¹ N·m²/kg², M = 5,98·10²⁴ kg, R = 6,37·10⁶ m)?`, a, "m/s²", [G * M / (h * 1e3) ** 2, G * M / (R * R), G * M / r], kroky(
+      "Karty: <b>Gravitačné zrýchlenie vo výške h</b>, <b>Gravitačná konštanta</b> a <b>Zem – hmotnosť a polomer</b>.",
+      `Vzdialenosť od stredu Zeme: r = R + h = 6,37·10⁶ + ${num(h * 1e3)} = ${num(r)} m (do vzorca nejde len výška).`,
+      `GM = 6,67·10⁻¹¹ · 5,98·10²⁴ = ${num(G * M)} m³/s².`,
+      `a<sub>g</sub> = GM/r² = ${num(G * M)} / (${num(r)})² = ${num(a)} m/s².`)))); }
  ],
  l5: [
   () => { const n = rnd([5, 10, 20, 50]);
-    return hint("Počet elektrónov n = Q/e, e = 1,602·10⁻¹⁹ C.", mk(`Teleso má náboj −${num(n * 1.602e-19)} C. Koľko elektrónov má navyše?`, n, "", [n * 10, n / 5, n * 2], `n = Q/e = ${num(n * 1.602e-19)}/1,602·10⁻¹⁹ = ${n}.`)); },
+    return kalk(false, hint("Počet elektrónov n = Q/e, e = 1,602·10⁻¹⁹ C.", mk(`Teleso má náboj −${num(n * 1.602e-19)} C. Koľko elektrónov má navyše?`, n, "", [n * 10, n / 5, n * 2], `n = Q/e = ${num(n * 1.602e-19)}/1,602·10⁻¹⁹ = ${n}.`))); },
   () => { const q1 = rnd([1, 2, 3]), q2 = rnd([1, 2, 4]), r = rnd([0.1, 0.3, 1]), F = 9e9 * q1 * q2 * 1e-12 / (r * r);
-    return hint("Coulombov zákon: F = k·|Q₁Q₂|/r², 1 μC = 10⁻⁶ C.", mk(`Náboje ${q1} μC a ${q2} μC sú vo vzdialenosti ${num(r)} m. Akou silou na seba pôsobia (k = 9·10⁹ N·m²/C²)?`, F, "N", [F * r, F * 1000, F / 10], `F = k·Q₁Q₂/r² = 9·10⁹·${q1}·10⁻⁶·${q2}·10⁻⁶/${num(r)}² = ${num(F)} N.`)); },
+    return kalk(false, hint("Coulombov zákon: F = k·|Q₁Q₂|/r², 1 μC = 10⁻⁶ C.", mk(`Náboje ${q1} μC a ${q2} μC sú vo vzdialenosti ${num(r)} m. Akou silou na seba pôsobia (k = 9·10⁹ N·m²/C²)?`, F, "N", [F * r, F * 1000, F / 10], `F = k·Q₁Q₂/r² = 9·10⁹·${q1}·10⁻⁶·${q2}·10⁻⁶/${num(r)}² = ${num(F)} N.`))); },
   () => { const F = rnd([0.01, 0.02, 0.06]), Q = rnd([1, 2, 5]), E = F / (Q * 1e-6);
-    return hint("Intenzita: E = F/Q, 1 μC = 10⁻⁶ C.", mk(`Na náboj ${Q} μC pôsobí v poli sila ${num(F)} N. Aká je intenzita poľa?`, E, "N/C", [F * Q, E / 1000, E * 10], `E = F/Q = ${num(F)}/${Q}·10⁻⁶ = ${num(E)} N/C.`)); },
+    return kalk(false, hint("Intenzita: E = F/Q, 1 μC = 10⁻⁶ C.", mk(`Na náboj ${Q} μC pôsobí v poli sila ${num(F)} N. Aká je intenzita poľa?`, E, "N/C", [F * Q, E / 1000, E * 10], `E = F/Q = ${num(F)}/${Q}·10⁻⁶ = ${num(E)} N/C.`))); },
   () => { const Q = rnd([1, 2, 4]), r = rnd([0.1, 0.5, 2]), E = 9 * Q / (r * r);
-    return hint("Pole bodového náboja: E = kQ/r², 1 nC = 10⁻⁹ C.", mk(`Aká je intenzita poľa bodového náboja ${Q} nC vo vzdialenosti ${num(r)} m (k = 9·10⁹ N·m²/C²)?`, E, "N/C", [9 * Q / r, 9 * Q * r, E * 10], `E = k·Q/r² = 9·10⁹·${Q}·10⁻⁹/${num(r)}² = ${num(E)} N/C.`)); },
+    return kalk(false, hint("Pole bodového náboja: E = kQ/r², 1 nC = 10⁻⁹ C.", mk(`Aká je intenzita poľa bodového náboja ${Q} nC vo vzdialenosti ${num(r)} m (k = 9·10⁹ N·m²/C²)?`, E, "N/C", [9 * Q / r, 9 * Q * r, E * 10], `E = k·Q/r² = 9·10⁹·${Q}·10⁻⁹/${num(r)}² = ${num(E)} N/C.`))); },
   () => { const k = rnd([2, 3, 4]), L = rnd([12, 60]), x = L / (1 + k);
-    return hint("Sily sa rovnajú, keď náboj/x² je pre oba náboje rovnaké. Odmocni a vyrieš pre x.", mk(`Kladné náboje Q a ${k * k}Q sú ${L} cm od seba. Ako ďaleko od menšieho náboja je bod s nulovou silou na tretí náboj?`, x, "cm", [L / 2, L / (1 + k * k), L * k / (1 + k)], `x = L·√Q₁/(√Q₁ + √Q₂) = ${L}/(1 + ${k}) = ${num(x)} cm.`)); },
+    return kalk(false, hint("Sily sa rovnajú, keď náboj/x² je pre oba náboje rovnaké. Odmocni a vyrieš pre x.", mk(`Kladné náboje Q a ${k * k}Q sú ${L} cm od seba. Ako ďaleko od menšieho náboja je bod s nulovou silou na tretí náboj?`, x, "cm", [L / 2, L / (1 + k * k), L * k / (1 + k)], `x = L·√Q₁/(√Q₁ + √Q₂) = ${L}/(1 + ${k}) = ${num(x)} cm.`))); },
   () => { const Q = rnd([2, 5]), E = rnd([1000, 4000]), F = Q * 1e-6 * E;
-    return hint("F = Q·E, 1 μC = 10⁻⁶ C.", mk(`Náboj ${Q} μC je v poli s intenzitou ${E} N/C. Aká sila naň pôsobí?`, F, "N", [F * 1000, E / Q, F / 10], `F = QE = ${Q}·10⁻⁶·${E} = ${num(F)} N.`)); }
+    return kalk(false, hint("F = Q·E, 1 μC = 10⁻⁶ C.", mk(`Náboj ${Q} μC je v poli s intenzitou ${E} N/C. Aká sila naň pôsobí?`, F, "N", [F * 1000, E / Q, F / 10], `F = QE = ${Q}·10⁻⁶·${E} = ${num(F)} N.`))); },
+  () => { const q1 = rnd([1.5, 2.4, 3.2, 4.8]), q2 = rnd([0.8, 1.2, 2.5]), r = rnd([3.5, 5, 7.5, 12]), er = rnd([1, 2.1, 5.4, 80.4]), F = 8.99e9 * q1 * 1e-6 * q2 * 1e-6 / (er * (r / 100) ** 2);
+    return kalk(true, hint("F = Q₁Q₂/(4πε₀ε<sub>r</sub>r²) = k·Q₁Q₂/(ε<sub>r</sub>r²); μC na C, cm na m.", mk(`Dva bodové náboje ${num(q1)} μC a ${num(q2)} μC sú vo vzdialenosti ${num(r)} cm v prostredí s ε<sub>r</sub> = ${num(er)}. Akou silou sa odpudzujú?`, F, "N", [F * er, F * 100, F / 100], kroky(
+      "Karty: <b>Permitivita prostredia</b> (Coulombov zákon v látke) a <b>Konštanty</b> (k = 8,99·10⁹ N·m²/C²).",
+      `Prevody: Q₁ = ${num(q1 * 1e-6)} C, Q₂ = ${num(q2 * 1e-6)} C, r = ${num(r / 100)} m.`,
+      `F = k·Q₁Q₂/(ε<sub>r</sub>·r²) = 8,99·10⁹ · ${num(q1 * 1e-6)} · ${num(q2 * 1e-6)} / (${num(er)} · ${num((r / 100) ** 2)}).`,
+      `F = ${num(F)} N.${er > 1 ? ` Vo vákuu by bola ${num(er)}-krát väčšia.` : ""}`)))); }
  ],
  l6: [
   () => { const E = rnd([100, 200, 400]), S = rnd([0.5, 2]), al = rnd([0, 60]), F = E * S * (al ? 0.5 : 1);
-    return hint("Φ = E·S·cos θ.", mk(`Homogénne pole ${E} N/C prechádza rovinnou plochou ${num(S)} m². Normála plochy zviera s poľom uhol ${al}°. Aký je tok?`, F, "N·m²/C", [E * S * 0.866, E / S, 0], `Φ = ES cos θ = ${E}·${num(S)}·${al ? "0,5" : "1"} = ${num(F)} N·m²/C.`)); },
+    return kalk(false, hint("Φ = E·S·cos θ.", mk(`Homogénne pole ${E} N/C prechádza rovinnou plochou ${num(S)} m². Normála plochy zviera s poľom uhol ${al}°. Aký je tok?`, F, "N·m²/C", [E * S * 0.866, E / S, 0], `Φ = ES cos θ = ${E}·${num(S)}·${al ? "0,5" : "1"} = ${num(F)} N·m²/C.`))); },
   () => { const F0 = rnd([300, 600, 1200]), k = rnd([2, 3, 4]);
-    return hint("Tok závisí len od náboja vnútri, nie od veľkosti plochy.", mk(`Uzavretou plochou s nábojom Q vnútri prechádza tok ${F0} N·m²/C. Aký bude tok, ak náboj vnútri zväčšíme ${k}-krát a plochu zdvojnásobíme?`, F0 * k, "N·m²/C", [F0 * k * 2, F0 * k / 2, F0], `Tok závisí len od náboja vnútri, nie od veľkosti plochy: ${k}·${F0} = ${F0 * k} N·m²/C.`)); },
+    return kalk(false, hint("Tok závisí len od náboja vnútri, nie od veľkosti plochy.", mk(`Uzavretou plochou s nábojom Q vnútri prechádza tok ${F0} N·m²/C. Aký bude tok, ak náboj vnútri zväčšíme ${k}-krát a plochu zdvojnásobíme?`, F0 * k, "N·m²/C", [F0 * k * 2, F0 * k / 2, F0], `Tok závisí len od náboja vnútri, nie od veľkosti plochy: ${k}·${F0} = ${F0 * k} N·m²/C.`))); },
   () => { const F0 = rnd([600, 1200, 3000]);
-    return hint("Kocka má 6 rovnakých stien, každou prejde šestina toku.", mk(`Náboj je v strede kocky a celkový tok jej povrchom je ${F0} N·m²/C. Aký tok prechádza jednou stenou?`, F0 / 6, "N·m²/C", [F0, F0 / 4, F0 / 8], `Šesť rovnocenných stien: ${F0}/6 = ${F0 / 6} N·m²/C.`)); },
+    return kalk(false, hint("Kocka má 6 rovnakých stien, každou prejde šestina toku.", mk(`Náboj je v strede kocky a celkový tok jej povrchom je ${F0} N·m²/C. Aký tok prechádza jednou stenou?`, F0 / 6, "N·m²/C", [F0, F0 / 4, F0 / 8], `Šesť rovnocenných stien: ${F0}/6 = ${F0 / 6} N·m²/C.`))); },
   () => { const E0 = rnd([600, 900, 1200]), k = rnd([2, 3]);
-    return hint("Pole vlákna klesá ako 1/r.", mk(`Vo vzdialenosti r od dlhého nabitého vlákna je intenzita ${E0} N/C. Aká je vo vzdialenosti ${k}r?`, E0 / k, "N/C", [E0 / (k * k), E0 * k, E0], `Pole vlákna klesá ako 1/r: ${E0}/${k} = ${E0 / k} N/C.`)); },
+    return kalk(false, hint("Pole vlákna klesá ako 1/r.", mk(`Vo vzdialenosti r od dlhého nabitého vlákna je intenzita ${E0} N/C. Aká je vo vzdialenosti ${k}r?`, E0 / k, "N/C", [E0 / (k * k), E0 * k, E0], `Pole vlákna klesá ako 1/r: ${E0}/${k} = ${E0 / k} N/C.`))); },
   () => { const n = rnd([1, 2, 5]);
-    return hint("Vodič: E = σ/ε₀, ε₀ = 8,854·10⁻¹² C²/(N·m²).", mk(`Vodič má na povrchu plošnú hustotu náboja ${num(n * 8.854)}·10⁻⁹ C/m². Aká je intenzita tesne nad povrchom?`, n * 1000, "N/C", [n * 500, n * 2000, 0], `E = σ/ε₀ = ${num(n * 8.854)}·10⁻⁹/8,854·10⁻¹² = ${n * 1000} N/C.`)); },
+    return kalk(false, hint("Vodič: E = σ/ε₀, ε₀ = 8,854·10⁻¹² C²/(N·m²).", mk(`Vodič má na povrchu plošnú hustotu náboja ${num(n * 8.854)}·10⁻⁹ C/m². Aká je intenzita tesne nad povrchom?`, n * 1000, "N/C", [n * 500, n * 2000, 0], `E = σ/ε₀ = ${num(n * 8.854)}·10⁻⁹/8,854·10⁻¹² = ${n * 1000} N/C.`))); },
   () => { const n = rnd([2, 4, 6]);
-    return hint("Nevodivá doska: E = σ/(2ε₀).", mk(`Nekonečná nevodivá doska má plošnú hustotu náboja ${num(n * 8.854)}·10⁻⁹ C/m². Aká je intenzita poľa?`, n * 500, "N/C", [n * 1000, n * 250, 0], `E = σ/(2ε₀) = ${n * 500} N/C. Pri doske je v menovateli dvojka.`)); },
+    return kalk(false, hint("Nevodivá doska: E = σ/(2ε₀).", mk(`Nekonečná nevodivá doska má plošnú hustotu náboja ${num(n * 8.854)}·10⁻⁹ C/m². Aká je intenzita poľa?`, n * 500, "N/C", [n * 1000, n * 250, 0], `E = σ/(2ε₀) = ${n * 500} N/C. Pri doske je v menovateli dvojka.`))); },
   () => { const E0 = rnd([800, 1200, 2000]), k = rnd([2, 4]);
-    return hint("Vnútri rovnomerne nabitej gule rastie E priamo úmerne vzdialenosti od stredu.", mk(`Rovnomerne nabitá nevodivá guľa má na povrchu intenzitu ${E0} N/C. Aká je vo vzdialenosti R/${k} od stredu?`, E0 / k, "N/C", [E0 * k, E0 / (k * k), 0], `Vnútri gule rastie E úmerne r: ${E0}/${k} = ${E0 / k} N/C.`)); }
+    return kalk(false, hint("Vnútri rovnomerne nabitej gule rastie E priamo úmerne vzdialenosti od stredu.", mk(`Rovnomerne nabitá nevodivá guľa má na povrchu intenzitu ${E0} N/C. Aká je vo vzdialenosti R/${k} od stredu?`, E0 / k, "N/C", [E0 * k, E0 / (k * k), 0], `Vnútri gule rastie E úmerne r: ${E0}/${k} = ${E0 / k} N/C.`))); },
+  () => { const tau = rnd([0.35, 1.2, 2.5, 4.8]), r = rnd([2.5, 6, 15, 40]), E = tau * 1e-6 / (2 * Math.PI * 8.854e-12 * r / 100);
+    return kalk(true, hint("E = τ/(2πε₀r); μC/m na C/m, cm na m.", mk(`Dlhé priame vlákno má dĺžkovú hustotu náboja τ = ${num(tau)} μC/m. Aká je intenzita poľa vo vzdialenosti ${num(r)} cm?`, E, "N/C", [tau * 1e-6 / (4 * Math.PI * 8.854e-12 * (r / 100) ** 2), E * 2, E / 100], kroky(
+      "Karty: <b>Nekonečné vlákno</b> (z Gaussovho zákona, valcová plocha) a <b>Konštanty</b>.",
+      `Prevody: τ = ${num(tau * 1e-6)} C/m, r = ${num(r / 100)} m.`,
+      `2πε₀r = 2π · 8,854·10⁻¹² · ${num(r / 100)} = ${num(2 * Math.PI * 8.854e-12 * r / 100)}.`,
+      `E = τ/(2πε₀r) = ${num(tau * 1e-6)} / ${num(2 * Math.PI * 8.854e-12 * r / 100)} = ${num(E)} N/C.`)))); }
  ],
  l7: [
   () => { const Q = rnd([1, 2, 4]), r = rnd([0.5, 2, 3]), f = 8.99 * Q / r;
-    return hint("φ = kQ/r, k = 9·10⁹ N·m²/C², 1 nC = 10⁻⁹ C.", mk(`Aký je potenciál vo vzdialenosti ${num(r)} m od bodového náboja ${Q} nC?`, f, "V", [8.99 * Q / (r * r), 8.99 * Q * r, f * 10], `φ = k·Q/r = 8,99·10⁹·${Q}·10⁻⁹/${num(r)} = ${num(f)} V.`)); },
+    return kalk(false, hint("φ = kQ/r, k = 9·10⁹ N·m²/C², 1 nC = 10⁻⁹ C.", mk(`Aký je potenciál vo vzdialenosti ${num(r)} m od bodového náboja ${Q} nC?`, f, "V", [8.99 * Q / (r * r), 8.99 * Q * r, f * 10], `φ = k·Q/r = 8,99·10⁹·${Q}·10⁻⁹/${num(r)} = ${num(f)} V.`))); },
   () => { const Q = rnd([1, 2, 5]), a = rnd([50, 80, 120]), b = rnd([20, 30]), W = Q * 1e-6 * (a - b);
-    return hint("W = Q·(φ<sub>A</sub> − φ<sub>B</sub>), 1 μC = 10⁻⁶ C.", mk(`Náboj ${Q} μC prejde z miesta s potenciálom ${a} V na miesto s potenciálom ${b} V. Akú prácu vykoná pole?`, W, "J", [Q * 1e-6 * (a + b), Q * 1e-6 * a, -W], `W = Q·U = ${Q}·10⁻⁶·(${a} − ${b}) = ${num(W)} J.`)); },
+    return kalk(false, hint("W = Q·(φ<sub>A</sub> − φ<sub>B</sub>), 1 μC = 10⁻⁶ C.", mk(`Náboj ${Q} μC prejde z miesta s potenciálom ${a} V na miesto s potenciálom ${b} V. Akú prácu vykoná pole?`, W, "J", [Q * 1e-6 * (a + b), Q * 1e-6 * a, -W], `W = Q·U = ${Q}·10⁻⁶·(${a} − ${b}) = ${num(W)} J.`))); },
   () => { const E = rnd([500, 1000, 2000]), d = rnd([2, 5, 10]), U = E * d / 1000;
-    return hint("U = E·d, milimetre prepočítaj na metre.", mk(`Medzi doskami vzdialenými ${d} mm je homogénne pole ${E} V/m. Aké je medzi nimi napätie?`, U, "V", [E * d, E / d, U * 100], `U = E·d = ${E}·${num(d / 1000)} = ${num(U)} V.`)); },
+    return kalk(false, hint("U = E·d, milimetre prepočítaj na metre.", mk(`Medzi doskami vzdialenými ${d} mm je homogénne pole ${E} V/m. Aké je medzi nimi napätie?`, U, "V", [E * d, E / d, U * 100], `U = E·d = ${E}·${num(d / 1000)} = ${num(U)} V.`))); },
   () => { const a = rnd([2, 3, 5]), x = rnd([1, 2, 3]), E = -2 * a * x;
-    return hint("E<sub>x</sub> = −dφ/dx.", mk(`Potenciál je φ = ${a}x² (V, m). Aká je zložka E<sub>x</sub> v bode x = ${x} m?`, E, "V/m", [-E, -a * x, -a * x * x], `E<sub>x</sub> = −dφ/dx = −${2 * a}x = ${num(E)} V/m.`)); },
+    return kalk(false, hint("E<sub>x</sub> = −dφ/dx.", mk(`Potenciál je φ = ${a}x² (V, m). Aká je zložka E<sub>x</sub> v bode x = ${x} m?`, E, "V/m", [-E, -a * x, -a * x * x], `E<sub>x</sub> = −dφ/dx = −${2 * a}x = ${num(E)} V/m.`))); },
   () => { const p = rnd([[3, 4, 5], [6, 8, 10], [5, 12, 13]]);
-    return hint("E<sub>x</sub> = −∂φ/∂x, E<sub>y</sub> = −∂φ/∂y, veľkosť √(E<sub>x</sub>² + E<sub>y</sub>²).", mk(`Potenciál je φ = ${p[0]}x + ${p[1]}y (V, m). Aká je veľkosť intenzity?`, p[2], "V/m", [p[0] + p[1], p[0], p[1]], `E = (−${p[0]}, −${p[1]}) V/m, veľkosť √(${p[0]}² + ${p[1]}²) = ${p[2]} V/m.`)); },
+    return kalk(false, hint("E<sub>x</sub> = −∂φ/∂x, E<sub>y</sub> = −∂φ/∂y, veľkosť √(E<sub>x</sub>² + E<sub>y</sub>²).", mk(`Potenciál je φ = ${p[0]}x + ${p[1]}y (V, m). Aká je veľkosť intenzity?`, p[2], "V/m", [p[0] + p[1], p[0], p[1]], `E = (−${p[0]}, −${p[1]}) V/m, veľkosť √(${p[0]}² + ${p[1]}²) = ${p[2]} V/m.`))); },
   () => { const U = rnd([50, 200, 1000]), W = U * 1.602e-19;
-    return hint("W = e·U, e = 1,602·10⁻¹⁹ C.", mk(`Elektrón je urýchlený napätím ${U} V. Akú energiu získa v jouloch?`, W, "J", [W * 1000, 1.602e-19, 1.602e-19 / U], `W = eU = 1,602·10⁻¹⁹·${U} = ${num(W)} J (teda ${U} eV).`)); },
+    return kalk(false, hint("W = e·U, e = 1,602·10⁻¹⁹ C.", mk(`Elektrón je urýchlený napätím ${U} V. Akú energiu získa v jouloch?`, W, "J", [W * 1000, 1.602e-19, 1.602e-19 / U], `W = eU = 1,602·10⁻¹⁹·${U} = ${num(W)} J (teda ${U} eV).`))); },
   () => { const q1 = rnd([1, 2]), q2 = rnd([-3, 2, -1]), r = rnd([0.5, 1]), E = 8.99e9 * q1 * q2 * 1e-12 / r;
-    return hint("E<sub>p</sub> = k·Q₁Q₂/r aj so znamienkami nábojov.", mk(`Náboje ${q1} μC a ${q2 < 0 ? "−" + (-q2) : q2} μC sú ${num(r)} m od seba. Aká je potenciálna energia sústavy?`, E, "J", [-E, E / r * 2, E * 10], `E<sub>p</sub> = k·Q₁Q₂/r = ${num(E)} J. ${q2 < 0 ? "Je záporná, lebo náboje sa priťahujú." : "Je kladná, lebo náboje sa odpudzujú."}`)); }
+    return kalk(false, hint("E<sub>p</sub> = k·Q₁Q₂/r aj so znamienkami nábojov.", mk(`Náboje ${q1} μC a ${q2 < 0 ? "−" + (-q2) : q2} μC sú ${num(r)} m od seba. Aká je potenciálna energia sústavy?`, E, "J", [-E, E / r * 2, E * 10], `E<sub>p</sub> = k·Q₁Q₂/r = ${num(E)} J. ${q2 < 0 ? "Je záporná, lebo náboje sa priťahujú." : "Je kladná, lebo náboje sa odpudzujú."}`))); },
+  () => { const Q = rnd([2.5, 4.2, 6.8]), q = rnd([1.5, 3, 5]), r1 = rnd([8, 12, 15]), r2 = rnd([25, 40, 60]), k = 8.99e9, f1 = k * Q * 1e-9 / (r1 / 100), f2 = k * Q * 1e-9 / (r2 / 100), W = q * 1e-9 * (f1 - f2);
+    return kalk(true, hint("φ = kQ/r v oboch bodoch, potom W = q·(φ₁ − φ₂).", mk(`Bodový náboj Q = ${num(Q)} nC. Náboj q = ${num(q)} nC sa presunie zo vzdialenosti ${r1} cm do ${r2} cm. Akú prácu vykoná pole?`, W, "J", [q * 1e-9 * f1, q * 1e-9 * (f1 + f2), W * 100], kroky(
+      "Karty: <b>Potenciál bodového náboja</b> φ = Q/(4πε₀r), <b>Napätie</b> U = φ₁ − φ₂ a <b>Práca poľa</b> W = qU.",
+      `φ₁ = k·Q/r₁ = 8,99·10⁹ · ${num(Q * 1e-9)} / ${num(r1 / 100)} = ${num(f1)} V.`,
+      `φ₂ = k·Q/r₂ = 8,99·10⁹ · ${num(Q * 1e-9)} / ${num(r2 / 100)} = ${num(f2)} V.`,
+      `U = φ₁ − φ₂ = ${num(f1 - f2)} V; W = q·U = ${num(q * 1e-9)} · ${num(f1 - f2)} = ${num(W)} J.`,
+      "Práca je kladná: kladný náboj sa od kladného náboja vzďaľuje, pole ho tlačí.")))); }
  ]
 };

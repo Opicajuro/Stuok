@@ -265,6 +265,7 @@ function renderQuiz(){
       <div class="row spread meta"><span>${title} · otázka ${z.i + 1}/${z.items.length}</span><span class="num" id="timer">${z.kind === "boss" && z.end ? clock(z.end - Date.now()) : z.right + " správne"}</span></div>
       <div class="qnav">${z.items.map((x, k) => qnButton(z, x, k)).join("")}</div>
       ${q.b ? `<span><span class="tag">BOSS · dvojnásobné body</span></span>` : ""}
+      ${q.calc === undefined ? "" : `<span><span class="tag ${q.calc ? "tag-kalk" : "tag-nokalk"}" data-calc="${q.calc ? "on" : "off"}">${q.calc ? "S kalkulačkou" : "Bez kalkulačky"}</span></span>`}
       <p class="text">${q.q}</p>
       ${it.hinted ? `<div class="hint"><b>Nápoveda</b><p>${q.h}</p><p class="muted small">Správna odpoveď s nápovedou dá polovicu XP, neráta sa do 100 % a otázka sa vráti v opakovaní.</p></div>` : ""}
       <div class="opts">` +

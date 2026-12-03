@@ -51,6 +51,8 @@ function num(x, sig){
   return neg + String(+ax.toPrecision(sig)).replace(".", ",");
 }
 function hint(h, q){ q.h = h; return q; }   // nápoveda k vygenerovanej úlohe
+function kroky(...a){ return a.map((x, i) => `<b>${i + 1}.</b> ${x}`).join("<br>"); }   // postup výpočtu po krokoch, každý na vlastnom riadku
+function kalk(on, q){ q.calc = on; return q; }   // počítacia úloha: on = true „S kalkulačkou“, false „Bez kalkulačky“ (kalkulačka sa schová)
 function mk(q, val, unit, wrong, e, sig){
   const opts = [num(val, sig)];
   wrong.concat([val * 2, val / 2, val * 3, val / 4, val * 1.5, val * 5]).forEach(w => { const s = num(w, sig); if (opts.length < 4 && isFinite(w) && !opts.includes(s)) opts.push(s); });

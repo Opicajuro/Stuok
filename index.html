@@ -35,7 +35,8 @@
       explain: { q: "Vysvetli vlastnými slovami: …", keys: ["kľúčová myšlienka", ...] },   // samokontrola na konci výkladu
       quiz: [{ q: "Otázka", o: ["SPRÁVNA odpoveď", "zlá", "zlá", "zlá"], e: "vysvetlenie", h: "nápoveda: postup, nie výsledok", b: true }]
       // Voliteľné: počítacie úlohy s náhodnými číslami sú v tom istom súbore ako GEN.<id> = { <idLevelu>: [...] },
-      // pole funkcií; každá vráti hint("nápoveda", mk(otázka, správnaHodnota, "jednotka", [zléHodnoty], "vysvetlenie")).
+      // pole funkcií; každá vráti kalk(true|false, hint("nápoveda", mk(otázka, správnaHodnota, "jednotka", [zléHodnoty], kroky("krok 1", "krok 2", …)))).
+      // kalk(true, …) = „S kalkulačkou“, kalk(false, …) = „Bez kalkulačky“ (kalkulačka sa pri úlohe schová). Každý level má mať oba druhy.
       // Hotové ilustrácie { pic: "názov", cap } pridáva súbor predmetu cez Object.assign(PICS, { názov: `<svg>…` }).
     }],
     boss: [ rovnaký tvar ako quiz, bez b; voliteľne lv: "l7" = otázka patrí len ku kapitole s týmto levelom ]
