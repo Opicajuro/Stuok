@@ -1,6 +1,6 @@
 # Študijný Quest
 
-Gamifikovaná študijná hra na prípravu na písomky: levely s výkladom, vzorcami a kvízmi, skúšobný test na čas a opakovanie chýb. Obsahuje predmety **Fyzika 1** (BPC-FY1, FEKT VUT) a **Materiály v elektrotechnike** (MTD, FEKT VUT, 14 levelov podľa skrípt a numerických cvičení). Predmet sa prepína tlačidlami na mape.
+Gamifikovaná študijná hra na prípravu na písomky: levely s výkladom, vzorcami a kvízmi, skúšobný test na čas a opakovanie chýb. Obsahuje predmety **Fyzika 1** (BPC-FY1, FEKT VUT) , **Materiály v elektrotechnike** (MTD, FEKT VUT, 14 levelov podľa skrípt a numerických cvičení) a **Matematika 1** (BPC-MA1, FEKT VUT, podľa zadaní cvičení; zatiaľ kapitola 1: funkcie, vektory, matice, sústavy). Predmet sa prepína tlačidlami na mape.
 
 **Hrať:** https://opicajuro.github.io/Stuok/
 
@@ -12,6 +12,7 @@ Gamifikovaná študijná hra na prípravu na písomky: levely s výkladom, vzorc
 - **Kvíz** je pri každom pokuse iný: časť otázok sa losuje a počítacie úlohy dostanú nové čísla. Po každej odpovedi vidíš vysvetlenie. Na predošlé otázky sa dá vrátiť a pozrieť si odpoveď aj vysvetlenie.
 - **Výklad a vzorce** všetkých levelov sú otvorené od začiatku. **Kvíz ďalšieho levelu** sa odomkne, keď kvíz predošlého spravíš aspoň na **75 %**. **100 %** v jednom pokuse bez nápovedy je zlatá značka „zvládnuté“.
 - **Materiály v elektrotechnike** nemajú odomykanie: všetky kvízy aj skúšobný test sú otvorené hneď. Skúšobný test má 5 otázok zo všetkých tém a 45 minút, počíta sa s kalkulačkou.
+- **Matematika 1** nemá odomykanie a zatiaľ nemá skúšobný test (pribudne, keď bude známy formát písomky). Počítacie úlohy v kvíze sú rovnakého typu ako príklady zo zadaní cvičení; väčšina je bez kalkulačky, niekoľko s desatinnými číslami na kalkulačku.
 - **Skúšobný test kapitoly** sa odomkne, keď máš kvízy všetkých jej levelov aspoň na 75 %. Beží na čas, bez vysvetlení, s počtom otázok a bodmi ako na ostrom teste. Na otázky sa dá vrátiť a odpoveď zmeniť až do odovzdania.
 - **Denník chýb** zbiera otázky, v ktorých si sa pomýlil. **Opakovanie na dnes** ich vracia hneď, na druhý deň a po troch dňoch, kým nemajú tri správne odpovede.
 - **Kalkulačka** vpravo dole je v každom predmete: píšeš výraz (napr. `1/(2350*1,602e-19*0,183)`, `sqrt`, `ln`, `exp`, `sin`), výsledok vidíš hneď a posledné výpočty ostávajú v histórii.

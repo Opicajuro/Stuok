@@ -236,3 +236,5 @@ body.calc-open main{padding-bottom:60vh}
 .calc-hist b{white-space:nowrap}
 .tag.tag-kalk::before{background:var(--accent-2)}
 .tag.tag-nokalk::before{background:var(--warn)}
+/* matica v texte (mat() v core.js) */
+.mat{display:inline-grid; gap:0 .7em; vertical-align:middle; padding:.1em .45em; margin:.15em .1em; border-left:2px solid currentColor; border-right:2px solid currentColor; border-radius:6px; font-family:var(--mono); font-size:.92em; line-height:1.35; text-align:right}
