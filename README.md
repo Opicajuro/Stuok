@@ -14,6 +14,7 @@ Gamifikovaná študijná hra na prípravu na písomky: levely s výkladom, vzorc
 - **Materiály v elektrotechnike** nemajú odomykanie: všetky kvízy aj skúšobný test sú otvorené hneď. Skúšobný test má 5 otázok zo všetkých tém a 45 minút, počíta sa s kalkulačkou.
 - **Skúšobný test kapitoly** sa odomkne, keď máš kvízy všetkých jej levelov aspoň na 75 %. Beží na čas, bez vysvetlení, s počtom otázok a bodmi ako na ostrom teste. Na otázky sa dá vrátiť a odpoveď zmeniť až do odovzdania.
 - **Denník chýb** zbiera otázky, v ktorých si sa pomýlil. **Opakovanie na dnes** ich vracia hneď, na druhý deň a po troch dňoch, kým nemajú tri správne odpovede.
+- **Kalkulačka** vpravo dole je v každom predmete: píšeš výraz (napr. `1/(2350*1,602e-19*0,183)`, `sqrt`, `ln`, `exp`, `sin`), výsledok vidíš hneď a posledné výpočty ostávajú v histórii.
 - **Vlastný tréning**: vyber si témy a počet otázok, bez vplyvu na odomykanie.
 
 Postup sa ukladá v prehliadači (`localStorage`, kľúč `studyquest.v2`), teda zvlášť pre každé zariadenie a adresu.
@@ -27,6 +28,7 @@ Statická stránka bez buildu, stačí otvoriť `index.html`.
 | `index.html` | Kostra stránky a **schéma predmetu** v komentári na začiatku |
 | `style.css` | Vzhľad (svetlý aj tmavý režim) |
 | `core.js` | Registre `SUBJECTS`, `GEN`, `PICS` a pomocné funkcie pre nákresy a počítacie úlohy |
+| `calc.js` | Vstavaná kalkulačka (vlastný parser výrazov, bez `eval`) |
 | `subjects/<id>.js` | Jeden súbor na predmet: levely, ilustrácie, generátory úloh |
 | `game.js` | Logika hry |
 
