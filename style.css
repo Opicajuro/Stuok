@@ -234,3 +234,5 @@ body.calc-open main{padding-bottom:60vh}
 .calc-hist button{width:100%; display:flex; justify-content:space-between; gap:10px; font:inherit; font-family:var(--mono); font-size:.82rem; text-align:left; padding:6px 8px; border-radius:6px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer}
 .calc-hist span{overflow-wrap:anywhere; color:var(--muted)}
 .calc-hist b{white-space:nowrap}
+.tag.tag-kalk::before{background:var(--accent-2)}
+.tag.tag-nokalk::before{background:var(--warn)}

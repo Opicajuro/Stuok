@@ -935,256 +935,313 @@ boss: [
 ]
 });
 
-/* postup výpočtu po krokoch: každý krok na vlastný riadok */
-const mteKroky = (...a) => a.map((s, i) => `<b>${i + 1}.</b> ${s}`).join("<br>");
 const mteC = x => String(x).replace(".", ",");
 
 GEN.mte = {
  l13: [
   () => { const a = rnd([0.1, 0.15, 0.2]), b = rnd([0.15, 0.18, 0.25]), h1 = rnd([0.2, 0.3, 0.5]) * 1e-3, e1 = rnd([2.6, 3.0, 4.0]), h2 = rnd([25, 40, 50]) * 1e-6, e2 = rnd([2.1, 3.2, 3.8]), S = a * b, e0 = 8.854e-12, C1 = e0 * e1 * S / h1, C2 = e0 * e2 * S / h2, C = 1 / (1 / C1 + 1 / C2);
-    return hint("C<sub>i</sub> = ε₀ε<sub>r</sub>S/h<sub>i</sub>, vrstvy v sérii: 1/C = 1/C₁ + 1/C₂.", mk(`Medzi doskami ${num(a * 100)} × ${num(b * 100)} cm je vrstva hrúbky ${num(h1 * 1000)} mm (ε<sub>r</sub> = ${num(e1)}) a fólia ${num(h2 * 1e6)} μm (ε<sub>r</sub> = ${num(e2)}). Aká je kapacita?`, C, "F", [C1 + C2, C1, C2], mteKroky(
+    return kalk(true, hint("C<sub>i</sub> = ε₀ε<sub>r</sub>S/h<sub>i</sub>, vrstvy v sérii: 1/C = 1/C₁ + 1/C₂.", mk(`Medzi doskami ${num(a * 100)} × ${num(b * 100)} cm je vrstva hrúbky ${num(h1 * 1000)} mm (ε<sub>r</sub> = ${num(e1)}) a fólia ${num(h2 * 1e6)} μm (ε<sub>r</sub> = ${num(e2)}). Aká je kapacita?`, C, "F", [C1 + C2, C1, C2], kroky(
       "Vzorce: <b>Doskový kondenzátor</b> C = ε₀ε<sub>r</sub>S/h pre každú vrstvu a <b>Vrstvy v sérii</b> 1/C = 1/C₁ + 1/C₂. Vrstvy ležia nad sebou, preto sú v sérii.",
       `Prevody na SI: S = ${num(a)} · ${num(b)} = ${num(S)} m²; h₁ = ${num(h1)} m; h₂ = ${num(h2)} m.`,
       `C₁ = 8,854·10⁻¹² · ${num(e1)} · ${num(S)} / ${num(h1)} = ${num(C1)} F.`,
       `C₂ = 8,854·10⁻¹² · ${num(e2)} · ${num(S)} / ${num(h2)} = ${num(C2)} F.`,
       `1/C = 1/${num(C1)} + 1/${num(C2)} → C = ${num(C)} F.`,
-      "Kontrola: v sérii je výsledok vždy menší než najmenšia z kapacít. Súčet C₁ + C₂ by platil pre paralelné zapojenie.")));
+      "Kontrola: v sérii je výsledok vždy menší než najmenšia z kapacít. Súčet C₁ + C₂ by platil pre paralelné zapojenie."))));
   },
   () => { const S = rnd([0.5, 0.8, 1, 1.5]) * 1e-6, d = rnd([1, 1.5, 2, 3]) * 1e-3, er = rnd([2.1, 2.3, 3.5]), l = rnd([1, 1.2, 5, 10]), r1 = Math.sqrt(S / Math.PI), r2 = r1 + d, L = Math.log(r2 / r1), C = 2 * Math.PI * 8.854e-12 * er * l / L;
-    return hint("r₁ = √(S/π), r₂ = r₁ + hrúbka, C = 2πε₀ε<sub>r</sub>l/ln(r₂/r₁).", mk(`Koaxiálny kábel dĺžky ${num(l)} m má vnútorný vodič s prierezom ${num(S * 1e6)} mm² a izoláciu hrúbky ${num(d * 1000)} mm (ε<sub>r</sub> = ${num(er)}). Aká je kapacita?`, C, "F", [2 * Math.PI * 8.854e-12 * er * l / Math.log10(r2 / r1), 2 * Math.PI * 8.854e-12 * er * l / Math.log(d / r1), C * er], mteKroky(
+    return kalk(true, hint("r₁ = √(S/π), r₂ = r₁ + hrúbka, C = 2πε₀ε<sub>r</sub>l/ln(r₂/r₁).", mk(`Koaxiálny kábel dĺžky ${num(l)} m má vnútorný vodič s prierezom ${num(S * 1e6)} mm² a izoláciu hrúbky ${num(d * 1000)} mm (ε<sub>r</sub> = ${num(er)}). Aká je kapacita?`, C, "F", [2 * Math.PI * 8.854e-12 * er * l / Math.log10(r2 / r1), 2 * Math.PI * 8.854e-12 * er * l / Math.log(d / r1), C * er], kroky(
       "Vzorec: <b>Koaxiálny kábel</b> C = 2πε₀ε<sub>r</sub>l / ln(r₂/r₁). Kábel je valcový kondenzátor: vnútorný vodič a tienenie.",
       `Polomer vnútorného vodiča z prierezu S = πr₁²: r₁ = √(S/π) = √(${num(S)}/π) = ${num(r1)} m (prierez ${num(S * 1e6)} mm² = ${num(S)} m²).`,
       `Vonkajší polomer = r₁ + hrúbka izolácie: r₂ = ${num(r1)} + ${num(d)} = ${num(r2)} m.`,
       `ln(r₂/r₁) = ln(${num(r2 / r1)}) = ${num(L)} (prirodzený logaritmus).`,
-      `C = 2π · 8,854·10⁻¹² · ${num(er)} · ${num(l)} / ${num(L)} = ${num(C)} F.`)));
+      `C = 2π · 8,854·10⁻¹² · ${num(er)} · ${num(l)} / ${num(L)} = ${num(C)} F.`))));
   },
   () => { const U = rnd([500, 1000, 2000]), h = rnd([2, 4, 5]) * 1e-3, er = rnd([2.5, 5.4, 6, 8]), con = rnd([true, false]), E0 = U / h, D0 = 8.854e-12 * E0, val = con ? D0 * er : E0 / er;
-    return hint(con ? "Zdroj pripojený: E ostáva, D = ε₀ε<sub>r</sub>E narastie." : "Zdroj odpojený: D ostáva, E = D/(ε₀ε<sub>r</sub>) klesne.", mk(`Vákuový doskový kondenzátor (h = ${num(h * 1000)} mm) je na napätí ${U} V. ${con ? "Zdroj ostane pripojený" : "Zdroj odpojíš"} a medzeru vyplníš dielektrikom s ε<sub>r</sub> = ${num(er)}. Aká je potom ${con ? "elektrická indukcia" : "intenzita poľa"}?`, val, con ? "C·m⁻²" : "V·m⁻¹", con ? [D0, D0 / er, D0 * (er - 1)] : [E0, E0 * er, E0 / (er - 1)], mteKroky(
+    return kalk(true, hint(con ? "Zdroj pripojený: E ostáva, D = ε₀ε<sub>r</sub>E narastie." : "Zdroj odpojený: D ostáva, E = D/(ε₀ε<sub>r</sub>) klesne.", mk(`Vákuový doskový kondenzátor (h = ${num(h * 1000)} mm) je na napätí ${U} V. ${con ? "Zdroj ostane pripojený" : "Zdroj odpojíš"} a medzeru vyplníš dielektrikom s ε<sub>r</sub> = ${num(er)}. Aká je potom ${con ? "elektrická indukcia" : "intenzita poľa"}?`, val, con ? "C·m⁻²" : "V·m⁻¹", con ? [D0, D0 / er, D0 * (er - 1)] : [E0, E0 * er, E0 / (er - 1)], kroky(
       "Vzorce: E = U/h, D = ε₀ε<sub>r</sub>E a karta <b>Vloženie dielektrika</b>.",
       `Vo vákuu: E₀ = U/h = ${U} / ${num(h)} = ${num(E0)} V/m; D₀ = ε₀E₀ = 8,854·10⁻¹² · ${num(E0)} = ${num(D0)} C/m².`,
       con ? "Zdroj je pripojený, drží napätie U. Preto E = U/h ostane rovnaké a zdroj dodá náboj navyše." : "Zdroj je odpojený, náboj na doskách nemá kam ujsť. Preto σ = D ostane rovnaké.",
-      con ? `D = ε₀ε<sub>r</sub>E = ${num(er)} · ${num(D0)} = ${num(val)} C/m² (${num(er)}-krát viac).` : `E = D/(ε₀ε<sub>r</sub>) = E₀/ε<sub>r</sub> = ${num(E0)} / ${num(er)} = ${num(val)} V/m (${num(er)}-krát menej).`)));
+      con ? `D = ε₀ε<sub>r</sub>E = ${num(er)} · ${num(D0)} = ${num(val)} C/m² (${num(er)}-krát viac).` : `E = D/(ε₀ε<sub>r</sub>) = E₀/ε<sub>r</sub> = ${num(E0)} / ${num(er)} = ${num(val)} V/m (${num(er)}-krát menej).`))));
   },
   () => { const er = rnd([2.1, 3, 4, 5.4, 8]), E = rnd([1, 2, 5, 10]) * 1e6, P = 8.854e-12 * (er - 1) * E;
-    return hint("P = ε₀(ε<sub>r</sub> − 1)E.", mk(`Aká je polarizácia dielektrika s ε<sub>r</sub> = ${num(er)} v poli ${num(E)} V·m⁻¹?`, P, "C·m⁻²", [8.854e-12 * er * E, 8.854e-12 * E, P * 10], mteKroky(
+    return kalk(true, hint("P = ε₀(ε<sub>r</sub> − 1)E.", mk(`Aká je polarizácia dielektrika s ε<sub>r</sub> = ${num(er)} v poli ${num(E)} V·m⁻¹?`, P, "C·m⁻²", [8.854e-12 * er * E, 8.854e-12 * E, P * 10], kroky(
       "Vzorec: <b>Polarizácia</b> P = D − ε₀E = ε₀(ε<sub>r</sub> − 1)E. Od indukcie odčítame časť, ktorú by bolo aj vo vákuu.",
       `ε<sub>r</sub> − 1 = ${num(er)} − 1 = ${num(er - 1)}.`,
       `P = 8,854·10⁻¹² · ${num(er - 1)} · ${num(E)} = ${num(P)} C/m².`,
-      "Pozor: ε₀ε<sub>r</sub>E by bola indukcia D, nie polarizácia.")));
-  }
+      "Pozor: ε₀ε<sub>r</sub>E by bola indukcia D, nie polarizácia."))));
+  },
+  () => { const U = rnd([500, 1000, 2000]), h = rnd([1, 2, 5]), er = rnd([2, 4, 5]), E0 = U / (h * 1e-3), E = E0 / er;
+    return kalk(false, hint("E₀ = U/h; po odpojení zdroja ostane D, E klesne ε<sub>r</sub>-krát.", mk(`Vákuový kondenzátor s doskami ${h} mm od seba nabiješ na ${U} V, odpojíš zdroj a medzeru vyplníš dielektrikom s ε<sub>r</sub> = ${er}. Aká je intenzita poľa v dielektriku?`, E, "V·m⁻¹", [E0, E0 * er, U / h], kroky(
+      "Karty <b>Pole a náboj v kondenzátore</b> a <b>Vloženie dielektrika</b>.",
+      `Vo vákuu: E₀ = U/h = ${U} / ${num(h * 1e-3)} = ${num(E0)} V/m.`,
+      "Zdroj je odpojený: náboj aj D ostanú, pole klesne ε<sub>r</sub>-krát.",
+      `E = E₀/ε<sub>r</sub> = ${num(E0)} / ${er} = ${num(E)} V/m.`)))); }
  ],
  l14: [
   () => { const C = rnd([10, 47, 100, 220, 1000]) * 1e-9, tg = rnd([1, 2, 5, 10]) * 1e-3, U = rnd([230, 400, 1000]), f = rnd([50, 1000]), w = 2 * Math.PI * f, P = U * U * w * C * tg;
-    return hint("P = U²·ω·C·tg δ, ω = 2πf.", mk(`Kondenzátor ${num(C)} F s tg δ = ${num(tg)} je na efektívnom napätí ${U} V, ${f} Hz. Aký je stratový výkon?`, P, "W", [U * U * f * C * tg, P * 2, U * U * w * C], mteKroky(
+    return kalk(true, hint("P = U²·ω·C·tg δ, ω = 2πf.", mk(`Kondenzátor ${num(C)} F s tg δ = ${num(tg)} je na efektívnom napätí ${U} V, ${f} Hz. Aký je stratový výkon?`, P, "W", [U * U * f * C * tg, P * 2, U * U * w * C], kroky(
       "Vzorec: <b>Stratový výkon</b> P<sub>z</sub> = U²·ω·C·tg δ (U je efektívna hodnota).",
       `Uhlová frekvencia: ω = 2πf = 2π · ${f} = ${num(w)} s⁻¹.`,
       `U² = ${U}² = ${num(U * U)} V².`,
       `P<sub>z</sub> = ${num(U * U)} · ${num(w)} · ${num(C)} · ${num(tg)} = ${num(P)} W.`,
-      "Bez tg δ by to bol jalový výkon kondenzátora; stratový je z neho len podiel tg δ.")));
+      "Bez tg δ by to bol jalový výkon kondenzátora; stratový je z neho len podiel tg δ."))));
   },
   () => { const C = rnd([10, 100, 1000]) * 1e-9, R = rnd([1, 10, 100]) * 1e6, f = rnd([50, 1000]), w = 2 * Math.PI * f, tg = 1 / (w * R * C);
-    return hint("Paralelné zapojenie: tg δ = 1/(ω·R<sub>p</sub>·C<sub>p</sub>).", mk(`Stratový kondenzátor má v paralelnom náhradnom zapojení C<sub>p</sub> = ${num(C)} F a R<sub>p</sub> = ${num(R)} Ω. Aký je stratový činiteľ pri ${f} Hz?`, tg, "", [w * R * C, 1 / (f * R * C), tg * 10], mteKroky(
+    return kalk(true, hint("Paralelné zapojenie: tg δ = 1/(ω·R<sub>p</sub>·C<sub>p</sub>).", mk(`Stratový kondenzátor má v paralelnom náhradnom zapojení C<sub>p</sub> = ${num(C)} F a R<sub>p</sub> = ${num(R)} Ω. Aký je stratový činiteľ pri ${f} Hz?`, tg, "", [w * R * C, 1 / (f * R * C), tg * 10], kroky(
       "Vzorec: <b>Stratový činiteľ</b> pre paralelné zapojenie tg δ = 1/(ω·R<sub>p</sub>·C<sub>p</sub>). Čím väčší paralelný odpor, tým menšie straty.",
       `ω = 2πf = 2π · ${f} = ${num(w)} s⁻¹.`,
       `ω·R<sub>p</sub>·C<sub>p</sub> = ${num(w)} · ${num(R)} · ${num(C)} = ${num(w * R * C)}.`,
       `tg δ = 1 / ${num(w * R * C)} = ${num(tg)}.`,
-      "Pozor: ωRC (bez prevrátenia) platí pre sériové zapojenie.")));
+      "Pozor: ωRC (bez prevrátenia) platí pre sériové zapojenie."))));
   },
   () => { const h = rnd([20, 50, 100, 250]) * 1e-6, Up = rnd([2, 5, 10, 20]) * 1e3, Ep = Up / h;
-    return hint("E<sub>p</sub> = U<sub>p</sub>/h, h v metroch.", mk(`Izolačná fólia hrúbky ${num(h * 1e6)} μm prerazí pri napätí ${num(Up)} V. Aká je jej elektrická pevnosť?`, Ep, "V·m⁻¹", [Up * h, Ep / 1000, Ep / 1e6], mteKroky(
+    return kalk(true, hint("E<sub>p</sub> = U<sub>p</sub>/h, h v metroch.", mk(`Izolačná fólia hrúbky ${num(h * 1e6)} μm prerazí pri napätí ${num(Up)} V. Aká je jej elektrická pevnosť?`, Ep, "V·m⁻¹", [Up * h, Ep / 1000, Ep / 1e6], kroky(
       "Vzorec: <b>Elektrická pevnosť</b> E<sub>p</sub> = U<sub>p</sub>/h.",
       `Hrúbka v metroch: h = ${num(h * 1e6)} μm = ${num(h)} m.`,
-      `E<sub>p</sub> = ${num(Up)} / ${num(h)} = ${num(Ep)} V/m = ${num(Ep / 1e6)} kV/mm.`)));
-  }
+      `E<sub>p</sub> = ${num(Up)} / ${num(h)} = ${num(Ep)} V/m = ${num(Ep / 1e6)} kV/mm.`))));
+  },
+  () => { const U = rnd([5, 10, 20, 40]) * 1e3, h = rnd([25, 50, 100]), Ep = U / (h * 1e-6);
+    return kalk(false, hint("E<sub>p</sub> = U<sub>p</sub>/h, h v metroch.", mk(`Fólia hrúbky ${h} μm prerazí pri ${num(U)} V. Aká je jej elektrická pevnosť?`, Ep, "V·m⁻¹", [U * h, Ep / 1000, U / h], kroky(
+      "Karta <b>Elektrická pevnosť</b>.",
+      `h = ${h} μm = ${num(h * 1e-6)} m.`,
+      `E<sub>p</sub> = ${num(U)} / ${num(h * 1e-6)} = ${num(Ep)} V/m = ${num(Ep / 1e6)} kV/mm.`)))); }
  ],
  l10: [
   () => { const [nm, Wg, NC, NV, mu] = rnd([["Si", 1.11, 2.8e25, 1.04e25, 0.183], ["Ge", 0.67, 1.04e25, 6.0e24, 0.58]]), t = rnd([20, 50, 100, 150, 200]), T = t + 273.15, x = Wg * 1.602e-19 / (2 * 1.38e-23 * T), sq = Math.sqrt(NC * NV), ni = sq * Math.exp(-x);
-    return hint("n<sub>i</sub> = √(N<sub>C</sub>N<sub>V</sub>)·e<sup>−W<sub>g</sub>/2kT</sup>, W<sub>g</sub> v J, T v K.", mk(`Vlastný ${nm}: W<sub>g</sub> = ${num(Wg)} eV, N<sub>C</sub> = ${num(NC)} m⁻³, N<sub>V</sub> = ${num(NV)} m⁻³. Aká je koncentrácia nosičov pri ${t} °C podľa vzorca?`, ni, "m⁻³", [sq * Math.exp(-2 * x), ni * 100, ni / 100], mteKroky(
+    return kalk(true, hint("n<sub>i</sub> = √(N<sub>C</sub>N<sub>V</sub>)·e<sup>−W<sub>g</sub>/2kT</sup>, W<sub>g</sub> v J, T v K.", mk(`Vlastný ${nm}: W<sub>g</sub> = ${num(Wg)} eV, N<sub>C</sub> = ${num(NC)} m⁻³, N<sub>V</sub> = ${num(NV)} m⁻³. Aká je koncentrácia nosičov pri ${t} °C podľa vzorca?`, ni, "m⁻³", [sq * Math.exp(-2 * x), ni * 100, ni / 100], kroky(
       "Vzorec: <b>Vlastná koncentrácia</b> n<sub>i</sub> = √(N<sub>C</sub>·N<sub>V</sub>)·e<sup>−W<sub>g</sub>/2kT</sup>.",
       `Prevody: T = ${t} + 273,15 = ${num(T, 5)} K; W<sub>g</sub> = ${num(Wg)} · 1,602·10⁻¹⁹ = ${num(Wg * 1.602e-19)} J.`,
       `Exponent: W<sub>g</sub>/(2kT) = ${num(Wg * 1.602e-19)} / (2 · 1,38·10⁻²³ · ${num(T, 5)}) = ${num(x, 4)}.`,
       `√(N<sub>C</sub>N<sub>V</sub>) = √(${num(NC)} · ${num(NV)}) = ${num(sq)} m⁻³.`,
       `n<sub>i</sub> = ${num(sq)} · e<sup>−${num(x, 4)}</sup> = ${num(ni)} m⁻³.`,
-      "Pozor na dvojku: bez nej by bol exponent dvojnásobný a výsledok úplne iný.")));
+      "Pozor na dvojku: bez nej by bol exponent dvojnásobný a výsledok úplne iný."))));
   },
   () => { const [nm, rho, mu, mus] = rnd([["Ge", 0.47, 0.58, "0,39 + 0,19"], ["Si", 2350, 0.183, "0,135 + 0,048"], ["Ge", 0.5, 0.58, "0,39 + 0,19"], ["Si", 2300, 0.183, "0,135 + 0,048"]]), ni = 1 / (rho * 1.602e-19 * mu);
-    return hint("γ = 1/ρ = q·n<sub>i</sub>(μ<sub>n</sub> + μ<sub>p</sub>).", mk(`Čistý ${nm} má rezistivitu ${num(rho)} Ω·m a pohyblivosti ${mus} m²V⁻¹s⁻¹. Aká je vlastná koncentrácia nosičov?`, ni, "m⁻³", [ni / 2, 2 * ni, ni * mu / 0.39], mteKroky(
+    return kalk(true, hint("γ = 1/ρ = q·n<sub>i</sub>(μ<sub>n</sub> + μ<sub>p</sub>).", mk(`Čistý ${nm} má rezistivitu ${num(rho)} Ω·m a pohyblivosti ${mus} m²V⁻¹s⁻¹. Aká je vlastná koncentrácia nosičov?`, ni, "m⁻³", [ni / 2, 2 * ni, ni * mu / 0.39], kroky(
       "Vzorec: <b>Konduktivita vlastného polovodiča</b> γ = 1/ρ = q·n<sub>i</sub>·(μ<sub>n</sub> + μ<sub>p</sub>). Vo vlastnom polovodiči je n = p = n<sub>i</sub>, preto sa pohyblivosti sčítajú.",
       `Vyjadri n<sub>i</sub>: n<sub>i</sub> = 1/(ρ·q·(μ<sub>n</sub> + μ<sub>p</sub>)).`,
       `Súčet pohyblivostí: ${mus} = ${num(mu)} m²V⁻¹s⁻¹.`,
-      `n<sub>i</sub> = 1 / (${num(rho)} · 1,602·10⁻¹⁹ · ${num(mu)}) = ${num(ni)} m⁻³.`)));
+      `n<sub>i</sub> = 1 / (${num(rho)} · 1,602·10⁻¹⁹ · ${num(mu)}) = ${num(ni)} m⁻³.`))));
   },
   () => { const r = rnd([0.5, 0.55, 0.67, 0.8, 1.5]), Wg = rnd([1.11, 0.67, 1.43]), T = rnd([100, 200, 300, 400, 500]), kT = 1.38e-23 * T / 1.602e-19, L = Math.log(r), W = Wg / 2 + 0.75 * kT * L;
-    return hint("W<sub>F</sub> − W<sub>V</sub> = W<sub>g</sub>/2 + ¾kT·ln(m<sub>p</sub>/m<sub>n</sub>), kT prepočítaj na eV.", mk(`Vlastný polovodič má W<sub>g</sub> = ${num(Wg)} eV a pomer efektívnych hmotností m<sub>p</sub>/m<sub>n</sub> = ${num(r)}. Ako vysoko nad W<sub>V</sub> leží Fermiho hladina pri ${T} K?`, W, "eV", [Wg / 2, Wg / 2 - 0.75 * kT * L, Wg / 2 + 0.5 * kT * L + 0.01], mteKroky(
+    return kalk(true, hint("W<sub>F</sub> − W<sub>V</sub> = W<sub>g</sub>/2 + ¾kT·ln(m<sub>p</sub>/m<sub>n</sub>), kT prepočítaj na eV.", mk(`Vlastný polovodič má W<sub>g</sub> = ${num(Wg)} eV a pomer efektívnych hmotností m<sub>p</sub>/m<sub>n</sub> = ${num(r)}. Ako vysoko nad W<sub>V</sub> leží Fermiho hladina pri ${T} K?`, W, "eV", [Wg / 2, Wg / 2 - 0.75 * kT * L, Wg / 2 + 0.5 * kT * L + 0.01], kroky(
       "Vzorec: <b>Fermiho hladina vlastného polovodiča</b> W<sub>F</sub> − W<sub>V</sub> = W<sub>g</sub>/2 + ¾kT·ln(m<sub>p</sub>/m<sub>n</sub>).",
       `Prvý člen: W<sub>g</sub>/2 = ${num(Wg)}/2 = ${num(Wg / 2, 4)} eV (pri 0 K by to bol celý výsledok).`,
       `kT v eV: 1,38·10⁻²³ · ${T} / 1,602·10⁻¹⁹ = ${num(kT, 3)} eV.`,
       `ln(${num(r)}) = ${num(L, 3)}; druhý člen ¾ · ${num(kT, 3)} · (${num(L, 3)}) = ${num(0.75 * kT * L, 3)} eV${r < 1 ? " (záporný, lebo m<sub>p</sub> &lt; m<sub>n</sub>)" : ""}.`,
-      `W<sub>F</sub> − W<sub>V</sub> = ${num(Wg / 2, 4)} + (${num(0.75 * kT * L, 3)}) = ${num(W, 4)} eV.`), 4));
-  }
+      `W<sub>F</sub> − W<sub>V</sub> = ${num(Wg / 2, 4)} + (${num(0.75 * kT * L, 3)}) = ${num(W, 4)} eV.`), 4)));
+  },
+  () => { const [n, p] = rnd([[1e20, 1e12], [1e18, 1e14], [1e21, 1e11], [1e22, 1e10]]), ni = Math.sqrt(n * p);
+    return kalk(false, hint("n·p = n<sub>i</sub>², teda n<sub>i</sub> = √(n·p).", mk(`V polovodiči je pri danej teplote ${num(n)} elektrónov a ${num(p)} dier v m³. Aká je vlastná koncentrácia n<sub>i</sub>?`, ni, "m⁻³", [n * p, (n + p) / 2, n / p], kroky(
+      "Karta <b>Rovnováha</b>: n·p = n<sub>i</sub>².",
+      `n·p = ${num(n)} · ${num(p)} = ${num(n * p)} m⁻⁶ (exponenty sa sčítajú).`,
+      `n<sub>i</sub> = √${num(n * p)} = ${num(ni)} m⁻³ (odmocnina z 10<sup>2k</sup> je 10<sup>k</sup>).`)))); }
  ],
  l11: [
   () => { const [nm, N, ni, mn, mp, nmS] = rnd([["Ge", 4.41e28, 2.4e19, 0.39, 0.19, "germánia"], ["Si", 5.0e28, 1.45e16, 0.135, 0.048, "kremíka"]]), [pr, typ, pn] = rnd([["antimónu", "N", "Antimón"], ["fosforu", "N", "Fosfor"], ["arzénu", "N", "Arzén"], ["bóru", "P", "Bór"], ["gália", "P", "Gálium"], ["india", "P", "Indium"]]), at = rnd([0.001, 0.0001, 0.01, 0.00001]), Nd = at / 100 * N, min = ni * ni / Nd, mu1 = typ === "N" ? mn : mp, mu2 = typ === "N" ? mp : mn, g = 1.602e-19 * (Nd * mu1 + min * mu2);
-    return hint(`${typ === "N" ? "Donor (5. skupina)" : "Akceptor (3. skupina)"}: väčšinové = (at. %/100)·N, menšinové = n<sub>i</sub>²/väčšinové, γ = q(nμ<sub>n</sub> + pμ<sub>p</sub>).`, mk(`Vzorka ${nmS} (N = ${num(N)} m⁻³, n<sub>i</sub> = ${num(ni)} m⁻³) obsahuje ${mteC(at)} at. % ${pr}, všetky ionizované. Aká je konduktivita?`, g, "S·m⁻¹", [1.602e-19 * Nd * mu2, g * 100, g / 100], mteKroky(
+    return kalk(true, hint(`${typ === "N" ? "Donor (5. skupina)" : "Akceptor (3. skupina)"}: väčšinové = (at. %/100)·N, menšinové = n<sub>i</sub>²/väčšinové, γ = q(nμ<sub>n</sub> + pμ<sub>p</sub>).`, mk(`Vzorka ${nmS} (N = ${num(N)} m⁻³, n<sub>i</sub> = ${num(ni)} m⁻³) obsahuje ${mteC(at)} at. % ${pr}, všetky ionizované. Aká je konduktivita?`, g, "S·m⁻¹", [1.602e-19 * Nd * mu2, g * 100, g / 100], kroky(
       typ === "N" ? `Typ prímesi: ${pn} je v 5. skupine, má elektrón navyše → donor, polovodič typu N. Väčšinové nosiče sú elektróny.` : `Typ prímesi: ${pn} je v 3. skupine, má o elektrón menej → akceptor, polovodič typu P. Väčšinové nosiče sú diery.`,
       `Atómové percentá: ${mteC(at)} % = ${num(at / 100)} zo všetkých atómov; ${typ === "N" ? "N<sub>D</sub>" : "N<sub>A</sub>"} = ${num(at / 100)} · ${num(N)} = ${num(Nd)} m⁻³.`,
       `Plná ionizácia: väčšinové ${typ === "N" ? "n<sub>n</sub>" : "p<sub>p</sub>"} = ${num(Nd)} m⁻³.`,
       `Menšinové z n·p = n<sub>i</sub>²: ${typ === "N" ? "p<sub>n</sub>" : "n<sub>p</sub>"} = (${num(ni)})² / ${num(Nd)} = ${num(min)} m⁻³.`,
       `Vzorec <b>Konduktivita</b> γ = q(n·μ<sub>n</sub> + p·μ<sub>p</sub>) = 1,602·10⁻¹⁹ · (${num(Nd)} · ${mteC(mu1)} + ${num(min)} · ${mteC(mu2)}) = ${num(g)} S·m⁻¹.`,
-      `Väčšinové nosiče násob pohyblivosťou ${typ === "N" ? "elektrónov μ<sub>n</sub>" : "dier μ<sub>p</sub>"}; menšinový člen je zanedbateľný.`)));
+      `Väčšinové nosiče násob pohyblivosťou ${typ === "N" ? "elektrónov μ<sub>n</sub>" : "dier μ<sub>p</sub>"}; menšinový člen je zanedbateľný.`))));
   },
   () => { const [nm, ni] = rnd([["Si", 1.45e16], ["Ge", 2.4e19], ["Si", 9.65e15]]), Nd = rnd([1e20, 1e21, 5e21, 1e22, 1e23]), p = ni * ni / Nd;
-    return hint("p<sub>n</sub> = n<sub>i</sub>²/n<sub>n</sub>, n<sub>n</sub> ≈ N<sub>D</sub>.", mk(`${nm} typu N má N<sub>D</sub> = ${num(Nd)} m⁻³ (plná ionizácia), n<sub>i</sub> = ${num(ni)} m⁻³. Aká je koncentrácia menšinových dier?`, p, "m⁻³", [ni, Nd, p * 1000], mteKroky(
+    return kalk(true, hint("p<sub>n</sub> = n<sub>i</sub>²/n<sub>n</sub>, n<sub>n</sub> ≈ N<sub>D</sub>.", mk(`${nm} typu N má N<sub>D</sub> = ${num(Nd)} m⁻³ (plná ionizácia), n<sub>i</sub> = ${num(ni)} m⁻³. Aká je koncentrácia menšinových dier?`, p, "m⁻³", [ni, Nd, p * 1000], kroky(
       "Vzorce: <b>Plná ionizácia – N typ</b> n<sub>n</sub> ≈ N<sub>D</sub> a <b>Rovnováha</b> n·p = n<sub>i</sub>².",
       `Väčšinové elektróny: n<sub>n</sub> = N<sub>D</sub> = ${num(Nd)} m⁻³.`,
       `n<sub>i</sub>² = (${num(ni)})² = ${num(ni * ni)} m⁻⁶.`,
       `p<sub>n</sub> = n<sub>i</sub>²/n<sub>n</sub> = ${num(ni * ni)} / ${num(Nd)} = ${num(p)} m⁻³.`,
-      "Kontrola: dier je oveľa menej ako n<sub>i</sub>, lebo nadbytok elektrónov zvýši rekombináciu.")));
-  }
+      "Kontrola: dier je oveľa menej ako n<sub>i</sub>, lebo nadbytok elektrónov zvýši rekombináciu."))));
+  },
+  () => { const ni = rnd([1e16, 1e13, 2e19]), Nd = rnd([1e20, 1e22, 2e22]), p = ni * ni / Nd;
+    return kalk(false, hint("p<sub>n</sub> = n<sub>i</sub>²/N<sub>D</sub>.", mk(`Polovodič typu N má N<sub>D</sub> = ${num(Nd)} m⁻³ (plná ionizácia), n<sub>i</sub> = ${num(ni)} m⁻³. Koľko je menšinových dier?`, p, "m⁻³", [ni, Nd, ni / Nd], kroky(
+      "Karty <b>Plná ionizácia – N typ</b> a <b>Rovnováha</b>.",
+      `n<sub>n</sub> = N<sub>D</sub> = ${num(Nd)} m⁻³.`,
+      `n<sub>i</sub>² = (${num(ni)})² = ${num(ni * ni)} m⁻⁶.`,
+      `p<sub>n</sub> = ${num(ni * ni)} / ${num(Nd)} = ${num(p)} m⁻³.`)))); }
  ],
  l12: [
   () => { const [nm, mu] = rnd([["elektrónov v Si", 0.135], ["dier v Si", 0.048], ["elektrónov v Ge", 0.39], ["dier v Ge", 0.19], ["elektrónov v GaAs", 0.95]]), T = rnd([250, 300, 350, 400]), U = 1.38e-23 * T / 1.602e-19, D = mu * U;
-    return hint("Einsteinov vzťah D = μ·kT/q.", mk(`Aký je difúzny koeficient ${nm} (μ = ${num(mu)} m²V⁻¹s⁻¹) pri ${T} K?`, D, "m²·s⁻¹", [mu / U, D * 100, mu / 0.0259], mteKroky(
+    return kalk(true, hint("Einsteinov vzťah D = μ·kT/q.", mk(`Aký je difúzny koeficient ${nm} (μ = ${num(mu)} m²V⁻¹s⁻¹) pri ${T} K?`, D, "m²·s⁻¹", [mu / U, D * 100, mu / 0.0259], kroky(
       "Vzorec: <b>Einsteinov vzťah</b> D/μ = kT/q, teda D = μ·kT/q.",
       `Tepelné napätie: kT/q = 1,38·10⁻²³ · ${T} / 1,602·10⁻¹⁹ = ${num(U, 3)} V.`,
-      `D = ${num(mu)} · ${num(U, 3)} = ${num(D)} m²/s (= ${num(D * 1e4)} cm²/s).`)));
+      `D = ${num(mu)} · ${num(U, 3)} = ${num(D)} m²/s (= ${num(D * 1e4)} cm²/s).`))));
   },
   () => { const r = rnd([0.26, 0.5, 1, 0.067]), T = rnd([77, 300, 400]), m = r * 9.109e-31, v = Math.sqrt(3 * 1.38e-23 * T / m);
-    return hint("v<sub>t</sub> = √(3kT/m<sub>n</sub>).", mk(`Aká je tepelná rýchlosť elektrónu s efektívnou hmotnosťou ${num(r)}·m₀ pri ${T} K?`, v, "m·s⁻¹", [v * v / 1e5, Math.sqrt(1.38e-23 * T / m), v / 1000], mteKroky(
+    return kalk(true, hint("v<sub>t</sub> = √(3kT/m<sub>n</sub>).", mk(`Aká je tepelná rýchlosť elektrónu s efektívnou hmotnosťou ${num(r)}·m₀ pri ${T} K?`, v, "m·s⁻¹", [v * v / 1e5, Math.sqrt(1.38e-23 * T / m), v / 1000], kroky(
       "Vzorec: <b>Tepelná rýchlosť</b> v<sub>t</sub> = √(3kT/m<sub>n</sub>), z rovnosti ½m v² = 3/2·kT.",
       `Efektívna hmotnosť: m<sub>n</sub> = ${num(r)} · 9,109·10⁻³¹ = ${num(m)} kg.`,
       `3kT = 3 · 1,38·10⁻²³ · ${T} = ${num(3 * 1.38e-23 * T)} J.`,
-      `v<sub>t</sub> = √(${num(3 * 1.38e-23 * T)} / ${num(m)}) = ${num(v)} m/s.`)));
-  }
+      `v<sub>t</sub> = √(${num(3 * 1.38e-23 * T)} / ${num(m)}) = ${num(v)} m/s.`))));
+  },
+  () => { const mu = rnd([0.1, 0.2, 0.4, 0.04]), D = mu * 0.025;
+    return kalk(false, hint("D = μ·kT/q, pri izbovej teplote kT/q ≈ 0,025 V.", mk(`Nosiče majú pohyblivosť ${mteC(mu)} m²V⁻¹s⁻¹. Aký je ich difúzny koeficient pri izbovej teplote (kT/q ≈ 0,025 V)?`, D, "m²·s⁻¹", [mu / 0.025, D * 10, mu], kroky(
+      "Karta <b>Einsteinov vzťah</b>: D = μ·kT/q.",
+      `D = ${mteC(mu)} · 0,025 = ${num(D)} m²/s.`)))); }
  ],
  l8: [
   () => { const H = rnd([5, 10, 20, 50, 100]), Jm = rnd([1, 2, 3, 5, 8]) * 1e-6, mu0 = 4 * Math.PI * 1e-7, k = Jm / (mu0 * H), B = mu0 * H + Jm;
-    return hint("κ = J<sub>m</sub>/(μ₀H), μ<sub>r</sub> = 1 + κ.", mk(`V poli H = ${H} A·m⁻¹ má látka magnetickú polarizáciu ${num(Jm)} T. Aká je jej relatívna permeabilita?`, 1 + k, "", [k, B / mu0, 1 - k], mteKroky(
+    return kalk(true, hint("κ = J<sub>m</sub>/(μ₀H), μ<sub>r</sub> = 1 + κ.", mk(`V poli H = ${H} A·m⁻¹ má látka magnetickú polarizáciu ${num(Jm)} T. Aká je jej relatívna permeabilita?`, 1 + k, "", [k, B / mu0, 1 - k], kroky(
       "Vzorce: <b>Indukcia a polarizácia</b> J<sub>m</sub> = μ₀M, <b>Susceptibilita</b> M = κH, <b>Permeabilita</b> μ<sub>r</sub> = 1 + κ.",
       `μ₀H = 4π·10⁻⁷ · ${H} = ${num(mu0 * H)} T (to by bola indukcia vo vákuu).`,
       `κ = J<sub>m</sub>/(μ₀H) = ${num(Jm)} / ${num(mu0 * H)} = ${num(k)}.`,
       `μ<sub>r</sub> = 1 + κ = ${num(1 + k, 4)}.`,
-      `Kontrola: B = μ₀H + J<sub>m</sub> = ${num(B)} T a B/(μ₀H) = ${num(B / (mu0 * H), 4)}.`), 4));
+      `Kontrola: B = μ₀H + J<sub>m</sub> = ${num(B)} T a B/(μ₀H) = ${num(B / (mu0 * H), 4)}.`), 4)));
   },
   () => { const k1 = rnd([0.8, 1.0, 1.4, 2.0]) * 1e-3, t1 = rnd([20, 25]), T1 = t1 + 273.15, T2 = rnd([77.3, 150, 200, 373.15]), H = rnd([1e5, 5e5, 1e6]), k2 = k1 * T1 / T2, M = k2 * H;
-    return hint("Curieho zákon κ₂ = κ₁T₁/T₂ (K), potom M = κH.", mk(`Paramagnetikum má pri ${t1} °C susceptibilitu ${num(k1)}. Aká je jeho magnetizácia v poli ${num(H)} A·m⁻¹ pri ${num(T2, 4)} K?`, M, "A·m⁻¹", [k1 * H, k1 * t1 / T2 * H, M * 4 * Math.PI * 1e-7], mteKroky(
+    return kalk(true, hint("Curieho zákon κ₂ = κ₁T₁/T₂ (K), potom M = κH.", mk(`Paramagnetikum má pri ${t1} °C susceptibilitu ${num(k1)}. Aká je jeho magnetizácia v poli ${num(H)} A·m⁻¹ pri ${num(T2, 4)} K?`, M, "A·m⁻¹", [k1 * H, k1 * t1 / T2 * H, M * 4 * Math.PI * 1e-7], kroky(
       "Vzorce: <b>Curieho zákon</b> κ = C/T, teda κ₂ = κ₁·T₁/T₂, a <b>Susceptibilita</b> M = κH.",
       `Teplota v kelvinoch: T₁ = ${t1} + 273,15 = ${num(T1, 5)} K; T₂ = ${num(T2, 4)} K.`,
       `κ₂ = ${num(k1)} · ${num(T1, 5)} / ${num(T2, 4)} = ${num(k2)} (${T2 < T1 ? "pri nižšej teplote väčšia" : "pri vyššej teplote menšia"}).`,
-      `M = κ₂·H = ${num(k2)} · ${num(H)} = ${num(M)} A/m.`)));
-  }
+      `M = κ₂·H = ${num(k2)} · ${num(H)} = ${num(M)} A/m.`))));
+  },
+  () => { const k1 = rnd([1, 2, 3, 4]) * 1e-3, T1 = 300, T2 = rnd([100, 150, 600]), k2 = k1 * T1 / T2;
+    return kalk(false, hint("Curieho zákon κ₂ = κ₁·T₁/T₂.", mk(`Paramagnetikum má pri 300 K susceptibilitu ${num(k1)}. Aká je pri ${T2} K?`, k2, "", [k1 * T2 / T1, k1, k1 * (T1 - T2) / T1 || k1 * 2], kroky(
+      "Karta <b>Curieho zákon</b>: κ = C/T, teda κ₂ = κ₁·T₁/T₂ (teploty v K).",
+      `T₁/T₂ = 300/${T2} = ${num(T1 / T2)}.`,
+      `κ₂ = ${num(k1)} · ${num(T1 / T2)} = ${num(k2)}. ${T2 < T1 ? "Pri nižšej teplote je väčšia." : "Pri vyššej teplote je menšia."}`)))); }
  ],
  l9: [
   () => { const ph = rnd([0.5, 0.8, 1.1, 1.5]), pv = rnd([0.1, 0.2, 0.3, 0.5]), f1 = 50, f2 = rnd([100, 150, 200, 400]), x = f2 / f1, p = x * ph + x * x * pv;
-    return hint("p(f₂) = (f₂/f₁)·p<sub>h</sub> + (f₂/f₁)²·p<sub>v</sub>.", mk(`Plech má pri 50 Hz hysterézne straty ${num(ph)} W/kg a straty vírivými prúdmi ${num(pv)} W/kg. Aké sú celkové merné straty pri ${f2} Hz (rovnaká amplitúda B)?`, p, "W/kg", [x * (ph + pv), x * x * (ph + pv), ph + pv], mteKroky(
+    return kalk(true, hint("p(f₂) = (f₂/f₁)·p<sub>h</sub> + (f₂/f₁)²·p<sub>v</sub>.", mk(`Plech má pri 50 Hz hysterézne straty ${num(ph)} W/kg a straty vírivými prúdmi ${num(pv)} W/kg. Aké sú celkové merné straty pri ${f2} Hz (rovnaká amplitúda B)?`, p, "W/kg", [x * (ph + pv), x * x * (ph + pv), ph + pv], kroky(
       "Vzorec: <b>Straty pri inej frekvencii</b>. Hysterézne straty rastú s f (rovnaká energia na každý cyklus), vírivé s f².",
       `Pomer frekvencií: x = f₂/f₁ = ${f2}/50 = ${x}.`,
       `Hysterézne: x·p<sub>h</sub> = ${x} · ${num(ph)} = ${num(x * ph)} W/kg.`,
       `Vírivé: x²·p<sub>v</sub> = ${x * x} · ${num(pv)} = ${num(x * x * pv)} W/kg.`,
-      `Spolu p = ${num(x * ph)} + ${num(x * x * pv)} = ${num(p)} W/kg.`)));
+      `Spolu p = ${num(x * ph)} + ${num(x * x * pv)} = ${num(p)} W/kg.`))));
   },
   () => { const ph = rnd([0.5, 1, 1.5, 2]), pv = rnd([0.5, 1, 1.5]), f3 = rnd([300, 400, 500]), p1 = ph + pv, p2 = 2 * ph + 4 * pv, x = f3 / 100, p3 = x * ph + x * x * pv;
-    return hint("Dve rovnice: p₁ = p<sub>h</sub> + p<sub>v</sub>, p₂ = 2p<sub>h</sub> + 4p<sub>v</sub>; potom p₃ = x·p<sub>h</sub> + x²·p<sub>v</sub>.", mk(`Celkové merné straty ocele sú ${num(p1)} W/kg pri 100 Hz a ${num(p2)} W/kg pri 200 Hz. Aké budú pri ${f3} Hz?`, p3, "W/kg", [p1 * x, p1 * x * x, p2 * x / 2], mteKroky(
+    return kalk(true, hint("Dve rovnice: p₁ = p<sub>h</sub> + p<sub>v</sub>, p₂ = 2p<sub>h</sub> + 4p<sub>v</sub>; potom p₃ = x·p<sub>h</sub> + x²·p<sub>v</sub>.", mk(`Celkové merné straty ocele sú ${num(p1)} W/kg pri 100 Hz a ${num(p2)} W/kg pri 200 Hz. Aké budú pri ${f3} Hz?`, p3, "W/kg", [p1 * x, p1 * x * x, p2 * x / 2], kroky(
       "Vzorec: <b>Rozdelenie strát</b>. Neznáme sú p<sub>h</sub> a p<sub>v</sub> pri 100 Hz; dve merania dajú dve rovnice.",
       `100 Hz (x = 1): p<sub>h</sub> + p<sub>v</sub> = ${num(p1)}. 200 Hz (x = 2): 2p<sub>h</sub> + 4p<sub>v</sub> = ${num(p2)}.`,
       `Z prvej p<sub>h</sub> = ${num(p1)} − p<sub>v</sub>; dosaď do druhej: 2·${num(p1)} − 2p<sub>v</sub> + 4p<sub>v</sub> = ${num(p2)} → 2p<sub>v</sub> = ${num(p2 - 2 * p1)} → p<sub>v</sub> = ${num(pv)} W/kg, p<sub>h</sub> = ${num(ph)} W/kg.`,
-      `Pri ${f3} Hz je x = ${x}: p = ${x}·${num(ph)} + ${x * x}·${num(pv)} = ${num(p3)} W/kg.`)));
-  }
+      `Pri ${f3} Hz je x = ${x}: p = ${x}·${num(ph)} + ${x * x}·${num(pv)} = ${num(p3)} W/kg.`))));
+  },
+  () => { const ph = rnd([1, 2, 3]), pv = rnd([1, 2]), x = rnd([2, 3, 4]), p = x * ph + x * x * pv;
+    return kalk(false, hint("p = x·p<sub>h</sub> + x²·p<sub>v</sub>, x = f₂/f₁.", mk(`Pri 50 Hz má plech hysterézne straty ${ph} W/kg a vírivé ${pv} W/kg. Aké sú celkové straty pri ${50 * x} Hz (rovnaká amplitúda B)?`, p, "W/kg", [x * (ph + pv), x * x * (ph + pv), ph + pv], kroky(
+      "Karta <b>Straty pri inej frekvencii</b>.",
+      `x = ${50 * x}/50 = ${x}.`,
+      `Hysterézne: ${x} · ${ph} = ${x * ph} W/kg; vírivé: ${x}² · ${pv} = ${x * x * pv} W/kg.`,
+      `Spolu ${p} W/kg.`)))); }
  ],
  l5: [
   () => { const n = rnd([5.0e28, 5.86e28, 8.42e28, 8.5e28]), S = rnd([0.5, 1, 1.5, 2.5, 4]), v = rnd([1.0e-4, 1.5e-4, 2.0e-4, 3.0e-4]), I = n * 1.602e-19 * S * 1e-6 * v, Ss = mteC(S);
-    return hint("I = n·q·S·v, prierez v m².", mk(`Vodič s prierezom ${Ss} mm² má ${num(n)} voľných elektrónov v m³ a driftová rýchlosť je ${num(v)} m·s⁻¹. Aký tečie prúd?`, I, "A", [I * 1e6, I / 1000, I * 1000], mteKroky(
+    return kalk(true, hint("I = n·q·S·v, prierez v m².", mk(`Vodič s prierezom ${Ss} mm² má ${num(n)} voľných elektrónov v m³ a driftová rýchlosť je ${num(v)} m·s⁻¹. Aký tečie prúd?`, I, "A", [I * 1e6, I / 1000, I * 1000], kroky(
       "Vzorec: <b>Prúd a drift</b> I = n·q·S·v. Za 1 s prejdú prierezom elektróny z valca s dĺžkou v.",
       `Prierez v m²: S = ${Ss} mm² = ${num(S * 1e-6)} m² (1 mm² = 10⁻⁶ m²).`,
-      `I = ${num(n)} · 1,602·10⁻¹⁹ · ${num(S * 1e-6)} · ${num(v)} = ${num(I)} A.`)));
+      `I = ${num(n)} · 1,602·10⁻¹⁹ · ${num(S * 1e-6)} · ${num(v)} = ${num(I)} A.`))));
   },
   () => { const l = rnd([10, 15, 20, 25, 50]), S = rnd([0.1, 0.25, 0.5, 0.75, 1]), rho = rnd([1.72e-8, 2.94e-8, 1.6e-8]), R = rho * l / (S * 1e-6), Ss = mteC(S);
-    return hint("ρ = R·S/l, S v m².", mk(`Drôt dĺžky ${l} m s prierezom ${Ss} mm² má odpor ${num(R, 3)} Ω. Aká je jeho rezistivita?`, rho, "Ω·m", [rho * 1e6, rho * 1e3, rho / 1e2], mteKroky(
+    return kalk(true, hint("ρ = R·S/l, S v m².", mk(`Drôt dĺžky ${l} m s prierezom ${Ss} mm² má odpor ${num(R, 3)} Ω. Aká je jeho rezistivita?`, rho, "Ω·m", [rho * 1e6, rho * 1e3, rho / 1e2], kroky(
       "Vzorec: <b>Odpor drôtu</b> R = ρ·l/S, vyjadríme ρ = R·S/l.",
       `Prierez v m²: S = ${Ss} mm² = ${num(S * 1e-6)} m².`,
       `ρ = ${num(R, 3)} · ${num(S * 1e-6)} / ${l} = ${num(rho)} Ω·m.`,
-      `Prevod: ${num(rho)} Ω·m = ${num(rho * 1e6)} Ω·mm²·m⁻¹ (krát 10⁶).`)));
+      `Prevod: ${num(rho)} Ω·m = ${num(rho * 1e6)} Ω·mm²·m⁻¹ (krát 10⁶).`))));
   },
   () => { const [nm, rho, n] = rnd([["meď", 1.72e-8, 8.42e28], ["striebro", 1.6e-8, 5.86e28], ["hliník", 2.94e-8, 1.81e29], ["zlato", 2.2e-8, 5.9e28]]), E = rnd([0.05, 0.1, 1, 10, 100]), mu = 1 / (n * 1.602e-19 * rho), v = mu * E;
-    return hint("μ = 1/(n·q·ρ), v = μ·E.", mk(`V kove ${nm} (ρ = ${num(rho)} Ω·m, n = ${num(n)} m⁻³) je pole ${num(E)} V·m⁻¹. Aká je driftová rýchlosť elektrónov?`, v, "m·s⁻¹", [mu, v * 1000, n * 1.602e-19 * rho * E], mteKroky(
+    return kalk(true, hint("μ = 1/(n·q·ρ), v = μ·E.", mk(`V kove ${nm} (ρ = ${num(rho)} Ω·m, n = ${num(n)} m⁻³) je pole ${num(E)} V·m⁻¹. Aká je driftová rýchlosť elektrónov?`, v, "m·s⁻¹", [mu, v * 1000, n * 1.602e-19 * rho * E], kroky(
       "Vzorce: <b>Konduktivita</b> γ = 1/ρ = n·q·μ → μ = 1/(n·q·ρ), a <b>Pohyblivosť</b> v = μ·E.",
       `μ = 1 / (${num(n)} · 1,602·10⁻¹⁹ · ${num(rho)}) = ${num(mu)} m²V⁻¹s⁻¹.`,
-      `v = μ·E = ${num(mu)} · ${num(E)} = ${num(v)} m/s.`)));
+      `v = μ·E = ${num(mu)} · ${num(E)} = ${num(v)} m/s.`))));
   },
   () => { const R0 = rnd([20, 30, 41.8, 50, 100]), dt = rnd([20, 30, 45, 60, 80]), a = 3.93e-3, R = R0 * (1 + a * dt), t = 20 + dt;
-    return hint("R = R₀[1 + α(ϑ − ϑ₀)] → ϑ = ϑ₀ + (R/R₀ − 1)/α.", mk(`Medená cievka má pri 20 °C odpor ${num(R0, 4)} Ω, po zahriatí ${num(R, 4)} Ω (α = 3,93·10⁻³ K⁻¹). Aká je teplota vinutia?`, t, "°C", [dt, 20 + dt / 2, 20 + dt * 2], mteKroky(
+    return kalk(true, hint("R = R₀[1 + α(ϑ − ϑ₀)] → ϑ = ϑ₀ + (R/R₀ − 1)/α.", mk(`Medená cievka má pri 20 °C odpor ${num(R0, 4)} Ω, po zahriatí ${num(R, 4)} Ω (α = 3,93·10⁻³ K⁻¹). Aká je teplota vinutia?`, t, "°C", [dt, 20 + dt / 2, 20 + dt * 2], kroky(
       "Vzorec: <b>Teplotná závislosť</b> R = R₀[1 + α(ϑ − ϑ₀)], ϑ₀ = 20 °C.",
       `Pomer odporov: R/R₀ = ${num(R, 4)} / ${num(R0, 4)} = ${num(R / R0, 4)}.`,
       `Oteplenie: Δϑ = (R/R₀ − 1)/α = ${num(R / R0 - 1, 3)} / 3,93·10⁻³ = ${num(dt, 3)} °C.`,
-      `Teplota: ϑ = 20 + ${num(dt, 3)} = ${num(t, 3)} °C. Nezabudni pripočítať východiskových 20 °C.`)));
-  }
+      `Teplota: ϑ = 20 + ${num(dt, 3)} = ${num(t, 3)} °C. Nezabudni pripočítať východiskových 20 °C.`))));
+  },
+  () => { const rho = rnd([1.5, 2, 3]) * 1e-8, l = rnd([50, 100, 200, 300]), S = rnd([0.5, 1, 1.5, 2]), R = rho * l / (S * 1e-6);
+    return kalk(false, hint("R = ρ·l/S, prierez v m² (1 mm² = 10⁻⁶ m²).", mk(`Drôt s rezistivitou ${num(rho)} Ω·m je dlhý ${l} m a má prierez ${mteC(S)} mm². Aký má odpor?`, R, "Ω", [R * 1e6, rho * l / S, R / 1000], kroky(
+      "Karta <b>Odpor drôtu</b>: R = ρ·l/S.",
+      `Prierez: ${mteC(S)} mm² = ${num(S * 1e-6)} m².`,
+      `ρ·l = ${num(rho)} · ${l} = ${num(rho * l)} Ω·m².`,
+      `R = ${num(rho * l)} / ${num(S * 1e-6)} = ${num(R)} Ω.`)))); }
  ],
  l6: [
   () => { const V2 = rnd([4.29, 4.5, 4.65]), V1 = rnd([4.14, 4.25, 4.3, 4.0]), n2 = rnd([8.42e28, 8.47e28]), n1 = rnd([5.53e28, 5.86e28, 1.81e29]), t = rnd([20, 25, 100]), T = t + 273.15, kq = 1.38e-23 * T / 1.602e-19, L = Math.log(n2 / n1), U = V2 - V1 + kq * L;
-    return hint("U₁₂ = V₂ − V₁ + (kT/e)·ln(n₂/n₁), T v K.", mk(`Kov 2 má výstupný potenciál ${num(V2, 3)} V a n₂ = ${num(n2)} m⁻³, kov 1 má ${num(V1, 3)} V a n₁ = ${num(n1)} m⁻³. Aké je dotykové napätie U₁₂ pri ${t} °C?`, U, "V", [V2 - V1, U + 0.1, U + 0.05], mteKroky(
+    return kalk(true, hint("U₁₂ = V₂ − V₁ + (kT/e)·ln(n₂/n₁), T v K.", mk(`Kov 2 má výstupný potenciál ${num(V2, 3)} V a n₂ = ${num(n2)} m⁻³, kov 1 má ${num(V1, 3)} V a n₁ = ${num(n1)} m⁻³. Aké je dotykové napätie U₁₂ pri ${t} °C?`, U, "V", [V2 - V1, U + 0.1, U + 0.05], kroky(
       "Vzorec: <b>Dotykové napätie</b> U₁₂ = V₂ − V₁ + (kT/e)·ln(n₂/n₁).",
       `Rozdiel výstupných potenciálov: V₂ − V₁ = ${num(V2, 3)} − ${num(V1, 3)} = ${num(V2 - V1, 3)} V.`,
       `Tepelné napätie: kT/e = 1,38·10⁻²³ · ${num(T, 5)} / 1,602·10⁻¹⁹ = ${num(kq, 4)} V (T = ${t} + 273,15 K).`,
       `ln(n₂/n₁) = ln(${num(n2 / n1, 3)}) = ${num(L, 3)}.`,
-      `U₁₂ = ${num(V2 - V1, 3)} + ${num(kq, 4)} · (${num(L, 3)}) = ${num(U, 3)} V. Rozhoduje rozdiel potenciálov, druhý člen je malá korekcia.`)));
+      `U₁₂ = ${num(V2 - V1, 3)} + ${num(kq, 4)} · (${num(L, 3)}) = ${num(U, 3)} V. Rozhoduje rozdiel potenciálov, druhý člen je malá korekcia.`))));
   },
   () => { const n2 = rnd([8.42e28, 8.47e28]), n1 = rnd([5.53e28, 5.86e28, 2.6e28]), dT = rnd([20, 50, 65, 100, 150]), L = Math.log(n2 / n1), U = 1.38e-23 * dT / 1.602e-19 * L;
-    return hint("U<sub>T</sub> = (k/e)·ΔT·ln(n₂/n₁), výstupné potenciály sa odčítajú.", mk(`Termočlánok z dvoch kovov s koncentráciami elektrónov ${num(n2)} a ${num(n1)} m⁻³ má rozdiel teplôt spojov ${dT} °C. Aké je termoelektrické napätie podľa klasického modelu?`, U, "V", [U * 1000, 1.38e-23 * (dT + 273.15) / 1.602e-19 * L, U * 10], mteKroky(
+    return kalk(true, hint("U<sub>T</sub> = (k/e)·ΔT·ln(n₂/n₁), výstupné potenciály sa odčítajú.", mk(`Termočlánok z dvoch kovov s koncentráciami elektrónov ${num(n2)} a ${num(n1)} m⁻³ má rozdiel teplôt spojov ${dT} °C. Aké je termoelektrické napätie podľa klasického modelu?`, U, "V", [U * 1000, 1.38e-23 * (dT + 273.15) / 1.602e-19 * L, U * 10], kroky(
       "Vzorec: <b>Termoelektrické napätie</b> U<sub>T</sub> = (k/e)·ΔT·ln(n₂/n₁). Výstupné potenciály sa v dvoch spojoch odčítajú, ostane len logaritmický člen.",
       `Rozdiel teplôt je v K aj v °C rovnaký: ΔT = ${dT} K (nepripočítavaj 273,15).`,
       `k/e = 1,38·10⁻²³ / 1,602·10⁻¹⁹ = 8,61·10⁻⁵ V/K; ln(${num(n2 / n1, 3)}) = ${num(L, 3)}.`,
-      `U<sub>T</sub> = 8,61·10⁻⁵ · ${dT} · ${num(L, 3)} = ${num(U)} V = ${num(U * 1000)} mV.`)));
+      `U<sub>T</sub> = 8,61·10⁻⁵ · ${dT} · ${num(L, 3)} = ${num(U)} V = ${num(U * 1000)} mV.`))));
   },
   () => { const [nm, Tk, H0] = rnd([["olovo", 7.26, 6.4e4], ["cín", 3.69, 2.4e4], ["niób", 9.25, 1.6e5], ["ortuť", 4.12, 3.3e4]]), T = rnd([0.25, 0.5, 0.6, 0.8]) * Tk, Hk = H0 * (1 - (T / Tk) ** 2);
-    return hint("H<sub>k</sub> = H₀[1 − (T/T<sub>k</sub>)²].", mk(`Supravodič ${nm} má T<sub>k</sub> = ${num(Tk, 3)} K a H₀ = ${num(H0)} A·m⁻¹. Aké je kritické pole pri ${num(T, 3)} K?`, Hk, "A·m⁻¹", [H0 * (1 - T / Tk), H0, H0 * (T / Tk) ** 2], mteKroky(
+    return kalk(true, hint("H<sub>k</sub> = H₀[1 − (T/T<sub>k</sub>)²].", mk(`Supravodič ${nm} má T<sub>k</sub> = ${num(Tk, 3)} K a H₀ = ${num(H0)} A·m⁻¹. Aké je kritické pole pri ${num(T, 3)} K?`, Hk, "A·m⁻¹", [H0 * (1 - T / Tk), H0, H0 * (T / Tk) ** 2], kroky(
       "Vzorec: <b>Kritické pole supravodiča</b> H<sub>k</sub> = H₀·[1 − (T/T<sub>k</sub>)²].",
       `Pomer teplôt: T/T<sub>k</sub> = ${num(T, 3)} / ${num(Tk, 3)} = ${num(T / Tk, 3)}; na druhú ${num((T / Tk) ** 2, 3)}.`,
       `Zátvorka: 1 − ${num((T / Tk) ** 2, 3)} = ${num(1 - (T / Tk) ** 2, 3)}.`,
-      `H<sub>k</sub> = ${num(H0)} · ${num(1 - (T / Tk) ** 2, 3)} = ${num(Hk)} A/m.`)));
-  }
+      `H<sub>k</sub> = ${num(H0)} · ${num(1 - (T / Tk) ** 2, 3)} = ${num(Hk)} A/m.`))));
+  },
+  () => { const H0 = rnd([4, 6, 8, 12]) * 1e4, [t, ts] = rnd([[0.5, "polovici"], [0, "takmer nulovej teplote"]]), Hk = H0 * (1 - t * t);
+    return kalk(false, hint("H<sub>k</sub> = H₀[1 − (T/T<sub>k</sub>)²].", mk(`Supravodič má H₀ = ${num(H0)} A·m⁻¹. Aké kritické pole znesie pri ${ts} kritickej teploty${t ? "" : " (T ≈ 0)"}?`, Hk, "A·m⁻¹", [H0 * (1 - t), H0 * t * t || H0 / 2, H0 * 2], kroky(
+      "Karta <b>Kritické pole supravodiča</b>.",
+      `T/T<sub>k</sub> = ${mteC(t)}; (T/T<sub>k</sub>)² = ${mteC(t * t)}.`,
+      `H<sub>k</sub> = ${num(H0)} · (1 − ${mteC(t * t)}) = ${num(Hk)} A·m⁻¹.`)))); }
  ],
  l2: [
   () => { const [nm, st, N, rho, M] = rnd([["meď", "FCC", 4, 8890, 63.57], ["hliník", "FCC", 4, 2699, 26.98], ["striebro", "FCC", 4, 10500, 107.87], ["nikel", "FCC", 4, 8900, 58.69], ["železo α", "BCC", 2, 7870, 55.85], ["volfrám", "BCC", 2, 19300, 183.84]]);
     const V = N * M / (rho * 6.022e26), a = Math.cbrt(V), fcc = st === "FCC", r = fcc ? a * Math.SQRT2 / 4 : a * Math.sqrt(3) / 4, Ms = mteC(M);
-    return hint(`${st}: ${N} atómy v bunke. ρa³ = N·M/N<sub>A</sub>, potom dotyk ${fcc ? "a√2 = 4r" : "a√3 = 4r"}.`, mk(`Kov ${nm} (${st}) má hustotu ${rho} kg·m⁻³ a molárnu hmotnosť ${Ms} kg/kmol. Aký je polomer atómu, ak sa atómy dotýkajú?`, r, "m", [a, fcc ? a * Math.sqrt(3) / 4 : a * Math.SQRT2 / 4, r * 10], mteKroky(
+    return kalk(true, hint(`${st}: ${N} atómy v bunke. ρa³ = N·M/N<sub>A</sub>, potom dotyk ${fcc ? "a√2 = 4r" : "a√3 = 4r"}.`, mk(`Kov ${nm} (${st}) má hustotu ${rho} kg·m⁻³ a molárnu hmotnosť ${Ms} kg/kmol. Aký je polomer atómu, ak sa atómy dotýkajú?`, r, "m", [a, fcc ? a * Math.sqrt(3) / 4 : a * Math.SQRT2 / 4, r * 10], kroky(
       `Počet atómov v bunke ${st}: ${fcc ? "8 rohov · 1/8 + 6 stien · 1/2 = 4" : "8 rohov · 1/8 + 1 v strede = 2"}.`,
       "Vzorec <b>Hustota a bunka</b>: hmotnosť bunky ρ·a³ = hmotnosť jej atómov N·M/N<sub>A</sub>, teda a³ = N·M/(ρ·N<sub>A</sub>). M je v kg/kmol, preto N<sub>A</sub> = 6,022·10²⁶ kmol⁻¹.",
       `a³ = ${N} · ${Ms} / (${rho} · 6,022·10²⁶) = ${num(V)} m³.`,
       `a = ∛${num(V)} = ${num(a)} m.`,
-      `Vzorec <b>Dotyk atómov</b>: ${fcc ? "v FCC sa atómy dotýkajú na stenovej uhlopriečke, a√2 = 4r → r = a√2/4" : "v BCC sa atómy dotýkajú na telesovej uhlopriečke, a√3 = 4r → r = a√3/4"} = ${num(r)} m.`)));
+      `Vzorec <b>Dotyk atómov</b>: ${fcc ? "v FCC sa atómy dotýkajú na stenovej uhlopriečke, a√2 = 4r → r = a√2/4" : "v BCC sa atómy dotýkajú na telesovej uhlopriečke, a√3 = 4r → r = a√3/4"} = ${num(r)} m.`))));
   },
   () => { const [nm, rho, M] = rnd([["meď", 8890, 63.57], ["hliník", 2699, 26.98], ["striebro", 10500, 107.87], ["zlato", 19300, 196.97], ["volfrám", 19300, 183.84]]);
     const n = rho * 6.022e26 / M, Ms = mteC(M);
-    return hint("Koncentrácia atómov N = ρ·N<sub>A</sub>/M, M v kg/kmol a N<sub>A</sub> v kmol⁻¹.", mk(`Koľko atómov je v 1 m³ kovu ${nm} (ρ = ${rho} kg·m⁻³, M = ${Ms} kg/kmol)?`, n, "m⁻³", [n / 1000, M * 6.022e26 / rho, n * 1000], mteKroky(
+    return kalk(true, hint("Koncentrácia atómov N = ρ·N<sub>A</sub>/M, M v kg/kmol a N<sub>A</sub> v kmol⁻¹.", mk(`Koľko atómov je v 1 m³ kovu ${nm} (ρ = ${rho} kg·m⁻³, M = ${Ms} kg/kmol)?`, n, "m⁻³", [n / 1000, M * 6.022e26 / rho, n * 1000], kroky(
       "Vzorec: <b>Koncentrácia atómov</b> N = ρ·N<sub>A</sub>/M. V 1 m³ je ρ kilogramov, to je ρ/M kilomólov, a každý kilomól má N<sub>A</sub> atómov.",
       `Počet kilomólov v 1 m³: ρ/M = ${rho} / ${Ms} = ${num(rho / M)} kmol.`,
       `N = ${num(rho / M)} · 6,022·10²⁶ = ${num(n)} m⁻³.`,
-      "Pozor na jednotky: s N<sub>A</sub> v mol⁻¹ (10²³) by vyšlo 1000-krát menej.")));
+      "Pozor na jednotky: s N<sub>A</sub> v mol⁻¹ (10²³) by vyšlo 1000-krát menej."))));
   },
   () => { const [nm, D, w1, w2, w3, N, dot, vz] = rnd([["jednoduchej", 0.5236, 0.6802, 0.7405, 0.3401, 1, "a = 2r (po hrane)", "π/6"], ["priestorovo centrovanej", 0.6802, 0.5236, 0.7405, 0.3401, 2, "a√3 = 4r (telesová uhlopriečka)", "π√3/8"], ["plošne centrovanej", 0.7405, 0.6802, 0.5236, 0.3401, 4, "a√2 = 4r (stenová uhlopriečka)", "π√2/6"], ["diamantovej", 0.3401, 0.5236, 0.6802, 0.7405, 8, "a√3/4 = 2r (štvrtina telesovej uhlopriečky)", "π√3/16"]]);
-    return hint("Zaplnenie D = N·(4/3)πr³/a³ s podmienkou dotyku.", mk(`Aké je zaplnenie priestoru v ${nm} kubickej mriežke tuhými guľami, ktoré sa dotýkajú?`, D, "", [w1, w2, w3], mteKroky(
+    return kalk(true, hint("Zaplnenie D = N·(4/3)πr³/a³ s podmienkou dotyku.", mk(`Aké je zaplnenie priestoru v ${nm} kubickej mriežke tuhými guľami, ktoré sa dotýkajú?`, D, "", [w1, w2, w3], kroky(
       "Vzorec: <b>Zaplnenie</b> D = N·(4/3)πr³ / a³ (objem guľí v bunke delený objemom bunky).",
       `Počet atómov v bunke: N = ${N}.`,
       `Podmienka dotyku: ${dot}; z nej vyjadri a pomocou r.`,
-      `Po dosadení sa r vykráti: D = ${vz} ≈ ${num(D, 3)}.`)));
-  }
+      `Po dosadení sa r vykráti: D = ${vz} ≈ ${num(D, 3)}.`))));
+  },
+  () => { const a = rnd([0.2, 0.4, 0.5]), N = rnd([[8, "diamantová"], [4, "plošne centrovaná"], [2, "priestorovo centrovaná"]]), n = N[0] / (a * 1e-9) ** 3;
+    return kalk(false, hint("n = N/a³; a v metroch, a³ = (a v nm)³·10⁻²⁷ m³.", mk(`Kubická mriežka (${N[1]}, ${N[0]} atómy v bunke) má hranu bunky ${mteC(a)} nm. Koľko atómov je v 1 m³?`, n, "m⁻³", [n / 1000, N[0] / (a * 1e-9), n / N[0]], kroky(
+      "Karta <b>Koncentrácia atómov</b>: n = N/a³.",
+      `Hrana: a = ${mteC(a)} nm = ${num(a * 1e-9)} m.`,
+      `a³ = ${mteC(a)}³ · 10⁻²⁷ = ${num(a ** 3)} · 10⁻²⁷ m³ (umocni mantisu aj exponent).`,
+      `n = ${N[0]} / ${num((a * 1e-9) ** 3)} = ${num(n)} m⁻³.`)))); }
  ],
  l3: [
   () => { const W = rnd([0.6, 0.65, 0.7, 0.75, 0.8, 0.9, 1.0]), t = rnd([20, 25, 100, 200, 300, 400, 500]), T = t + 273.15, N = 6.02e28, x = W * 1.602e-19 / (1.38e-23 * T), nv = N * Math.exp(-x), Ws = mteC(W);
-    return hint("n<sub>v</sub> = N·e<sup>−W/kT</sup>, W v J, T v K.", mk(`Kov má 6,02·10²⁸ atómov v m³ a energia na vznik vakancie je ${Ws} eV. Aká je koncentrácia vakancií pri ${t} °C?`, nv, "m⁻³", [nv * 1000, nv / 1000, N * Math.exp(-x / 2)], mteKroky(
+    return kalk(true, hint("n<sub>v</sub> = N·e<sup>−W/kT</sup>, W v J, T v K.", mk(`Kov má 6,02·10²⁸ atómov v m³ a energia na vznik vakancie je ${Ws} eV. Aká je koncentrácia vakancií pri ${t} °C?`, nv, "m⁻³", [nv * 1000, nv / 1000, N * Math.exp(-x / 2)], kroky(
       "Vzorec: <b>Vakancie</b> n<sub>v</sub> = N·e<sup>−W<sub>v</sub>/kT</sup>.",
       `Prevody: W = ${Ws} · 1,602·10⁻¹⁹ = ${num(W * 1.602e-19)} J; T = ${t} + 273,15 = ${num(T, 5)} K.`,
       `Exponent: W/(kT) = ${num(W * 1.602e-19)} / (1,38·10⁻²³ · ${num(T, 5)}) = ${num(x, 4)}.`,
       `e<sup>−${num(x, 4)}</sup> = ${num(Math.exp(-x))}.`,
-      `n<sub>v</sub> = 6,02·10²⁸ · ${num(Math.exp(-x))} = ${num(nv)} m⁻³.`)));
+      `n<sub>v</sub> = 6,02·10²⁸ · ${num(Math.exp(-x))} = ${num(nv)} m⁻³.`))));
   },
   () => { const W = rnd([0.6, 0.7, 0.75, 0.8, 1.0]), t1 = rnd([20, 25]), t2 = rnd([300, 400, 500, 600]), T1 = t1 + 273.15, T2 = t2 + 273.15, y = W * 1.602e-19 / 1.38e-23 * (1 / T1 - 1 / T2), r = Math.exp(y), Ws = mteC(W);
-    return hint("Pomer n₂/n₁ = e<sup>(W/k)(1/T₁ − 1/T₂)</sup>, N sa vykráti.", mk(`Koľkokrát vzrastie koncentrácia vakancií, ak teplota stúpne z ${t1} °C na ${t2} °C (W<sub>v</sub> = ${Ws} eV)?`, r, "-krát", [r * 100, r / 100, T2 / T1], mteKroky(
+    return kalk(true, hint("Pomer n₂/n₁ = e<sup>(W/k)(1/T₁ − 1/T₂)</sup>, N sa vykráti.", mk(`Koľkokrát vzrastie koncentrácia vakancií, ak teplota stúpne z ${t1} °C na ${t2} °C (W<sub>v</sub> = ${Ws} eV)?`, r, "-krát", [r * 100, r / 100, T2 / T1], kroky(
       "Vzorec: <b>Pomer pri dvoch teplotách</b>. Vydeľ n₂ = N·e<sup>−W/kT₂</sup> hodnotou n₁ = N·e<sup>−W/kT₁</sup>: N sa vykráti a ostane n₂/n₁ = e<sup>(W/k)(1/T₁ − 1/T₂)</sup>.",
       `Prevody: T₁ = ${num(T1, 5)} K, T₂ = ${num(T2, 5)} K; W/k = ${Ws} · 1,602·10⁻¹⁹ / 1,38·10⁻²³ = ${num(W * 1.602e-19 / 1.38e-23)} K.`,
       `1/T₁ − 1/T₂ = ${num(1 / T1, 4)} − ${num(1 / T2, 4)} = ${num(1 / T1 - 1 / T2, 4)} K⁻¹.`,
       `Exponent: ${num(W * 1.602e-19 / 1.38e-23)} · ${num(1 / T1 - 1 / T2, 4)} = ${num(y, 4)}.`,
-      `Pomer: e<sup>${num(y, 4)}</sup> = ${num(r)}-krát.`)));
-  }
+      `Pomer: e<sup>${num(y, 4)}</sup> = ${num(r)}-krát.`))));
+  },
+  () => { const N = rnd([5, 6, 8]) * 1e28, [x, ex] = rnd([[20, 2e-9], [23, 1e-10], [30, 1e-13], [11.5, 1e-5]]), nv = N * ex;
+    return kalk(false, hint("n<sub>v</sub> = N·e<sup>−W/kT</sup>; hodnota exponenciály je v zadaní.", mk(`Kov má ${num(N)} atómov v m³. Pri danej teplote je W<sub>v</sub>/kT = ${mteC(x)}, teda e<sup>−${mteC(x)}</sup> ≈ ${num(ex)}. Koľko je vakancií v 1 m³?`, nv, "m⁻³", [N / ex, nv * 1000, N * x], kroky(
+      "Karta <b>Vakancie</b>: n<sub>v</sub> = N·e<sup>−W<sub>v</sub>/kT</sup>.",
+      `Exponenciálu netreba počítať, je daná: e<sup>−${mteC(x)}</sup> ≈ ${num(ex)}.`,
+      `n<sub>v</sub> = ${num(N)} · ${num(ex)} = ${num(nv)} m⁻³ (mantisy vynásob, exponenty sčítaj).`)))); }
  ]
 };
