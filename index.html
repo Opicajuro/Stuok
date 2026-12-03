@@ -10,7 +10,7 @@
 <!--
   ŠTUDIJNÝ QUEST – ako pridať ďalší predmet
   ==========================================
-  Súbory: style.css (vzhľad), core.js (registre SUBJECTS, GEN, PICS a pomocné funkcie),
+  Súbory: style.css (vzhľad), core.js (registre SUBJECTS, GEN, PICS a pomocné funkcie), calc.js (vstavaná kalkulačka),
   subjects/<id>.js (jeden súbor na predmet), game.js (logika hry).
   Nový predmet = nový súbor subjects/<id>.js + riadok <script src="subjects/<id>.js"> nižšie
   (medzi core.js a game.js). Súbor predmetu volá SUBJECTS.push({...}) s tvarom:
@@ -50,6 +50,7 @@
 <body>
 <main id="app"></main>
 <script src="core.js"></script>
+<script src="calc.js"></script>
 <script src="subjects/fyzika1.js"></script>
 <script src="subjects/mte.js"></script>
 <script src="game.js"></script>
