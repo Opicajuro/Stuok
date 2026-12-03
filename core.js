@@ -51,6 +51,7 @@ function num(x, sig){
   return neg + String(+ax.toPrecision(sig)).replace(".", ",");
 }
 function hint(h, q){ q.h = h; return q; }   // nápoveda k vygenerovanej úlohe
+function mat(rows){ return `<span class="mat" style="grid-template-columns:repeat(${rows[0].length},auto)">` + rows.flat().map(v => `<span>${typeof v === "number" ? num(v) : v}</span>`).join("") + `</span>`; }   // matica v texte: mat([[1, 2], [3, 4]])
 function kroky(...a){ return a.map((x, i) => `<b>${i + 1}.</b> ${x}`).join("<br>"); }   // postup výpočtu po krokoch, každý na vlastnom riadku
 function kalk(on, q){ q.calc = on; return q; }   // počítacia úloha: on = true „S kalkulačkou“, false „Bez kalkulačky“ (kalkulačka sa schová)
 function mk(q, val, unit, wrong, e, sig){
