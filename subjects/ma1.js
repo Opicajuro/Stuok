@@ -7,7 +7,8 @@ open: true,
 name: "Matematika 1",
 note: "BPC-MA1 · podľa zadaní cvičení · písomky 2 × 10 b, skúška 70 b",
 chapters: [
- { name: "Kapitola 1 · Funkcie a lineárna algebra", note: "Funkcie, vektory, matice a determinanty, sústavy lineárnych rovníc.", exam: null }
+ { name: "Kapitola 1 · Funkcie a lineárna algebra", note: "Funkcie, vektory, matice a determinanty, sústavy lineárnych rovníc.", exam: null },
+ { name: "Kapitola 2 · Diferenciálny počet", note: "Limita a spojitosť, derivácia, l'Hospitalovo pravidlo a priebeh funkcie.", exam: null }
 ],
 levels: [
 
@@ -16,7 +17,7 @@ levels: [
 id: "l1", ch: 0, title: "Funkcie a ich vlastnosti", sub: "definičný obor, zložená funkcia, párnosť",
 lesson: [
  { h: "1. Funkcia, definičný obor a obor hodnôt", p: [
-  "<b>Funkcia</b> f priraďuje každému x z <b>definičného oboru</b> D(f) práve jedno číslo f(x). Množina všetkých hodnôt je <b>obor hodnôt</b> H(f). Pri grafe je D(f) „kam siaha graf vodorovne“ a H(f) „kam siaha zvislo“.",
+  "<b>Funkcia</b> (funkce) f priraďuje každému x z <b>definičného oboru</b> (definiční obor) D(f) práve jedno číslo f(x). Množina všetkých hodnôt je <b>obor hodnôt</b> (obor hodnot) H(f). Pri grafe je D(f) „kam siaha graf vodorovne“ a H(f) „kam siaha zvislo“.",
   "Definičný obor hľadáš tak, že vylúčiš x, pre ktoré výraz nemá zmysel. Stačí si pamätať päť podmienok:<span class=\"fm\">menovateľ ≠ 0 · √(…) ⇒ … ≥ 0 · ln(…), log(…) ⇒ … &gt; 0 · arcsin(…), arccos(…) ⇒ −1 ≤ … ≤ 1 · tg(…) ⇒ … ≠ π/2 + kπ, cotg(…) ⇒ … ≠ kπ</span>Pri viacerých častiach musia platiť všetky podmienky naraz, výsledok je prienik."
  ], c: "Aký je definičný obor f(x) = √(2x + 1)?", a: "2x + 1 ≥ 0, teda x ≥ −1/2: D(f) = ⟨−1/2; ∞)." },
  { h: "2. Elementárne funkcie", p: [
@@ -25,12 +26,12 @@ lesson: [
   "Goniometrické: sin, cos (D = ℝ, H = ⟨−1; 1⟩, perióda 2π), tg (x ≠ π/2 + kπ), cotg (x ≠ kπ), perióda π; sec x = 1/cos x, csc x = 1/sin x. Cyklometrické sú k nim inverzné: arcsin, arccos (D = ⟨−1; 1⟩, H = ⟨−π/2; π/2⟩ a ⟨0; π⟩), arctg, arccotg (D = ℝ, H = (−π/2; π/2) a (0; π))."
  ]},
  { h: "3. Zložená funkcia", p: [
-  "<b>Zložená funkcia</b> (f ∘ g)(x) = f(g(x)): najprv vypočítaš vnútornú g, jej výsledok dosadíš do vonkajšej f. Poradie je dôležité, f ∘ g a g ∘ f sú väčšinou rôzne.",
+  "<b>Zložená funkcia</b> (složená funkce) (f ∘ g)(x) = f(g(x)): najprv vypočítaš vnútornú g, jej výsledok dosadíš do vonkajšej f. Poradie je dôležité, f ∘ g a g ∘ f sú väčšinou rôzne.",
   "Príklad z cvičenia: f(x) = |x|, g(x) = x² − 1. Potom f ∘ g = |x² − 1|, g ∘ f = |x|² − 1 = x² − 1, f ∘ f = ||x|| = |x| a g ∘ g = (x² − 1)² − 1 = x⁴ − 2x².",
   "Opačná úloha je <b>rozklad</b>: zo zloženej funkcie vyber vrstvy zvnútra von. F(x) = sin √(x²): h(x) = x², g(x) = √x, f(x) = sin x."
  ], c: "Pre f(x) = 2x a g(x) = x + 1 vypočítaj f(g(3)) a g(f(3)).", a: "f(g(3)) = f(4) = 8, g(f(3)) = g(6) = 7. Výsledky sú rôzne." },
  { h: "4. Vlastnosti funkcií", p: [
-  "<b>Párna</b>: f(−x) = f(x), graf súmerný podľa osi y (x², cos x, |x|). <b>Nepárna</b>: f(−x) = −f(x), graf súmerný podľa počiatku (x³, sin x, tg x). Postup: dosaď −x a porovnaj. D(f) musí byť súmerný podľa nuly.",
+  "<b>Párna</b> (sudá): f(−x) = f(x), graf súmerný podľa osi y (x², cos x, |x|). <b>Nepárna</b> (lichá): f(−x) = −f(x), graf súmerný podľa počiatku (x³, sin x, tg x). Postup: dosaď −x a porovnaj. D(f) musí byť súmerný podľa nuly.",
   "Ďalšie vlastnosti: <b>rastúca/klesajúca</b> (monotónna), <b>prostá</b> (rôzne x dávajú rôzne f(x); len prostá funkcia má inverznú f⁻¹), <b>ohraničená</b>, <b>periodická</b> (f(x + p) = f(x)).",
   "Pri grafoch s absolútnou hodnotou: |f(x)| preklopí časť pod osou x nahor; f(|x|) zrkadlí pravú polovicu grafu na ľavú."
  ], c: "Je funkcia f(x) = ln((1 + x)/(1 − x)) párna, alebo nepárna?", a: "Nepárna: f(−x) = ln((1 − x)/(1 + x)) = −ln((1 + x)/(1 − x)) = −f(x)." }
@@ -99,9 +100,9 @@ lesson: [
   "Cvičenie 2, príklad 1.1: a = (1; 4), u = (1; 1), v = (2; −1). Po zložkách α + 2β = 1, α − β = 4. Odčítaním 3β = −3, β = −1, α = 3. Teda a = 3u − v."
  ]},
  { h: "3. Lineárna nezávislosť a báza", p: [
-  "Vektory sú <b>lineárne závislé</b>, ak sa jeden dá vyjadriť z ostatných (ekvivalentne: αu + βv + γw = 0 má aj nenulové riešenie). Inak sú <b>nezávislé</b>.",
+  "Vektory sú <b>lineárne závislé</b> (lineárně závislé), ak sa jeden dá vyjadriť z ostatných (ekvivalentne: αu + βv + γw = 0 má aj nenulové riešenie). Inak sú <b>nezávislé</b>.",
   "Rýchly test pre n vektorov v ℝⁿ: zapíš ich do riadkov matice a vypočítaj <b>determinant</b>. det ≠ 0 ⇒ nezávislé, det = 0 ⇒ závislé. Pre iný počet vektorov rozhoduje hodnosť matice.",
-  "<b>Báza</b> ℝⁿ je n lineárne nezávislých vektorov; každý vektor sa dá z nich vyjadriť práve jedným spôsobom. Báza je <b>ortogonálna</b>, ak sú vektory navzájom kolmé, a <b>ortonormálna</b>, ak majú navyše veľkosť 1 (kanonická báza (1; 0; 0), (0; 1; 0), (0; 0; 1)).",
+  "<b>Báza</b> (báze) ℝⁿ je n lineárne nezávislých vektorov; každý vektor sa dá z nich vyjadriť práve jedným spôsobom. Báza je <b>ortogonálna</b>, ak sú vektory navzájom kolmé, a <b>ortonormálna</b>, ak majú navyše veľkosť 1 (kanonická báza (1; 0; 0), (0; 1; 0), (0; 0; 1)).",
   "<b>Súradnice v novej báze</b> u, v, w: hľadáš α, β, γ s αu + βv + γw = a, teda opäť sústavu."
  ], c: "Tvoria vektory (1; 1/4) a (−2; −1/2) bázu ℝ²?", a: "Nie. det = 1·(−1/2) − (1/4)·(−2) = 0, sú závislé (druhý je −2-násobok prvého)." }
 ],
@@ -159,13 +160,13 @@ lesson: [
   "Cvičenie 3, príklad 2: A = " + mat([[-1, 2], [2, -4]]) + ", B = " + mat([[2, 2], [1, 1]]) + ". AB = " + mat([[0, 0], [0, 0]]) + ", ale BA = " + mat([[2, -4], [1, -2]]) + ". Súčin dvoch nenulových matíc môže byť nulový a AB ≠ BA."
  ], c: "Matica A je 2 × 3, B je 3 × 4. Aký typ má AB a existuje BA?", a: "AB je 2 × 4. BA neexistuje: B má 4 stĺpce, A len 2 riadky." },
  { h: "2. Hodnosť matice", p: [
-  "<b>Hodnosť</b> h(A) je počet lineárne nezávislých riadkov. Zistíš ju <b>Gaussovou elimináciou (GEM)</b>: riadkovými úpravami (výmena riadkov, násobenie nenulovým číslom, pripočítanie násobku iného riadku) urobíš pod diagonálou nuly. Hodnosť = počet nenulových riadkov.",
+  "<b>Hodnosť</b> (hodnost) h(A) je počet lineárne nezávislých riadkov. Zistíš ju <b>Gaussovou elimináciou</b> (Gaussova eliminační metoda, GEM): riadkovými úpravami (výmena riadkov, násobenie nenulovým číslom, pripočítanie násobku iného riadku) urobíš pod diagonálou nuly. Hodnosť = počet nenulových riadkov.",
   "Cvičenie 3, príklad 8b: riadky (2 6 3 8), (1 3 −5 −1), (−2 −6 10 2). Tretí je −2-násobok druhého, prvé dva nie sú násobky ⇒ h(A) = 2."
  ]},
  { h: "3. Determinant", p: [
   "Determinant má len štvorcová matica. 2 × 2: |a b; c d| = ad − bc. 3 × 3: <b>Sarrusovo pravidlo</b>: súčet súčinov na troch „hlavných“ diagonálach mínus súčet na troch „vedľajších“.",
   "Pre väčšie matice <b>rozvoj podľa riadku alebo stĺpca</b> (Laplace): det A = Σ (−1)<sup>i+j</sup>aᵢⱼ·Mᵢⱼ, kde Mᵢⱼ je determinant bez i-tého riadku a j-tého stĺpca. Oplatí sa rozvíjať podľa riadku s najviac nulami. Alebo GEM na trojuholníkový tvar: determinant = súčin diagonály (výmena riadkov mení znamienko).",
-  "Matica je <b>regulárna</b> (má inverznú), ak det A ≠ 0; inak <b>singulárna</b>. Cvičenie 3, príklad 10c: det " + mat([[2, -2, 8], [4, 0, 6], [-3, 1, 1]]) + " = 64."
+  "Matica je <b>regulárna</b> (regulární, má inverznú), ak det A ≠ 0; inak <b>singulárna</b>. Cvičenie 3, príklad 10c: det " + mat([[2, -2, 8], [4, 0, 6], [-3, 1, 1]]) + " = 64."
  ], c: "Vypočítaj det(2 3; 8 12).", a: "2·12 − 3·8 = 0, matica je singulárna." }
 ],
 theory: [
@@ -223,7 +224,7 @@ quiz: [
 id: "l4", ch: 0, title: "Sústavy lineárnych rovníc", sub: "inverzná matica, Cramer, GEM",
 lesson: [
  { h: "1. Maticový zápis", p: [
-  "Sústavu a₁₁x + a₁₂y = b₁, a₂₁x + a₂₂y = b₂ zapíšeš ako <b>A·x = b</b>: A je matica koeficientov, x vektor neznámych, b pravé strany. Matica (A|b) s pripojeným stĺpcom b je <b>rozšírená matica</b>.",
+  "Sústavu a₁₁x + a₁₂y = b₁, a₂₁x + a₂₂y = b₂ zapíšeš ako <b>A·x = b</b>: A je matica koeficientov, x vektor neznámych, b pravé strany. Matica (A|b) s pripojeným stĺpcom b je <b>rozšírená matica</b> (rozšířená matice).",
   "Z predošlých levelov poznáš determinant a inverznú maticu. Pre sústavy sú tri metódy: inverzná matica, Cramerovo pravidlo a Gaussova eliminácia."
  ]},
  { h: "2. Inverzná matica a Cramerovo pravidlo", p: [
@@ -278,6 +279,266 @@ quiz: [
  { q: "Sústava 8x − 3y = −12, 3x + 2y = 33. Aké je D?", o: ["25", "7", "−25", "16"], e: "D = 8·2 − (−3)·3 = 16 + 9 = 25.", h: "Determinant koeficientov ad − bc." },
  { q: "Kedy sa nedá použiť x = A⁻¹b?", o: ["keď det A = 0", "keď je A symetrická", "keď b = 0", "keď A je 2 × 2"], e: "Singulárna matica nemá inverznú.", h: "Kedy neexistuje A⁻¹?", b: true }
 ]
+},
+/* ---------- L5 ---------- */
+{
+id: "l5", ch: 1, title: "Limita a spojitosť", sub: "jednostranné limity, typy 0/0, ∞/∞, a/0",
+lesson: [
+ { h: "1. Čo je limita", p: [
+  "<b>Limita</b> lim<sub>x→a</sub> f(x) = L hovorí, ku ktorému číslu sa blížia hodnoty f(x), keď sa x blíži k a. Samotná hodnota f(a) o limite nerozhoduje. <b>Jednostranné limity</b>: zľava (zleva) x → a⁻ a sprava (zprava) x → a⁺. Limita existuje práve vtedy, keď sa obe jednostranné rovnajú.",
+  "Cvičenie 5, príklad 1b: f(x) = 1/x. lim<sub>x→0⁺</sub> 1/x = +∞, lim<sub>x→0⁻</sub> 1/x = −∞, preto lim<sub>x→0</sub> 1/x neexistuje; lim<sub>x→±∞</sub> 1/x = 0. Pre f(x) = x² sú všetky limity v nule 0 a v ±∞ sú +∞.",
+  "Ak je f v bode a <b>spojitá</b>, limitu dostaneš dosadením: lim<sub>x→3</sub> (1 − x)/(x − 2) = (1 − 3)/(3 − 2) = −2. Elementárne funkcie sú spojité na celom svojom definičnom obore."
+ ], c: "Aká je lim<sub>x→π/2⁻</sub> tg x?", a: "+∞. Zľava tg x rastie do nekonečna, sprava je limita −∞, takže obojstranná limita v π/2 neexistuje." },
+ { h: "2. Limity elementárnych funkcií a počítanie s nekonečnom", p: [
+  "Na krajoch definičného oboru: lim<sub>x→−∞</sub> eˣ = 0, lim<sub>x→∞</sub> eˣ = ∞, lim<sub>x→0⁺</sub> ln x = −∞, lim<sub>x→±∞</sub> arctg x = ±π/2, lim<sub>x→∞</sub> arccotg x = 0, lim<sub>x→−∞</sub> arccotg x = π. lim<sub>x→∞</sub> sin x neexistuje, hodnoty stále kmitajú.",
+  "Počítanie: a/(±∞) = 0, ∞ + a = ∞, a·∞ = ±∞ pre a ≠ 0, a/0⁺ = +∞ a a/0⁻ = −∞ pre a &gt; 0. <b>Neurčité výrazy</b> 0/0, ∞/∞, ∞ − ∞, 0·∞, 1<sup>∞</sup>, 0⁰, ∞⁰ nemajú jednoznačný výsledok, výraz treba upraviť.",
+  "<b>Ohraničená krát nulová</b> je nulová. Cvičenie 5, príklad 3b: sin x / x = sin x · (1/x) → 0 pre x → ∞, lebo |sin x| ≤ 1. Pozor, pre x → 0 platí iná známa limita: lim<sub>x→0</sub> sin x / x = 1."
+ ], c: "Aká je lim<sub>x→∞</sub> cos²x / x?", a: "0, lebo cos²x je ohraničený (medzi 0 a 1) a 1/x → 0 (cvičenie 5, príklad 4m)." },
+ { h: "3. Typ 0/0: rozklad, krátenie, racionalizácia", p: [
+  "Ak po dosadení vyjde 0/0, čitateľ aj menovateľ majú spoločný činiteľ (x − a). Rozlož ich a skráť: lim<sub>x→2</sub> (x² − 4)/(x − 2) = lim (x − 2)(x + 2)/(x − 2) = lim (x + 2) = 4.",
+  "Cvičenie 5, príklad 4b: (x³ − 1)/(x⁴ − 1) = (x − 1)(x² + x + 1)/((x − 1)(x + 1)(x² + 1)), po skrátení a dosadení x = 1 dostaneš 3/(2·2) = 3/4.",
+  "Pri odmocninách <b>racionalizuj</b>: vynásob aj vydeľ súčtom odmocnín, lebo (√A − √B)(√A + √B) = A − B. Príklad 4p: (√(2 + x) − √2)/x = (2 + x − 2)/(x(√(2 + x) + √2)) = 1/(√(2 + x) + √2) → 1/(2√2) = √2/4."
+ ], c: "Aká je lim<sub>x→−1</sub> (x² − 1)/(x² + 3x + 2)?", a: "(x − 1)(x + 1)/((x + 1)(x + 2)) = (x − 1)/(x + 2) → −2/1 = −2 (príklad 4i)." },
+ { h: "4. Typ ∞/∞, typ a/0 a spojitosť", p: [
+  "Racionálna funkcia pre x → ±∞: vydeľ čitateľ aj menovateľ najvyššou mocninou menovateľa. Rozhodujú stupne: čitateľ nižší ⇒ 0; rovnaké ⇒ podiel koeficientov pri najvyšších mocninách; čitateľ vyšší ⇒ ±∞.",
+  "Príklady 4d–4f: (x² − 5x + 1)/(3x + 7) → ∞; (2x² + x + 3)/(x³ − 8x + 5) → 0; (4x³ + x + 2)/(1 + 2x − 3x²) → −∞, lebo 4x³/(−3x²) = −4x/3.",
+  "<b>Typ a/0</b> (a ≠ 0) dáva ±∞, znamienko určíš z jednostranných limít. Príklady 4t, 4u: (x + 1)/(x − 1) → 2/0⁺ = +∞ pre x → 1⁺ a 2/0⁻ = −∞ pre x → 1⁻.",
+  "Funkcia je <b>spojitá</b> v bode a, ak lim<sub>x→a</sub> f(x) = f(a); <b>spojitá zľava (sprava)</b>, ak to platí pre limitu zľava (sprava). Príklad 5c: f(x) = x² pre x ≤ 1 a 2x pre x &gt; 1. Zľava 1 = f(1), sprava 2 ≠ 1, takže v bode 1 je spojitá len zľava."
+ ], c: "Je f(x) = |arctg(1/x)| pre x ≠ 0, f(0) = 1 spojitá v nule?", a: "Nie. Obe jednostranné limity sú π/2 (arctg(±∞) = ±π/2, potom absolútna hodnota), ale f(0) = 1 ≠ π/2." }
+],
+theory: [
+ { h: "Výpočet limity", items: ["Spojitá funkcia: dosadíš.", "0/0: rozklad a krátenie alebo racionalizácia.", "∞/∞ pri racionálnej funkcii: porovnaj stupne.", "a/0: ±∞, znamienko z jednostranných limít."] },
+ { h: "Spojitosť a neurčité výrazy", items: ["Limita existuje ⇔ limita zľava = limita sprava.", "Spojitá v a ⇔ lim f(x) = f(a).", "Neurčité: 0/0, ∞/∞, ∞ − ∞, 0·∞, 1<sup>∞</sup>, 0⁰, ∞⁰.", "Ohraničená krát nulová → 0."] }
+],
+traps: ["Hodnota f(a) neovplyvní limitu v bode a.", "1<sup>∞</sup> nie je 1, je to neurčitý výraz.", "sin x / x → 1 pre x → 0, ale → 0 pre x → ∞.", "Pri a/0 vždy over znamienko zľava aj sprava."],
+examples: [
+ { t: "Cvičenie 5, príklad 4a, 4b: lim<sub>x→2</sub> (x² − 4)/(x − 2) a lim<sub>x→1</sub> (x³ − 1)/(x⁴ − 1).", s: [
+  "Karta <b>Typ 0/0: rozklad a krátenie</b>: dosadenie dá 0/0.",
+  "4a: x² − 4 = (x − 2)(x + 2), po skrátení lim<sub>x→2</sub> (x + 2) = 4.",
+  "4b: x³ − 1 = (x − 1)(x² + x + 1), x⁴ − 1 = (x² − 1)(x² + 1) = (x − 1)(x + 1)(x² + 1).",
+  "Po skrátení (x² + x + 1)/((x + 1)(x² + 1)), dosaď x = 1: 3/(2·2) = 3/4."] },
+ { t: "Cvičenie 5, príklad 4d, 4e, 4f: racionálne funkcie pre x → ∞.", s: [
+  "Karta <b>Typ ∞/∞ pri racionálnej funkcii</b>: porovnaj stupne.",
+  "4d: (x² − 5x + 1)/(3x + 7): stupeň 2 &gt; 1, x²/(3x) = x/3 → ∞.",
+  "4e: (2x² + x + 3)/(x³ − 8x + 5): stupeň 2 &lt; 3 ⇒ 0.",
+  "4f: (4x³ + x + 2)/(1 + 2x − 3x²): 4x³/(−3x²) = −4x/3 → −∞."] },
+ { t: "Cvičenie 5, príklad 4h: lim<sub>x→∞</sub> x(√(x² + 1) − x).", s: [
+  "V zátvorke je typ ∞ − ∞. Karta <b>Racionalizácia</b>: vynásob a vydeľ (√(x² + 1) + x).",
+  "x(√(x² + 1) − x) = x(x² + 1 − x²)/(√(x² + 1) + x) = x/(√(x² + 1) + x).",
+  "Vydeľ čitateľ aj menovateľ x: 1/(√(1 + 1/x²) + 1) → 1/(1 + 1) = 1/2."] },
+ { t: "Cvičenie 5, príklad 4s, 4t, 4u: x/(x − 1) pre x → 1⁺ a (x + 1)/(x − 1) pre x → 1⁺ a 1⁻.", s: [
+  "Karta <b>Typ a/0</b>: čitateľ sa blíži k 1, resp. 2, menovateľ k 0.",
+  "x → 1⁺: x − 1 je malé kladné ⇒ x/(x − 1) → 1/0⁺ = +∞ a (x + 1)/(x − 1) → 2/0⁺ = +∞.",
+  "x → 1⁻: x − 1 je malé záporné ⇒ (x + 1)/(x − 1) → 2/0⁻ = −∞.",
+  "Jednostranné limity sa líšia, lim<sub>x→1</sub> (x + 1)/(x − 1) neexistuje."] },
+ { t: "Cvičenie 5, príklad 4k: lim<sub>x→∞</sub> ((x² + 2)/(2x² + 1))<sup>x²</sup>.", s: [
+  "Základ: (x² + 2)/(2x² + 1) → 1/2 (karta <b>Typ ∞/∞</b>, rovnaké stupne).",
+  "Exponent x² → ∞.",
+  "(1/2)<sup>∞</sup> = 0, lebo základ je menší ako 1. Nie je to neurčitý výraz 1<sup>∞</sup>."] },
+ { t: "Cvičenie 5, príklad 5c: je f(x) = x² pre x ≤ 1 a f(x) = 2x pre x &gt; 1 spojitá?", s: [
+  "Karta <b>Spojitosť</b>: porovnaj f(1) s jednostrannými limitami.",
+  "f(1) = 1² = 1; zľava lim<sub>x→1⁻</sub> x² = 1; sprava lim<sub>x→1⁺</sub> 2x = 2.",
+  "Zľava 1 = f(1) ⇒ spojitá zľava; sprava 2 ≠ 1 ⇒ nie je spojitá sprava.",
+  "V ostatných bodoch je spojitá, x² aj 2x sú spojité funkcie."] }
+],
+formulas: [
+ { n: "Jednostranné limity", f: "lim<sub>x→a</sub> f(x) = L ⇔ lim<sub>x→a⁻</sub> f(x) = lim<sub>x→a⁺</sub> f(x) = L", w: "Limita existuje, len keď sa limita zľava a sprava rovnajú.", v: [["a", "bod, ku ktorému sa x blíži", "—"], ["L", "hodnota limity", "—"]] },
+ { n: "Spojitosť", f: "f je spojitá v a ⇔ lim<sub>x→a</sub> f(x) = f(a)", w: "Elementárne funkcie sú spojité na definičnom obore, limitu v takom bode dostaneš dosadením. Zľava/sprava platí s jednostrannou limitou.", v: [["f(a)", "funkčná hodnota v bode a", "—"]] },
+ { n: "Počítanie s nekonečnom", f: "a/(±∞) = 0 · ∞ + a = ∞ · a·∞ = ±∞ (a ≠ 0) · a/0⁺ = +∞, a/0⁻ = −∞ (a &gt; 0)", w: "Výrazy, ktoré majú jednoznačný výsledok.", v: [] },
+ { n: "Neurčité výrazy", f: "0/0 · ∞/∞ · ∞ − ∞ · 0·∞ · 1<sup>∞</sup> · 0⁰ · ∞⁰", w: "Výsledok nevieš povedať hneď, výraz treba upraviť.", v: [] },
+ { n: "Typ 0/0: rozklad a krátenie", f: "a² − b² = (a − b)(a + b) · a³ − b³ = (a − b)(a² + ab + b²) · x² + px + q = (x − x₁)(x − x₂)", w: "Čitateľ aj menovateľ majú koreň a, skráť (x − a) a dosaď.", v: [["x₁, x₂", "korene trojčlena (x₁ + x₂ = −p, x₁x₂ = q)", "—"]] },
+ { n: "Racionalizácia", f: "(√A − √B)(√A + √B) = A − B", w: "Pri rozdiele odmocnín vynásob aj vydeľ súčtom odmocnín.", v: [["A, B", "výrazy pod odmocninou", "—"]] },
+ { n: "Typ ∞/∞ pri racionálnej funkcii", f: "lim<sub>x→±∞</sub> (aₘxᵐ + …)/(bₙxⁿ + …) = 0 (m &lt; n) · aₘ/bₙ (m = n) · ±∞ (m &gt; n)", w: "Rozhoduje najvyššia mocnina v čitateli a v menovateli.", v: [["m, n", "stupeň čitateľa a menovateľa", "—"], ["aₘ, bₙ", "koeficienty pri najvyšších mocninách", "—"]], x: ["m &gt; n: znamienko ako (aₘ/bₙ)·x<sup>m−n</sup> v danom smere"] },
+ { n: "Typ a/0", f: "a/0 (a ≠ 0) ⇒ ±∞; znamienko podľa a a podľa znamienka menovateľa zľava/sprava", w: "Vyšetri limitu zľava aj sprava.", v: [] },
+ { n: "Limity elementárnych funkcií", f: "lim<sub>x→−∞</sub> eˣ = 0 · lim<sub>x→0⁺</sub> ln x = −∞ · arctg x → ±π/2 (x → ±∞) · arccotg x → 0 (x → ∞), π (x → −∞) · tg x → +∞ (x → π/2⁻), −∞ (x → π/2⁺)", w: "Hodnoty na krajoch definičného oboru.", v: [] },
+ { n: "Známe limity", f: "lim<sub>x→0</sub> sin x / x = 1 · ohraničená · (funkcia → 0) → 0", w: "Pre x → ∞ je sin x / x → 0 (ohraničená krát nulová).", v: [] }
+],
+explain: { q: "Vysvetli, ako vypočítaš lim<sub>x→3</sub> (x² − 9)/(x − 3).", keys: ["Dosadenie dá 0/0, je to neurčitý výraz", "Čitateľ rozložím: x² − 9 = (x − 3)(x + 3)", "Skrátim (x − 3), pri limite je x ≠ 3", "Zostane x + 3, dosadím: 6"] },
+quiz: [
+ { q: "Aká je lim<sub>x→2</sub> (x² − 4)/(x − 2)?", o: ["4", "0", "neexistuje", "2"], e: "(x − 2)(x + 2)/(x − 2) = x + 2 → 4.", h: "Rozlož čitateľ a skráť." },
+ { q: "Aká je lim<sub>x→∞</sub> (2x² + x + 3)/(x³ − 8x + 5)?", o: ["0", "2", "∞", "−∞"], e: "Stupeň čitateľa 2 je menší ako stupeň menovateľa 3.", h: "Porovnaj stupne." },
+ { q: "Aká je lim<sub>x→∞</sub> arctg x?", o: ["π/2", "∞", "0", "π"], e: "arctg má obor hodnôt (−π/2; π/2) a pre x → ∞ sa blíži k π/2.", h: "Obor hodnôt arctg." },
+ { q: "Aká je lim<sub>x→∞</sub> sin x / x?", o: ["0", "1", "neexistuje", "∞"], e: "Ohraničená (sin x) krát nulová (1/x) je nulová. Výsledok 1 platí pre x → 0.", h: "|sin x| ≤ 1." },
+ { q: "Ktorý výraz nie je neurčitý?", o: ["1/∞", "0/0", "1<sup>∞</sup>", "∞ − ∞"], e: "1/∞ = 0. Ostatné sú neurčité výrazy.", h: "Ktorý má jednoznačný výsledok?" },
+ { q: "Aká je lim<sub>x→1⁻</sub> (x + 1)/(x − 1)?", o: ["−∞", "+∞", "2", "0"], e: "Čitateľ → 2, menovateľ → 0⁻ (x &lt; 1): 2/0⁻ = −∞.", h: "Znamienko menovateľa zľava." },
+ { q: "Kedy je f spojitá v bode a?", o: ["keď lim<sub>x→a</sub> f(x) = f(a)", "keď je f(a) definované", "keď existuje limita zľava", "keď f(a) = 0"], e: "Limita musí existovať a rovnať sa funkčnej hodnote.", h: "Porovnáva sa limita s f(a)." },
+ { q: "Aká je lim<sub>x→0</sub> (√(2 + x) − √2)/x?", o: ["√2/4", "0", "√2", "neexistuje"], e: "Racionalizácia: 1/(√(2 + x) + √2) → 1/(2√2) = √2/4.", h: "Vynásob aj vydeľ (√(2 + x) + √2)." },
+ { q: "Aká je lim<sub>x→∞</sub> ((x² + 2)/(2x² + 1))<sup>x²</sup>?", o: ["0", "1", "1/2", "∞"], e: "Základ → 1/2 &lt; 1, exponent → ∞, (1/2)<sup>∞</sup> = 0.", h: "Najprv limita základu.", b: true }
+]
+},
+
+/* ---------- L6 ---------- */
+{
+id: "l6", ch: 1, title: "Derivácia", sub: "pravidlá, zložená funkcia, dotyčnica, diferenciál, Taylor",
+lesson: [
+ { h: "1. Derivácia a jej význam", p: [
+  "<b>Derivácia</b> (derivace) f′(x₀) je smernica dotyčnice (tečny) ku grafu v bode x₀, teda rýchlosť zmeny funkcie. Definícia: <span class=\"fm\">f′(x₀) = lim<sub>h→0</sub> (f(x₀ + h) − f(x₀))/h</span>",
+  "Cvičenie 6, príklad 1a z definície: ((x + h)² − x²)/h = (2xh + h²)/h = 2x + h → 2x, teda (x²)′ = 2x.",
+  "V praxi sa nederivuje z definície, ale podľa pravidiel a tabuľky základných derivácií (karty Vzorce). Odmocniny a zlomky prepíš na mocniny: √x = x<sup>1/2</sup>, x√x = x<sup>3/2</sup>, 8/x = 8x<sup>−1</sup>."
+ ], c: "Aká je derivácia f(x) = 3x² − 8/x + 12?", a: "6x + 8/x². (8x⁻¹)′ = −8x⁻², mínus pred zlomkom dá plus; konštanta 12 má deriváciu 0." },
+ { h: "2. Pravidlá derivovania", p: [
+  "(c·f)′ = c·f′, (f ± g)′ = f′ ± g′, <b>súčin</b> (f·g)′ = f′g + fg′, <b>podiel</b> (f/g)′ = (f′g − fg′)/g².",
+  "Cvičenie 6, príklad 2b: (sin x · ln x)′ = cos x · ln x + sin x · 1/x.",
+  "Príklad 2a: (3x² − 7√x + 4x√x − 8/x + 12)′ = 6x − 7/(2√x) + 6√x + 8/x²."
+ ]},
+ { h: "3. Zložená funkcia a vyššie derivácie", p: [
+  "<b>Zložená funkcia</b>: [f(g(x))]′ = f′(g(x))·g′(x), derivuješ zvonka dnu a násobíš. sin(x⁴)′ = cos(x⁴)·4x³; (sin⁵x)′ = 5sin⁴x·cos x; sin⁵(x⁴)′ = 5sin⁴(x⁴)·cos(x⁴)·4x³ = 20x³sin⁴(x⁴)cos(x⁴).",
+  "Príklad 2g: (cos(5x + 3) − 2e<sup>−x²</sup> + e<sup>1/π</sup>)′ = −5sin(5x + 3) + 4x·e<sup>−x²</sup>; e<sup>1/π</sup> je konštanta.",
+  "<b>Druhá derivácia</b> f″ je derivácia f′. <b>n-tá derivácia</b>: hľadaj vzor. (sin ax)<sup>(n)</sup> = aⁿ sin(ax + nπ/2), teda sin → cos → −sin → −cos s periódou 4. Príklad 4a: 67 = 4·16 + 3, (sin 5x)<sup>(67)</sup> = −5⁶⁷cos 5x. Ďalej (e<sup>−x</sup>)<sup>(n)</sup> = (−1)ⁿe<sup>−x</sup> a (ln x)<sup>(n)</sup> = (−1)<sup>n−1</sup>(n − 1)!/xⁿ."
+ ], c: "Aká je 4. derivácia sin 2x?", a: "2⁴ sin(2x + 4π/2) = 16 sin 2x (po štyroch deriváciách sa vráti sínus)." },
+ { h: "4. Dotyčnica, diferenciál, Taylorov polynóm", p: [
+  "<b>Dotyčnica</b> (tečna) v bode [x₀, f(x₀)]: y − f(x₀) = f′(x₀)(x − x₀). Príklad 6a: f = 1/x, x₀ = 1/2: f(x₀) = 2, f′(x) = −1/x², f′(1/2) = −4, dotyčnica y = −4x + 4.",
+  "<b>Diferenciál</b> df = f′(x₀)·h odhaduje zmenu funkcie: f(x₀ + h) ≈ f(x₀) + f′(x₀)·h. Príklad 7a: f = x² + x + 1, x₀ = 2, h = 0,1: f(2) = 7, f′(2) = 5, df = 0,5, f(2,1) ≈ 7,5 (presne 7,51).",
+  "<b>Taylorov polynóm</b> (Taylorův polynom) n-tého stupňa so stredom x₀: T<sub>n</sub>(x) = f(x₀) + f′(x₀)(x − x₀) + f″(x₀)/2!·(x − x₀)² + … + f<sup>(n)</sup>(x₀)/n!·(x − x₀)ⁿ. So stredom 0: eˣ ≈ 1 + x + x²/2, sin x ≈ x − x³/6, cos x ≈ 1 − x²/2, ln(1 + x) ≈ x − x²/2 + x³/3, arctg x ≈ x − x³/3.",
+  "Príklad 9b: ln 1,3 = ln(1 + 0,3) ≈ 0,3 − 0,045 + 0,009 = 0,264 (presne 0,2624). Uhly v stupňoch najprv preveď na radiány: cos 5° = cos(π/36) ≈ 1 − (π/36)²/2 ≈ 0,9962."
+ ], c: "Aká je dotyčnica ku grafu f(x) = x² + 4x + 1 v bode x₀ = 0?", a: "f(0) = 1, f′(x) = 2x + 4, f′(0) = 4: y = 4x + 1 (príklad 6c)." }
+],
+theory: [
+ { h: "Pravidlá", items: ["(f ± g)′ = f′ ± g′, (cf)′ = cf′.", "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g².", "[f(g(x))]′ = f′(g(x))·g′(x)."] },
+ { h: "Použitie", items: ["Dotyčnica: y − f(x₀) = f′(x₀)(x − x₀).", "Diferenciál: f(x₀ + h) ≈ f(x₀) + f′(x₀)h.", "Taylor: T<sub>n</sub> = Σ f<sup>(k)</sup>(x₀)/k!·(x − x₀)<sup>k</sup>."] }
+],
+traps: ["Pri zloženej funkcii nezabudni vynásobiť deriváciou vnútra.", "(cos x)′ = −sin x, (arccotg x)′ = −1/(1 + x²): pozor na mínus.", "Konštanta ako e<sup>1/π</sup> alebo ln 2 má deriváciu 0.", "V Taylorovi a v kalkulačke uhly v radiánoch."],
+examples: [
+ { t: "Cvičenie 6, príklad 2c: zderivuj f(x) = (2x³ + 6x)/tg x.", s: [
+  "Karta <b>Pravidlá derivovania</b> – podiel: (u/v)′ = (u′v − uv′)/v².",
+  "u = 2x³ + 6x, u′ = 6x² + 6; v = tg x, v′ = 1/cos²x (karta <b>Derivácie goniometrických funkcií</b>).",
+  "f′(x) = ((6x² + 6)·tg x − (2x³ + 6x)·1/cos²x) / tg²x."] },
+ { t: "Cvičenie 6, príklad 2f: zderivuj f(x) = sin⁵(x⁴).", s: [
+  "Karta <b>Derivácia zloženej funkcie</b>, tri vrstvy: u⁵, sin u, x⁴.",
+  "(u⁵)′ = 5u⁴ s u = sin(x⁴): 5sin⁴(x⁴).",
+  "(sin u)′ = cos u s u = x⁴: cos(x⁴); (x⁴)′ = 4x³.",
+  "f′(x) = 5sin⁴(x⁴)·cos(x⁴)·4x³ = 20x³sin⁴(x⁴)cos(x⁴)."] },
+ { t: "Cvičenie 6, príklad 3a: druhá derivácia f(x) = (x² − 1)/(3 + 2x).", s: [
+  "Podiel: f′(x) = (2x(3 + 2x) − (x² − 1)·2)/(3 + 2x)² = (2x² + 6x + 2)/(2x + 3)².",
+  "Znova podiel: čitateľ (4x + 6)(2x + 3)² − (2x² + 6x + 2)·2(2x + 3)·2.",
+  "Vyber (2x + 3): (4x + 6)(2x + 3) − 4(2x² + 6x + 2) = 8x² + 24x + 18 − 8x² − 24x − 8 = 10.",
+  "f″(x) = 10/(2x + 3)³."] },
+ { t: "Cvičenie 6, príklad 6b: dotyčnica ku grafu f(x) = e<sup>−x</sup>cos 2x v bode A = [0, ?].", s: [
+  "Karta <b>Dotyčnica</b>: y − f(x₀) = f′(x₀)(x − x₀), x₀ = 0.",
+  "f(0) = e⁰·cos 0 = 1, bod A = [0, 1].",
+  "Súčin a zložená funkcia: f′(x) = −e<sup>−x</sup>cos 2x − 2e<sup>−x</sup>sin 2x, f′(0) = −1.",
+  "y − 1 = −1·(x − 0) ⇒ y = 1 − x."] },
+ { t: "Cvičenie 6, príklad 7b: diferenciál f(x) = arccotg x v x₀ = 1 pri h = 0,2, odhad f(1,2).", s: [
+  "Karta <b>Diferenciál</b>: f(x₀ + h) ≈ f(x₀) + f′(x₀)·h.",
+  "f(1) = arccotg 1 = π/4 ≈ 0,7854.",
+  "f′(x) = −1/(1 + x²), f′(1) = −1/2; df = −1/2 · 0,2 = −0,1.",
+  "f(1,2) ≈ 0,7854 − 0,1 = 0,6854 (presne 0,6947)."] },
+ { t: "Cvičenie 6, príklad 8a: Taylorov polynóm 4. stupňa funkcie ln x so stredom x₀ = 4.", s: [
+  "Karta <b>Taylorov polynóm</b>: potrebuješ f(4), f′(4), …, f⁽⁴⁾(4).",
+  "f = ln x → ln 4; f′ = 1/x → 1/4; f″ = −1/x² → −1/16; f‴ = 2/x³ → 1/32; f⁽⁴⁾ = −6/x⁴ → −3/128.",
+  "Vydeľ k!: koeficienty ln 4, 1/4, −1/32, 1/192, −1/1024.",
+  "T₄(x) = ln 4 + (x − 4)/4 − (x − 4)²/32 + (x − 4)³/192 − (x − 4)⁴/1024."] }
+],
+formulas: [
+ { n: "Definícia derivácie", f: "f′(x₀) = lim<sub>h→0</sub> (f(x₀ + h) − f(x₀))/h", w: "Smernica dotyčnice; z definície len pri jednoduchých funkciách.", v: [["h", "prírastok x", "—"], ["f′(x₀)", "derivácia v bode x₀", "—"]] },
+ { n: "Pravidlá derivovania", f: "(c·f)′ = c·f′ · (f ± g)′ = f′ ± g′ · (f·g)′ = f′g + fg′ · (f/g)′ = (f′g − fg′)/g²", w: "Konštanta, súčet, súčin, podiel.", v: [["c", "konštanta", "—"]] },
+ { n: "Derivácia zloženej funkcie", f: "[f(g(x))]′ = f′(g(x))·g′(x)", w: "Derivuj zvonka dnu, jednotlivé derivácie vynásob.", v: [["g", "vnútorná funkcia", "—"], ["f", "vonkajšia funkcia", "—"]] },
+ { n: "Derivácie mocnín, exponenciál a logaritmov", f: "(c)′ = 0 · (xⁿ)′ = nxⁿ⁻¹ · (eˣ)′ = eˣ · (aˣ)′ = aˣ ln a · (ln x)′ = 1/x · (log<sub>a</sub> x)′ = 1/(x ln a)", w: "Tabuľka základných derivácií.", v: [["n", "ľubovoľný reálny exponent", "—"], ["a", "základ, a &gt; 0, a ≠ 1", "—"]], x: ["(√x)′ = 1/(2√x)", "(1/x)′ = −1/x²"] },
+ { n: "Derivácie goniometrických funkcií", f: "(sin x)′ = cos x · (cos x)′ = −sin x · (tg x)′ = 1/cos²x · (cotg x)′ = −1/sin²x", w: "Tabuľka základných derivácií.", v: [] },
+ { n: "Derivácie cyklometrických funkcií", f: "(arcsin x)′ = 1/√(1 − x²) · (arccos x)′ = −1/√(1 − x²) · (arctg x)′ = 1/(1 + x²) · (arccotg x)′ = −1/(1 + x²)", w: "Tabuľka základných derivácií.", v: [] },
+ { n: "Vyššie derivácie", f: "(sin ax)<sup>(n)</sup> = aⁿ sin(ax + nπ/2) · (cos ax)<sup>(n)</sup> = aⁿ cos(ax + nπ/2) · (e<sup>ax</sup>)<sup>(n)</sup> = aⁿe<sup>ax</sup> · (ln x)<sup>(n)</sup> = (−1)<sup>n−1</sup>(n − 1)!/xⁿ", w: "n-tá derivácia; pri sínuse a kosínuse rozhoduje zvyšok n po delení 4.", v: [["n", "rád derivácie", "—"]], x: ["sin ax pri zvyšku 1, 2, 3, 0: aⁿcos ax, −aⁿsin ax, −aⁿcos ax, aⁿsin ax", "cos ax pri zvyšku 1, 2, 3, 0: −aⁿsin ax, −aⁿcos ax, aⁿsin ax, aⁿcos ax"] },
+ { n: "Dotyčnica", f: "y − f(x₀) = f′(x₀)(x − x₀)", w: "Priamka, ktorá sa grafu dotýka v bode [x₀, f(x₀)].", v: [["x₀", "bod dotyku", "—"], ["f′(x₀)", "smernica dotyčnice", "—"]], x: ["y = f′(x₀)·x + (f(x₀) − f′(x₀)·x₀)"] },
+ { n: "Diferenciál", f: "df = f′(x₀)·h,  f(x₀ + h) ≈ f(x₀) + f′(x₀)·h", w: "Lineárny odhad hodnoty funkcie blízko x₀.", v: [["h", "prírastok (môže byť záporný)", "—"], ["df", "diferenciál", "—"]] },
+ { n: "Taylorov polynóm", f: "T<sub>n</sub>(x) = Σ<sub>k=0…n</sub> f<sup>(k)</sup>(x₀)/k! · (x − x₀)<sup>k</sup>", w: "Polynóm, ktorý funkciu blízko x₀ aproximuje.", v: [["x₀", "stred", "—"], ["n", "stupeň", "—"], ["k!", "faktoriál", "—"]] },
+ { n: "Taylorove polynómy so stredom 0", f: "eˣ ≈ 1 + x + x²/2 + x³/6 · sin x ≈ x − x³/6 · cos x ≈ 1 − x²/2 + x⁴/24 · ln(1 + x) ≈ x − x²/2 + x³/3 · arctg x ≈ x − x³/3", w: "Najčastejšie rozvoje na odhady hodnôt.", v: [] },
+ { n: "Stupne na radiány", f: "x = α·π/180", w: "Do Taylora a do kalkulačky dosádzaš uhol v radiánoch.", v: [["α", "uhol v stupňoch", "°"], ["x", "uhol v radiánoch", "rad"]] }
+],
+explain: { q: "Vysvetli, ako zderivuješ f(x) = sin⁵(x⁴).", keys: ["Je to zložená funkcia v troch vrstvách: piata mocnina, sínus, x⁴", "Derivujem zvonka dnu: 5sin⁴(x⁴)", "krát derivácia sínusu: cos(x⁴)", "krát derivácia vnútra 4x³, spolu 20x³sin⁴(x⁴)cos(x⁴)"] },
+quiz: [
+ { q: "Aká je derivácia f(x) = sin(x⁴)?", o: ["4x³·cos(x⁴)", "cos(x⁴)", "cos(4x³)", "4x³·sin(x⁴)"], e: "Vonkajšia sin → cos(x⁴), krát derivácia vnútra 4x³.", h: "Zložená funkcia." },
+ { q: "Aká je derivácia sin x · ln x?", o: ["cos x · ln x + sin x / x", "cos x / x", "cos x · ln x", "−cos x · ln x + sin x / x"], e: "Súčin: u′v + uv′.", h: "Pravidlo pre súčin." },
+ { q: "(arctg x)′ =", o: ["1/(1 + x²)", "−1/(1 + x²)", "1/√(1 − x²)", "1/cos²x"], e: "−1/(1 + x²) má arccotg, 1/√(1 − x²) arcsin.", h: "Tabuľka cyklometrických funkcií." },
+ { q: "Aká je dotyčnica ku grafu f(x) = 1/x v bode x₀ = 1/2?", o: ["y = −4x + 4", "y = −4x + 2", "y = 4x", "y = −2x + 3"], e: "f(1/2) = 2, f′(x) = −1/x², f′(1/2) = −4; y − 2 = −4(x − 1/2).", h: "y − f(x₀) = f′(x₀)(x − x₀)." },
+ { q: "Čo je diferenciál funkcie f v bode x₀ pri prírastku h?", o: ["df = f′(x₀)·h", "df = f(x₀ + h) − f(x₀)", "df = f′(x₀ + h)", "df = f(x₀)·h"], e: "f(x₀ + h) − f(x₀) je presný prírastok, diferenciál je jeho lineárny odhad.", h: "Smernica krát prírastok." },
+ { q: "Taylorov polynóm 3. stupňa funkcie arctg x so stredom 0 je", o: ["x − x³/3", "x + x³/3", "x − x³/6", "1 − x²/2"], e: "f(0) = 0, f′(0) = 1, f″(0) = 0, f‴(0) = −2, −2/3! = −1/3.", h: "x − x³/6 je sínus." },
+ { q: "Aká je 67. derivácia f(x) = sin 5x?", o: ["−5⁶⁷·cos 5x", "5⁶⁷·cos 5x", "5⁶⁷·sin 5x", "−5⁶⁷·sin 5x"], e: "67 = 4·16 + 3, zvyšok 3: sin → cos → −sin → −cos.", h: "Vzor sa opakuje po 4 deriváciách." },
+ { q: "n-tá derivácia e<sup>−x</sup> je", o: ["(−1)ⁿ·e<sup>−x</sup>", "e<sup>−x</sup>", "−e<sup>−x</sup>", "(−1)<sup>n−1</sup>·e<sup>−x</sup>"], e: "Každá derivácia pridá −1 z vnútornej funkcie −x.", h: "Zderivuj dvakrát a hľadaj vzor." },
+ { q: "Odhadni diferenciálom f(2,1) pre f(x) = x² + x + 1 (x₀ = 2, h = 0,1).", o: ["7,5", "7,51", "7", "5,5"], e: "f(2) = 7, f′(x) = 2x + 1, f′(2) = 5, df = 0,5 ⇒ 7,5. Presná hodnota 7,51 nie je odhad diferenciálom.", h: "f(x₀) + f′(x₀)·h.", b: true }
+]
+},
+
+/* ---------- L7 ---------- */
+{
+id: "l7", ch: 1, title: "l'Hospital a priebeh funkcie", sub: "neurčité výrazy, extrémy, konvexnosť, asymptoty",
+lesson: [
+ { h: "1. l'Hospitalovo pravidlo", p: [
+  "Pri type <b>0/0</b> alebo <b>±∞/±∞</b> platí lim f(x)/g(x) = lim f′(x)/g′(x), ak limita vpravo existuje. Čitateľ a menovateľ derivuješ <b>zvlášť</b>, nie ako podiel. Ak vyjde zase 0/0, pravidlo zopakuješ.",
+  "Cvičenie 7, príklad 1b: lim<sub>x→1</sub> (x³ − 3x + 2)/(x⁴ − 4x + 3) je 0/0 → (3x² − 3)/(4x³ − 4) je znova 0/0 → 6x/(12x²) → 6/12 = 1/2.",
+  "Príklad 1d: lim<sub>x→∞</sub> ln x²/x² je ∞/∞ → (2/x)/(2x) = 1/x² → 0. Logaritmus rastie pomalšie ako každá mocnina."
+ ], c: "Aká je lim<sub>x→0</sub> (eˣ − e<sup>−x</sup> − 2x)/(x − sin x)?", a: "2. Trikrát l'Hospital: (eˣ + e<sup>−x</sup> − 2)/(1 − cos x) → (eˣ − e<sup>−x</sup>)/sin x → (eˣ + e<sup>−x</sup>)/cos x → 2/1." },
+ { h: "2. Iné neurčité výrazy", p: [
+  "<b>0·∞</b>: prepíš na podiel, f·g = f/(1/g). <b>∞ − ∞</b>: daj na spoločný menovateľ. Príklad 2c: 1/(x − 1) − 1/ln x = (ln x − x + 1)/((x − 1)ln x) je 0/0, po dvoch l'Hospitaloch −1/2.",
+  "<b>1<sup>∞</sup>, 0⁰, ∞⁰</b>: použi f<sup>g</sup> = e<sup>g·ln f</sup> a počítaj limitu exponentu. Príklad 2g: x<sup>1/x</sup> = e<sup>ln x / x</sup>, ln x / x → 0, výsledok e⁰ = 1.",
+  "Príklad 2e: (1 − 4x)<sup>(1 − x)/x</sup>, exponent (1 − x)·ln(1 − 4x)/x. Činiteľ 1 − x → 1 a ln(1 − 4x)/x je 0/0 → (−4/(1 − 4x))/1 → −4. Výsledok e<sup>−4</sup>."
+ ]},
+ { h: "3. Monotónnosť a extrémy", p: [
+  "f′ &gt; 0 na intervale ⇒ f je <b>rastúca</b> (rostoucí); f′ &lt; 0 ⇒ <b>klesajúca</b> (klesající). <b>Stacionárne body</b> sú riešenia f′(x) = 0. Lokálne <b>maximum</b> je tam, kde f′ mení znamienko z + na −, <b>minimum</b> z − na +. Druhý test: f″(x₀) &lt; 0 max, f″(x₀) &gt; 0 min.",
+  "Cvičenie 7, príklad 3c: f(x) = x³ − 3x² − 9x + 4, f′(x) = 3x² − 6x − 9 = 3(x + 1)(x − 3). Znamienka: + na (−∞; −1), − na (−1; 3), + na (3; ∞). Maximum f(−1) = 9, minimum f(3) = −23.",
+  "Príklad 3g: f(x) = x/(1 + x²), f′(x) = (1 − x²)/(1 + x²)². Minimum f(−1) = −1/2, maximum f(1) = 1/2."
+ ], c: "Kde má f(x) = x·e<sup>−x</sup> extrém?", a: "f′(x) = e<sup>−x</sup>(1 − x) = 0 pre x = 1, znamienko z + na − ⇒ maximum f(1) = 1/e (príklad 3h)." },
+ { h: "4. Konvexnosť, asymptoty a priebeh funkcie", p: [
+  "f″ &gt; 0 ⇒ <b>konvexná</b> (konvexní, tvar ∪); f″ &lt; 0 ⇒ <b>konkávna</b> (konkávní, tvar ∩). <b>Inflexný bod</b> (inflexní bod) je tam, kde f″ mení znamienko.",
+  "<b>Asymptoty</b>: zvislá x = a, ak f(x) → ±∞ pre x → a; šikmá y = kx + q, kde k = lim f(x)/x a q = lim (f(x) − kx) pre x → ±∞ (pri k = 0 je vodorovná).",
+  "<b>Priebeh funkcie</b> (průběh funkce): D(f), párnosť, nulové body, limity na krajoch D(f), f′ (monotónnosť, extrémy), f″ (konvexnosť, inflexia), asymptoty, graf.",
+  "Príklad 4e: f(x) = x − 2arctg x. D = ℝ, nepárna. f′(x) = (x² − 1)/(x² + 1): rastie na (−∞; −1) a (1; ∞), klesá na (−1; 1); max f(−1) = π/2 − 1 ≈ 0,571, min f(1) = 1 − π/2. f″(x) = 4x/(1 + x²)²: konkávna na (−∞; 0), konvexná na (0; ∞), inflexia v 0. Asymptoty y = x − π (x → ∞) a y = x + π (x → −∞)."
+ ], c: "Aká je šikmá asymptota y = kx + q funkcie (x² + 1)/x pre x → ∞?", a: "k = lim (x² + 1)/x² = 1, q = lim ((x² + 1)/x − x) = lim 1/x = 0, teda y = x." }
+],
+theory: [
+ { h: "Limity", items: ["l'Hospital len pri 0/0 alebo ∞/∞: lim f/g = lim f′/g′.", "0·∞ → podiel; ∞ − ∞ → spoločný menovateľ.", "1<sup>∞</sup>, 0⁰, ∞⁰ → e<sup>g ln f</sup>."] },
+ { h: "Priebeh", items: ["f′: rastie/klesá, extrémy (zmena znamienka).", "f″: konvexná/konkávna, inflexia.", "Asymptoty: zvislé v bodoch mimo D, šikmé k = lim f/x, q = lim (f − kx)."] }
+],
+traps: ["l'Hospital nepoužiješ pri type 1/0 ani bez overenia 0/0, ∞/∞.", "Podiel nederivuj podľa (f′g − fg′)/g², čitateľ a menovateľ derivuj zvlášť.", "f′(x₀) = 0 ešte neznamená extrém (x³ v nule).", "Šikmú asymptotu hľadaj zvlášť pre x → ∞ a x → −∞."],
+examples: [
+ { t: "Cvičenie 7, príklad 1a: lim<sub>x→0</sub> (eˣ − e<sup>−x</sup> − 2x)/(x − sin x).", s: [
+  "Dosadenie: (1 − 1 − 0)/(0 − 0) = 0/0. Karta <b>l'Hospitalovo pravidlo</b>.",
+  "1. krát: (eˣ + e<sup>−x</sup> − 2)/(1 − cos x), stále 0/0.",
+  "2. krát: (eˣ − e<sup>−x</sup>)/sin x, stále 0/0.",
+  "3. krát: (eˣ + e<sup>−x</sup>)/cos x → 2/1 = 2."] },
+ { t: "Cvičenie 7, príklad 2c: lim<sub>x→1⁺</sub> (1/(x − 1) − 1/ln x).", s: [
+  "Typ ∞ − ∞, karta <b>Prevod iných neurčitých výrazov</b>: spoločný menovateľ (ln x − x + 1)/((x − 1)ln x), typ 0/0.",
+  "l'Hospital: (1/x − 1)/(ln x + (x − 1)/x); vynásob x: (1 − x)/(x ln x + x − 1), stále 0/0.",
+  "Znova: −1/(ln x + 1 + 1) → −1/2."] },
+ { t: "Cvičenie 7, príklad 2f: lim<sub>x→0</sub> (cos 2x)<sup>3/x²</sup>.", s: [
+  "Typ 1<sup>∞</sup>: (cos 2x)<sup>3/x²</sup> = e<sup>3 ln(cos 2x)/x²</sup>.",
+  "Exponent 3ln(cos 2x)/x² je 0/0. l'Hospital: 3·(−2sin 2x/cos 2x)/(2x) = −3tg 2x / x.",
+  "Znova 0/0: −3·(2/cos²2x)/1 → −6.",
+  "Výsledok e<sup>−6</sup>."] },
+ { t: "Cvičenie 7, príklad 3c: monotónnosť a extrémy f(x) = x³ − 3x² − 9x + 4.", s: [
+  "Karta <b>Lokálne extrémy</b>: f′(x) = 3x² − 6x − 9 = 3(x + 1)(x − 3).",
+  "Stacionárne body x = −1 a x = 3.",
+  "Znamienko f′: (−∞; −1) +, (−1; 3) −, (3; ∞) + ⇒ rastie, klesá, rastie.",
+  "Maximum f(−1) = −1 − 3 + 9 + 4 = 9, minimum f(3) = 27 − 27 − 27 + 4 = −23."] },
+ { t: "Cvičenie 7, príklad 4f: priebeh funkcie f(x) = x²e<sup>−x</sup>.", s: [
+  "D = ℝ, f(x) ≥ 0, nulový bod x = 0; lim<sub>x→∞</sub> x²e<sup>−x</sup> = 0 (l'Hospital dvakrát), lim<sub>x→−∞</sub> = ∞.",
+  "f′(x) = 2xe<sup>−x</sup> − x²e<sup>−x</sup> = x(2 − x)e<sup>−x</sup>: klesá na (−∞; 0), rastie na (0; 2), klesá na (2; ∞).",
+  "Minimum f(0) = 0, maximum f(2) = 4/e² ≈ 0,541.",
+  "f″(x) = (x² − 4x + 2)e<sup>−x</sup> = 0 pre x = 2 ± √2: konvexná na (−∞; 2 − √2) a (2 + √2; ∞), konkávna medzi nimi; dva inflexné body.",
+  "Asymptota y = 0 pre x → ∞; pre x → −∞ šikmá asymptota nie je (k = lim f/x = −∞)."] }
+],
+formulas: [
+ { n: "l'Hospitalovo pravidlo", f: "lim f(x)/g(x) = lim f′(x)/g′(x)  pri type 0/0 alebo ±∞/±∞", w: "Čitateľ a menovateľ derivuješ zvlášť; môžeš opakovať.", v: [["f, g", "čitateľ a menovateľ", "—"]] },
+ { n: "Prevod iných neurčitých výrazov", f: "0·∞: f·g = f/(1/g) · ∞ − ∞: spoločný menovateľ · 1<sup>∞</sup>, 0⁰, ∞⁰: f<sup>g</sup> = e<sup>g·ln f</sup>", w: "Upravíš na 0/0 alebo ∞/∞ a použiješ l'Hospitala.", v: [] },
+ { n: "Známa limita s číslom e", f: "lim<sub>x→0</sub> (1 + ax)<sup>b/x</sup> = e<sup>ab</sup>", w: "Typ 1<sup>∞</sup>: exponent b·ln(1 + ax)/x → ab (l'Hospital).", v: [["a, b", "konštanty", "—"]] },
+ { n: "Základné derivácie", f: "(xⁿ)′ = nxⁿ⁻¹ · (eˣ)′ = eˣ · (ln x)′ = 1/x · (sin x)′ = cos x · (cos x)′ = −sin x · (tg x)′ = 1/cos²x · (arctg x)′ = 1/(1 + x²)", w: "Z levelu Derivácia, potrebné pri l'Hospitalovi a priebehu.", v: [] },
+ { n: "Pravidlá derivovania", f: "(fg)′ = f′g + fg′ · (f/g)′ = (f′g − fg′)/g² · [f(g(x))]′ = f′(g(x))·g′(x)", w: "Súčin, podiel, zložená funkcia.", v: [] },
+ { n: "Monotónnosť", f: "f′ &gt; 0 ⇒ rastúca · f′ &lt; 0 ⇒ klesajúca", w: "Na intervaloch medzi stacionárnymi bodmi a bodmi mimo D(f).", v: [["f′", "prvá derivácia", "—"]] },
+ { n: "Lokálne extrémy", f: "f′(x₀) = 0 a f′ mení znamienko: + → − maximum, − → + minimum · alebo f″(x₀) &lt; 0 max, f″(x₀) &gt; 0 min", w: "Stacionárne body overíš znamienkom f′ alebo druhou deriváciou.", v: [["x₀", "stacionárny bod", "—"]] },
+ { n: "Konvexnosť a inflexný bod", f: "f″ &gt; 0 konvexná (∪) · f″ &lt; 0 konkávna (∩) · f″ mení znamienko ⇒ inflexný bod", w: "Tvar grafu podľa druhej derivácie.", v: [["f″", "druhá derivácia", "—"]] },
+ { n: "Asymptoty", f: "zvislá x = a: lim<sub>x→a<sup>±</sup></sub> f(x) = ±∞ · šikmá y = kx + q: k = lim<sub>x→±∞</sub> f(x)/x, q = lim<sub>x→±∞</sub> (f(x) − kx)", w: "Priamky, ku ktorým sa graf blíži.", v: [["k", "smernica asymptoty", "—"], ["q", "posun asymptoty", "—"]] },
+ { n: "Priebeh funkcie – postup", f: "D(f) → párnosť → nulové body → limity na krajoch D(f) → f′: monotónnosť, extrémy → f″: konvexnosť, inflexia → asymptoty → graf", w: "Poradie krokov pri vyšetrení priebehu.", v: [] }
+],
+explain: { q: "Vysvetli, ako nájdeš lokálne extrémy funkcie f(x) = x³ − 3x² − 9x + 4.", keys: ["Zderivujem: f′(x) = 3x² − 6x − 9 = 3(x + 1)(x − 3)", "Stacionárne body sú riešenia f′ = 0: x = −1 a x = 3", "Znamienko f′ je +, −, +, funkcia rastie, klesá, rastie", "Maximum v x = −1 (f = 9), minimum v x = 3 (f = −23)"] },
+quiz: [
+ { q: "Kedy smieš použiť l'Hospitalovo pravidlo priamo?", o: ["pri type 0/0 alebo ∞/∞", "pri každej limite podielu", "pri type 1/0", "pri type 0·∞ bez úpravy"], e: "Ostatné typy treba najprv upraviť na podiel 0/0 alebo ∞/∞.", h: "Len dva typy." },
+ { q: "Ako sa pri l'Hospitalovi derivuje podiel f/g?", o: ["čitateľ a menovateľ zvlášť: f′/g′", "podľa vzorca (f′g − fg′)/g²", "len čitateľ", "len menovateľ"], e: "lim f/g = lim f′/g′.", h: "Nie je to derivácia podielu." },
+ { q: "Aká je lim<sub>x→1</sub> (x³ − 3x + 2)/(x⁴ − 4x + 3)?", o: ["1/2", "3/4", "0", "∞"], e: "Dvakrát l'Hospital: 6x/(12x²) → 1/2.", h: "Po prvom kroku je to znova 0/0." },
+ { q: "Aká je lim<sub>x→∞</sub> x<sup>1/x</sup>?", o: ["1", "0", "∞", "e"], e: "x<sup>1/x</sup> = e<sup>ln x / x</sup>, ln x / x → 0, e⁰ = 1.", h: "Prepíš na e<sup>g ln f</sup>." },
+ { q: "Funkcia má f′(x₀) = 0 a f″(x₀) &lt; 0. Čo je v bode x₀?", o: ["lokálne maximum", "lokálne minimum", "inflexný bod", "nedá sa rozhodnúť"], e: "Záporná druhá derivácia znamená konkávny tvar ∩, vrchol je maximum.", h: "Tvar ∩ alebo ∪?" },
+ { q: "Kde má f(x) = x³ − 3x² − 9x + 4 lokálne minimum?", o: ["x = 3", "x = −1", "x = 1", "x = 0"], e: "f′ = 3(x + 1)(x − 3), v x = 3 sa znamienko mení z − na +.", h: "Rozlož f′." },
+ { q: "Ako vypočítaš smernicu k šikmej asymptoty y = kx + q?", o: ["k = lim f(x)/x", "k = lim f(x)", "k = f′(0)", "k = f(0)"], e: "k = lim<sub>x→±∞</sub> f(x)/x, potom q = lim (f(x) − kx).", h: "Pre veľké x sa f(x) správa ako kx." },
+ { q: "Čo platí v inflexnom bode?", o: ["f″ mení znamienko", "f′ mení znamienko", "f = 0", "f′ = 0"], e: "Mení sa konvexnosť na konkávnosť alebo naopak.", h: "Druhá derivácia." },
+ { q: "Aká je šikmá asymptota funkcie f(x) = x − 2arctg x pre x → ∞?", o: ["y = x − π", "y = x + π", "y = x", "y = x − π/2"], e: "k = 1, q = lim (−2arctg x) = −2·π/2 = −π.", h: "arctg x → π/2.", b: true }
+]
 }
 ],
 boss: []
@@ -291,6 +552,8 @@ const maDet3 = m => m[0][0] * m[1][1] * m[2][2] + m[0][1] * m[1][2] * m[2][0] + 
 const maNz = () => rnd([-3, -2, -1, 1, 2, 3, 4]);
 const maS = s => s.replace(/(^|[\s(=·,+/])-(?=\d)/g, "$1−");   // mínus v texte s číslami
 const maLin = (cs, vars) => cs.map((c, i) => `${i ? (c < 0 ? " − " : " + ") : (c < 0 ? "−" : "")}${Math.abs(c) === 1 ? "" : Math.abs(c)}${vars[i]}`).join("");   // ľavá strana rovnice: maLin([2, -1], "xy") = 2x − y
+const maPoly = cs => cs.map((c, i) => [c, cs.length - 1 - i]).filter(([c]) => c).map(([c, p], j) => `${j ? (c < 0 ? " − " : " + ") : (c < 0 ? "−" : "")}${Math.abs(c) === 1 && p ? "" : maC(Math.abs(c))}${p ? "x" + (p > 1 ? sup(p) : "") : ""}`).join("") || "0";   // mnohočlen od najvyššej mocniny: maPoly([1, -3, 0, 4]) = x³ − 3x² + 4
+const maF = r => r ? `(x ${r > 0 ? "−" : "+"} ${maC(Math.abs(r))})` : "x";   // koreňový činiteľ (x − r)
 const maUniq = (cands, n) => cands.filter((x, i, a) => a.indexOf(x) === i).slice(0, n);   // rôzne možnosti, správna ostáva prvá
 
 /* počítacie úlohy rovnakého typu ako v zadaniach cvičení */
@@ -402,5 +665,147 @@ GEN.ma1 = {
       `D = ${maC(a)}·(${maC(d)}) − (${maC(b)})·(${maC(c)}) = ${num(D, 5)}.`,
       `Dₓ = ${maC(e)}·(${maC(d)}) − (${maC(b)})·(${maC(f)}) = ${num(Dx, 5)}.`,
       `x = Dₓ/D = ${num(x, 5)} (pre úplnosť y = ${num(y, 5)}).`), 4))); }
+ ],
+ l5: [
+  () => { const a = rnd([-3, -2, -1, 1, 2, 3]); let b, c; do { b = rnd([-4, -3, -2, -1, 0, 1, 2, 4]); c = rnd([-4, -3, -2, -1, 0, 1, 3, 4]); } while (b === a || c === a || b === c);
+    const P = maPoly([1, -(a + b), a * b]), Q = maPoly([1, -(a + c), a * c]), ans = maFr(a - b, a - c);
+    return kalk(false, hint("Dosadenie dá 0/0: rozlož čitateľ aj menovateľ a skráť spoločný činiteľ.", { q: `Vypočítaj lim<sub>x→${maC(a)}</sub> (${P})/(${Q}).`, o: maUniq([ans, maFr(a - c, a - b), "0", "neexistuje", maFr(b - a, a - c), "1"], 4), e: kroky(
+      `Karta <b>Typ 0/0: rozklad a krátenie</b>: po dosadení x = ${maC(a)} vyjde 0/0, čitateľ aj menovateľ majú koreň ${maC(a)}.`,
+      `Čitateľ ${P} = ${maF(a)}${maF(b)}, menovateľ ${Q} = ${maF(a)}${maF(c)}.`,
+      `Skráť ${maF(a)}: zostane ${maF(b)}/${maF(c)}.`,
+      maS(`Dosaď x = ${a}: (${a} − (${b}))/(${a} − (${c})) = ${a - b}/${a - c} = ${ans}.`)) })); },
+  () => { const m = rnd([1, 2, 3]), n = rnd([1, 2, 3]), p = rnd([-4, -3, -2, 2, 3, 5]), q = rnd([-3, -2, 1, 2, 4]), dir = rnd(["∞", "−∞"]);
+    const N = [p].concat(Array.from({ length: m }, () => rnd([-5, -2, -1, 1, 3, 7]))), D = [q].concat(Array.from({ length: n }, () => rnd([-6, -1, 1, 2, 5])));
+    const s = Math.sign(p / q) * (dir === "−∞" && (m - n) % 2 ? -1 : 1), ans = m < n ? "0" : m === n ? maFr(p, q) : s > 0 ? "∞" : "−∞";
+    const lead = `${maPoly([p].concat(Array(m).fill(0)))}/(${maPoly([q].concat(Array(n).fill(0)))})`;
+    return kalk(false, hint("Rozhoduje najvyššia mocnina v čitateli a v menovateli.", { q: `Vypočítaj lim<sub>x→${dir}</sub> (${maPoly(N)})/(${maPoly(D)}).`, o: maUniq([ans, "0", maFr(p, q), "∞", "−∞", maFr(q, p)], 4), e: kroky(
+      "Karta <b>Typ ∞/∞ pri racionálnej funkcii</b>: porovnaj stupne.",
+      `Stupeň čitateľa m = ${m}, menovateľa n = ${n}; pre veľké |x| sa výraz správa ako ${lead}.`,
+      m < n ? "m &lt; n ⇒ limita je 0." : m === n ? `m = n ⇒ podiel koeficientov pri najvyšších mocninách: ${maC(p)}/${maC(q)}${ans === `${maC(p)}/${maC(q)}` ? "" : ` = ${ans}`}.` : `m &gt; n ⇒ ±∞: (${maFr(p, q)})·x${m - n > 1 ? sup(m - n) : ""} pre x → ${dir} ide do ${ans}.`) })); },
+  () => { const a = rnd([-2, -1, 1, 2, 3]); let c; do { c = rnd([-3, -2, -1, 1, 2, 4]); } while (a + c === 0); const side = rnd(["⁺", "⁻"]), up = a + c, ans = Math.sign(up) * (side === "⁺" ? 1 : -1) > 0 ? "+∞" : "−∞";
+    return kalk(false, hint("Čitateľ sa blíži k nenulovému číslu, menovateľ k nule: výsledok je ±∞, rozhodne znamienko.", { q: `Vypočítaj lim<sub>x→${maC(a)}${side}</sub> (${maPoly([1, c])})/(${maPoly([1, -a])}).`, o: [ans, ans === "+∞" ? "−∞" : "+∞", "0", maC(up)], e: kroky(
+      "Karta <b>Typ a/0</b>.",
+      maS(`Čitateľ → ${a} + (${c}) = ${up}; menovateľ → ${a} − (${a}) = 0.`),
+      `x → ${maC(a)}${side}: x ${side === "⁺" ? "&gt;" : "&lt;"} ${maC(a)}, menovateľ je ${side === "⁺" ? "kladný" : "záporný"}, teda → 0${side}.`,
+      `${maC(up)}/0${side} = ${ans}.`) })); },
+  () => { const b = rnd([1, 4, 9, 16]), r = Math.sqrt(b), k = rnd([1, 2, 3, 4, 5, 6]), kx = `${k === 1 ? "" : k}x`, inner = `${b} + ${kx}`, ans = maFr(k, 2 * r);
+    return kalk(false, hint("Dosadenie dá 0/0. Vynásob čitateľ aj menovateľ súčtom odmocnín.", { q: `Vypočítaj lim<sub>x→0</sub> (√(${inner}) − ${r})/x.`, o: maUniq([ans, maFr(k, r), "0", maFr(1, 2 * r), maFr(k, 2), "neexistuje"], 4), e: kroky(
+      `Karta <b>Racionalizácia</b>: vynásob aj vydeľ (√(${inner}) + ${r}), lebo (√A − √B)(√A + √B) = A − B.`,
+      `Čitateľ: (√(${inner}) − ${r})(√(${inner}) + ${r}) = ${inner} − ${b} = ${kx}.`,
+      `Po skrátení x: ${k}/(√(${inner}) + ${r}).`,
+      `Dosaď x = 0: ${k}/(${r} + ${r}) = ${ans}.`) })); },
+  () => { const a = rnd([-2, -1, 1, 2, 3]), k = rnd([-3, -2, 1, 2, 4]), r = rnd([-4, -1, 0, 3, 5]), c = k * a + r - a * a, R = maPoly([k, r]);
+    return kalk(false, hint("Spojitá v bode a: hodnota f(a) = limita zľava = limita sprava.", { q: `Pre aké c je funkcia f(x) = x² + c pre x ≤ ${maC(a)} a f(x) = ${R} pre x &gt; ${maC(a)} spojitá v bode ${maC(a)}?`, o: maUniq([c, k * a + r + a * a, k * a + r, -c, c + 1, c - 2, c + 3].map(v => `c = ${maC(v)}`), 4), e: kroky(
+      "Karta <b>Spojitosť</b>: lim<sub>x→a⁻</sub> f(x) = lim<sub>x→a⁺</sub> f(x) = f(a).",
+      maS(`Zľava (bod ${a} patrí ľavej časti): f(${a}) = (${a})² + c = ${a * a} + c.`),
+      maS(`Sprava: lim (${R}) = ${k}·(${a})${r ? ` ${r < 0 ? "−" : "+"} ${Math.abs(r)}` : ""} = ${k * a + r}.`),
+      maS(`${a * a} + c = ${k * a + r} ⇒ c = ${c}.`)) })); },
+  () => { const [nf, f] = rnd([["arctg x · √x", t => Math.atan(t) * Math.sqrt(t)], ["(eˣ − 1)/(x + 1)", t => (Math.exp(t) - 1) / (t + 1)], ["ln(x² + 1)/x", t => Math.log(t * t + 1) / t], ["sin x / x", t => Math.sin(t) / t], ["x·e<sup>−x</sup> + ln x", t => t * Math.exp(-t) + Math.log(t)]]), a = rnd([0.5, 1.2, 2.5, 3.4]), v = f(a);
+    return kalk(true, hint("Funkcia je v bode spojitá: limita = funkčná hodnota. Uhly v radiánoch.", mk(`Vypočítaj lim<sub>x→${maC(a)}</sub> ${nf}.`, v, "", [f(a + 1), -v, v + 1], kroky(
+      `Karta <b>Spojitosť</b>: ${nf} je elementárna funkcia a x = ${maC(a)} patrí do jej definičného oboru, preto je tam spojitá.`,
+      `Limita = funkčná hodnota: dosaď x = ${maC(a)} do kalkulačky (v radiánoch).`,
+      `lim = f(${maC(a)}) = ${num(v, 5)}.`), 4))); }
+ ],
+ l6: [
+  () => { const a = rnd([2, 3, 4, 5]), n = rnd([2, 3, 4]), inner = `${a}x${sup(n)}`, xn1 = `x${n > 2 ? sup(n - 1) : ""}`, din = `${a * n}${xn1}`, sq = `${a * a}x${sup(2 * n)}`;
+    const [fx, d, wrong, rule] = rnd([
+      [`sin(${inner})`, `${din}·cos(${inner})`, [`cos(${inner})`, `−${din}·cos(${inner})`, `${din}·sin(${inner})`, `cos(${din})`], "(sin u)′ = cos u"],
+      [`cos(${inner})`, `−${din}·sin(${inner})`, [`−sin(${inner})`, `${din}·sin(${inner})`, `−${din}·cos(${inner})`, `sin(${din})`], "(cos u)′ = −sin u"],
+      [`e<sup>${inner}</sup>`, `${din}·e<sup>${inner}</sup>`, [`e<sup>${inner}</sup>`, `${din}·e<sup>${din}</sup>`, `${inner}·e<sup>${inner}</sup>`, `e<sup>${din}</sup>`], "(e<sup>u</sup>)′ = e<sup>u</sup>"],
+      [`ln(${inner})`, `${n}/x`, [`1/(${inner})`, `${a * n}/x`, `${din}·ln(${inner})`, `${a}/x`], "(ln u)′ = 1/u"],
+      [`arctg(${inner})`, `${din}/(1 + ${sq})`, [`1/(1 + ${sq})`, `${din}/(1 + ${inner})`, `−${din}/(1 + ${sq})`, `${din}/√(1 − ${sq})`], "(arctg u)′ = 1/(1 + u²)"]
+    ]);
+    return kalk(false, hint("Zložená funkcia: derivácia vonkajšej (vnútro nechaj) krát derivácia vnútra.", { q: `Zderivuj f(x) = ${fx}.`, o: maUniq([d].concat(wrong), 4), e: kroky(
+      "Karta <b>Derivácia zloženej funkcie</b>: [f(g(x))]′ = f′(g(x))·g′(x).",
+      `Vnútorná funkcia u = ${inner}, u′ = ${a}·${n}${xn1} = ${din} (karta <b>Derivácie mocnín</b>: (xⁿ)′ = nxⁿ⁻¹).`,
+      `Vonkajšia funkcia: ${rule}${fx.startsWith("ln") ? `, teda 1/(${inner})` : ""}.`,
+      fx.startsWith("ln") ? `f′(x) = ${din}/(${inner}) = ${n}/x (skráti sa ${a}${xn1}).` : `f′(x) = ${d}.`) })); },
+  () => { let a, b, c, d, x0, D; do { a = maNz(); b = maNz(); c = rnd([1, 2, -1]); d = maNz(); x0 = rnd([-1, 0, 1, 2]); D = a * d - b * c; } while (!D || c * x0 + d === 0); const den = c * x0 + d, U = maPoly([a, b]), V = maPoly([c, d]), ans = maFr(D, den * den);
+    return kalk(false, hint("Podiel: (u/v)′ = (u′v − uv′)/v², potom dosaď x₀.", { q: `Vypočítaj f′(${maC(x0)}) pre f(x) = (${U})/(${V}).`, o: maUniq([ans, maFr(-D, den * den), maFr(D, den), maFr(a, c), maFr(D + 2 * b * c, den * den), "0"], 4), e: kroky(
+      "Karta <b>Pravidlá derivovania</b>, podiel: (u/v)′ = (u′v − uv′)/v².",
+      maS(`u = ${U}, u′ = ${a}; v = ${V}, v′ = ${c}.`),
+      maS(`f′(x) = ((${a})·(${V}) − (${U})·(${c}))/(${V})² = ${D}/(${V})².`),
+      maS(`f′(${x0}) = ${D}/(${den})² = ${ans}.`)) })); },
+  () => { const p = rnd([-4, -3, -2, -1, 1, 2, 3, 4]), q = rnd([-3, -1, 0, 1, 2, 5]), x0 = rnd([-2, -1, 0, 1, 2, 3]), f0 = x0 * x0 + p * x0 + q, k = 2 * x0 + p, m = f0 - k * x0, line = (s, t) => `y = ${maPoly([s, t])}`;
+    return kalk(false, hint("y − f(x₀) = f′(x₀)(x − x₀).", { q: `Urči rovnicu dotyčnice ku grafu f(x) = ${maPoly([1, p, q])} v bode x₀ = ${maC(x0)}.`, o: maUniq([line(k, m), line(k, f0), line(f0, m), line(-k, m), line(k, m + k), line(k + 1, m), line(k, m + 2), line(k - 2, m - 1)], 4), e: kroky(
+      "Karta <b>Dotyčnica</b>: y − f(x₀) = f′(x₀)(x − x₀).",
+      maS(`f(${x0}) = (${x0})² + (${p})·(${x0}) + (${q}) = ${f0}.`),
+      maS(`f′(x) = ${maPoly([2, p])}, f′(${x0}) = ${k}.`),
+      maS(`y − (${f0}) = ${k}·(x − (${x0})) ⇒ ${line(k, m)}.`)) })); },
+  () => { const a = rnd([2, 3, 4, 5]), n = rnd([5, 6, 7, 9, 13, 22, 35, 67]), fn = rnd(["sin", "cos"]), r = n % 4, co = `${a}${sup(n)}`;
+    const cyc = c => fn === "sin" ? [`${c}·sin ${a}x`, `${c}·cos ${a}x`, `−${c}·sin ${a}x`, `−${c}·cos ${a}x`] : [`${c}·cos ${a}x`, `−${c}·sin ${a}x`, `−${c}·cos ${a}x`, `${c}·sin ${a}x`], all = cyc(co);
+    return kalk(false, hint("Hľadaj vzor: po štyroch deriváciách sa funkcia vráti, rozhodne zvyšok n po delení 4.", { q: `Urči ${n}. deriváciu funkcie f(x) = ${fn} ${a}x.`, o: [all[r]].concat(all.filter((_, i) => i !== r)), e: kroky(
+      `Karta <b>Vyššie derivácie</b>: každá derivácia pridá činiteľ ${a} (derivácia vnútra ${a}x) a posunie funkciu v cykle.`,
+      `Prvé štyri derivácie: ${[1, 2, 3, 4].map(i => cyc(i === 1 ? String(a) : a + sup(i))[i % 4]).join(", ")}.`,
+      `${n} = 4·${Math.floor(n / 4)} + ${r}, zvyšok ${r}.`,
+      `f<sup>(${n})</sup>(x) = ${all[r]}.`) })); },
+  () => { const [nf, f, df, x0, f0s, dfs, card] = rnd([
+      ["√x", Math.sqrt, t => 1 / (2 * Math.sqrt(t)), rnd([4, 9, 16, 25]), null, "1/(2√x)", "Derivácie mocnín, exponenciál a logaritmov"],
+      ["ln x", Math.log, t => 1 / t, 1, "ln 1 = 0", "1/x", "Derivácie mocnín, exponenciál a logaritmov"],
+      ["arctg x", Math.atan, t => 1 / (1 + t * t), 1, "arctg 1 = π/4 ≈ 0,7854", "1/(1 + x²)", "Derivácie cyklometrických funkcií"],
+      ["eˣ", Math.exp, Math.exp, 0, "e⁰ = 1", "eˣ", "Derivácie mocnín, exponenciál a logaritmov"],
+      ["x³", t => t ** 3, t => 3 * t * t, 2, "2³ = 8", "3x²", "Derivácie mocnín, exponenciál a logaritmov"]]), h = rnd([0.1, -0.2, 0.05, 0.3, -0.04]), x1 = maC(+(x0 + h).toFixed(2)), d0 = df(x0), v = f(x0) + d0 * h;
+    return kalk(true, hint("f(x₀ + h) ≈ f(x₀) + f′(x₀)·h.", mk(`Odhadni pomocou diferenciálu hodnotu f(${x1}) pre f(x) = ${nf} (x₀ = ${x0}, h = ${maC(h)}).`, v, "", [f(x0) - d0 * h, d0 * h, f(x0) + h], kroky(
+      "Karta <b>Diferenciál</b>: f(x₀ + h) ≈ f(x₀) + f′(x₀)·h.",
+      `f(${x0}) = ${f0s || `√${x0} = ${Math.sqrt(x0)}`}.`,
+      `f′(x) = ${dfs} (karta <b>${card}</b>), f′(${x0}) = ${num(d0, 4)}.`,
+      `df = f′(x₀)·h = ${num(d0, 4)}·(${maC(h)}) = ${num(d0 * h, 4)}.`,
+      `f(${x1}) ≈ ${num(f(x0), 5)} + (${num(d0 * h, 4)}) = ${num(v, 4)} (presne ${num(f(x0 + h), 5)}).`), 4))); },
+  () => { const [what, deg, poly, xs, sub, v, exact, t1] = rnd([
+      () => { const h = rnd([0.2, 0.3, -0.1, 0.5]); return [`e<sup>${maC(h)}</sup>`, 2, "eˣ ≈ 1 + x + x²/2", `x = ${maC(h)}`, `1 + (${maC(h)}) + (${maC(h)})²/2`, 1 + h + h * h / 2, Math.exp(h), 1 + h]; },
+      () => { const h = rnd([0.1, 0.2, 0.3]); return [`ln ${maC(1 + h)}`, 3, "ln(1 + x) ≈ x − x²/2 + x³/3", `ln ${maC(1 + h)} = ln(1 + ${maC(h)}), x = ${maC(h)}`, `${maC(h)} − ${maC(h)}²/2 + ${maC(h)}³/3`, h - h * h / 2 + h ** 3 / 3, Math.log(1 + h), h]; },
+      () => { const al = rnd([10, 20, 35]), x = al * Math.PI / 180; return [`sin ${al}°`, 3, "sin x ≈ x − x³/6", `x = ${al}·π/180 = ${num(x, 5)} (karta <b>Stupne na radiány</b>)`, `${num(x, 5)} − ${num(x, 5)}³/6`, x - x ** 3 / 6, Math.sin(x), x]; },
+      () => { const al = rnd([5, 10, 20]), x = al * Math.PI / 180; return [`cos ${al}°`, 2, "cos x ≈ 1 − x²/2", `x = ${al}·π/180 = ${num(x, 5)} (karta <b>Stupne na radiány</b>)`, `1 − ${num(x, 5)}²/2`, 1 - x * x / 2, Math.cos(x), 1]; }
+    ])();
+    return kalk(true, hint("Taylorov polynóm so stredom 0, dosaď malé x (uhol v radiánoch).", mk(`Odhadni ${what} Taylorovým polynómom ${deg}. stupňa so stredom 0.`, v, "", [t1, 2 * t1 - v, v + 2 * (v - t1)], kroky(
+      `Karta <b>Taylorove polynómy so stredom 0</b>: ${poly}.`,
+      `Dosaď ${xs}.`,
+      `${sub} = ${num(v, 5)}.`,
+      `Odhad ${num(v, 4)}; presná hodnota ${num(exact, 5)}.`), 4))); }
+ ],
+ l7: [
+  () => { const a = rnd([2, 3, 4, 5]), b = rnd([1, 2, 3, 5, 6]), bs = b === 1 ? "" : b, bx = b === 1 ? "x" : `(${b}x)`, bd = b === 1 ? "" : ` / ${b}`;
+    const [fx, step, ans] = rnd([
+      [`sin ${a}x / ${bx}`, `(${a}cos ${a}x)${bd}`, maFr(a, b)],
+      [`(e<sup>${a}x</sup> − 1)/${bx}`, `${a}e<sup>${a}x</sup>${bd}`, maFr(a, b)],
+      [`ln(1 + ${a}x)/${bx}`, `(${a}/(1 + ${a}x))${bd}`, maFr(a, b)],
+      [`tg ${a}x / sin ${bs}x`, `(${a}/cos²${a}x) / (${bs}cos ${bs}x)`, maFr(a, b)],
+      [`(1 − cos ${a}x)/x²`, `${a}sin ${a}x / (2x), stále 0/0; znova: ${a * a}cos ${a}x / 2`, maFr(a * a, 2)]
+    ]);
+    return kalk(false, hint("Dosadenie dá 0/0: zderivuj čitateľ a menovateľ zvlášť.", { q: `Vypočítaj lim<sub>x→0</sub> ${fx}.`, o: maUniq([ans, maFr(b, a), "0", "1", "∞", maFr(a, 2 * b)], 4), e: kroky(
+      "Dosadenie x = 0 dá 0/0. Karta <b>l'Hospitalovo pravidlo</b>: lim f/g = lim f′/g′.",
+      `Derivácie čitateľa a menovateľa (karty <b>Základné derivácie</b> a <b>Pravidlá derivovania</b>, zložená funkcia): ${step}.`,
+      `Dosaď x = 0: ${ans}.`) })); },
+  () => { const s = rnd([-3, -2, -1, 0, 1, 2]), t = s + rnd([2, 4]), r = rnd([-5, -2, 0, 1, 4]), A = -1.5 * (s + t), B = 3 * s * t, f = x => x ** 3 + A * x * x + B * x + r, ok = `max v x = ${maC(s)}, min v x = ${maC(t)}`;
+    return kalk(false, hint("f′(x) = 0, potom znamienko f′ okolo stacionárnych bodov.", { q: `Nájdi lokálne extrémy funkcie f(x) = ${maPoly([1, A, B, r])}.`, o: maUniq([ok, `max v x = ${maC(t)}, min v x = ${maC(s)}`, `max v x = ${maC(-t)}, min v x = ${maC(-s)}`, `max v x = ${maC(s + 1)}, min v x = ${maC(t + 1)}`, `len minimum v x = ${maC((s + t) / 2)}`], 4), e: kroky(
+      "Karta <b>Lokálne extrémy</b>: f′(x) = 0 a zmena znamienka f′.",
+      `f′(x) = ${maPoly([3, 2 * A, B])} = 3${maF(s)}${maF(t)}.`,
+      `Stacionárne body x = ${maC(s)} a x = ${maC(t)}.`,
+      `Znamienko f′: na (−∞; ${maC(s)}) +, na (${maC(s)}; ${maC(t)}) −, na (${maC(t)}; ∞) + ⇒ rastie, klesá, rastie (karta <b>Monotónnosť</b>).`,
+      maS(`Maximum f(${s}) = ${f(s)}, minimum f(${t}) = ${f(t)}.`)) })); },
+  () => { const a = rnd([1, 2, 3, -1]), b = rnd([-3, -1, 1, 2, 4]), c = rnd([-2, 1, 3, 5]), d = rnd([-2, -1, 1, 3]), q = b - a * d, P = maPoly([a, b, c]), Q = maPoly([1, d]), line = (k, m) => `y = ${maPoly([k, m])}`;
+    return kalk(false, hint("k = lim f(x)/x, q = lim (f(x) − kx).", { q: `Urči šikmú asymptotu funkcie f(x) = (${P})/(${Q}) pre x → ∞.`, o: maUniq([line(a, q), line(a, b), line(a, b + a * d), line(b, c), line(a, c), "nemá šikmú asymptotu"], 4), e: kroky(
+      "Karta <b>Asymptoty</b>: y = kx + q, k = lim f(x)/x, q = lim (f(x) − kx).",
+      `k = lim (${P})/(x(${Q})) = ${maC(a)} (v čitateli aj menovateli je x², podiel koeficientov).`,
+      maS(`f(x) − (${maPoly([a, 0])}) = (${P} − (${maPoly([a, a * d, 0])}))/(${Q}) = (${maPoly([q, c])})/(${Q}) → ${q}.`),
+      `Šikmá asymptota ${line(a, q)}.`) })); },
+  () => { const p = rnd([-9, -6, -3, 3, 6]), q = rnd([-4, -1, 2, 5]), r = rnd([-3, 0, 1, 4]), x0 = -p / 3, konv = rnd([true, false]), F = maPoly([1, p, q, r]);
+    return kalk(false, hint("Rozhoduje znamienko druhej derivácie.", { q: konv ? `Na ktorom intervale je funkcia f(x) = ${F} konvexná?` : `V ktorom bode má funkcia f(x) = ${F} inflexný bod?`, o: konv ? [`(${maC(x0)}; ∞)`, `(−∞; ${maC(x0)})`, `(${maC(-x0)}; ∞)`, "ℝ"] : [`x = ${maC(x0)}`, `x = ${maC(-x0)}`, `x = ${maC(2 * x0)}`, "nemá inflexný bod"], e: kroky(
+      "Karta <b>Konvexnosť a inflexný bod</b>: rozhoduje znamienko f″.",
+      `f′(x) = ${maPoly([3, 2 * p, q])}, f″(x) = ${maPoly([6, 2 * p])}.`,
+      maS(`f″(x) = 0 ⇒ x = ${-2 * p}/6 = ${x0}; f″ &lt; 0 pre x &lt; ${x0} (konkávna), f″ &gt; 0 pre x &gt; ${x0} (konvexná).`),
+      konv ? `Konvexná na (${maC(x0)}; ∞).` : `f″ mení v x = ${maC(x0)} znamienko ⇒ inflexný bod x = ${maC(x0)}.`) })); },
+  () => { const a = rnd([0.5, 1.5, -0.4, 2.5, -1.2]), b = rnd([1, 2, 3, -1]), ab = a * b, v = Math.exp(ab), bx = b === 1 ? "1/x" : b === -1 ? "−1/x" : `${b}/x`, base = `1 ${a < 0 ? "−" : "+"} ${maC(Math.abs(a))}x`;
+    return kalk(true, hint("Typ 1^∞: f^g = e^(g·ln f), limitu exponentu vypočítaj l'Hospitalom.", mk(`Vypočítaj lim<sub>x→0</sub> (${base})<sup>${bx}</sup>.`, v, "", [Math.exp(a / b), Math.exp(a), ab, Math.exp(-ab)], kroky(
+      "Typ 1<sup>∞</sup>. Karta <b>Prevod iných neurčitých výrazov</b>: f<sup>g</sup> = e<sup>g·ln f</sup>.",
+      `Exponent: ${b === 1 ? "" : maC(b) + "·"}ln(${base})/x je typ 0/0.`,
+      `l'Hospital: ${b === 1 ? "" : maC(b) + "·"}(${maC(a)}/(${base}))/1 → ${b === 1 ? maC(a) : `${maC(b)}·(${maC(a)}) = ${num(ab, 4)}`} (karta <b>Známa limita s číslom e</b>).`,
+      `Výsledok e<sup>${num(ab, 4)}</sup> = ${num(v, 5)}.`), 4))); },
+  () => { const a = rnd([0.4, 0.8, 1.5, 2.5, 0.25]), xm = 1 / a, v = xm / Math.E, ex = `e<sup>−${maC(a)}x</sup>`;
+    return kalk(true, hint("f′(x) = 0 (súčin a zložená funkcia), potom dosaď do f.", mk(`Aká je maximálna hodnota funkcie f(x) = x·${ex} pre x ≥ 0?`, v, "", [xm, Math.exp(-a), a / Math.E], kroky(
+      "Karty <b>Lokálne extrémy</b> a <b>Pravidlá derivovania</b> (súčin, zložená funkcia).",
+      `f′(x) = ${ex} + x·(−${maC(a)})·${ex} = ${ex}(1 − ${maC(a)}x).`,
+      `f′ = 0 ⇒ x = 1/${maC(a)} = ${num(xm, 4)}; f′ mení znamienko z + na − ⇒ maximum.`,
+      `f(${num(xm, 4)}) = ${num(xm, 4)}·e<sup>−1</sup> = ${num(v, 4)}.`), 4))); }
  ]
 };
