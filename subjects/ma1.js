@@ -8,7 +8,8 @@ name: "Matematika 1",
 note: "BPC-MA1 · podľa zadaní cvičení · písomky 2 × 10 b, skúška 70 b",
 chapters: [
  { name: "Kapitola 1 · Funkcie a lineárna algebra", note: "Funkcie, vektory, matice a determinanty, sústavy lineárnych rovníc.", exam: null },
- { name: "Kapitola 2 · Diferenciálny počet", note: "Limita a spojitosť, derivácia, l'Hospitalovo pravidlo a priebeh funkcie.", exam: null }
+ { name: "Kapitola 2 · Diferenciálny počet", note: "Limita a spojitosť, derivácia, l'Hospitalovo pravidlo a priebeh funkcie.", exam: null },
+ { name: "Kapitola 3 · Integrály a rady", note: "Neurčitý, určitý a nevlastný integrál, obsah plochy, číselné a mocninné rady.", exam: null }
 ],
 levels: [
 
@@ -539,6 +540,322 @@ quiz: [
  { q: "Čo platí v inflexnom bode?", o: ["f″ mení znamienko", "f′ mení znamienko", "f = 0", "f′ = 0"], e: "Mení sa konvexnosť na konkávnosť alebo naopak.", h: "Druhá derivácia." },
  { q: "Aká je šikmá asymptota funkcie f(x) = x − 2arctg x pre x → ∞?", o: ["y = x − π", "y = x + π", "y = x", "y = x − π/2"], e: "k = 1, q = lim (−2arctg x) = −2·π/2 = −π.", h: "arctg x → π/2.", b: true }
 ]
+},
+/* ---------- L8 ---------- */
+{
+id: "l8", ch: 2, title: "Neurčitý integrál", sub: "tabuľka, f′/f, per partes, substitúcia, parciálne zlomky",
+lesson: [
+ { h: "1. Primitívna funkcia a tabuľka", p: [
+  "<b>Primitívna funkcia</b> (primitivní funkce) k funkcii f je F, pre ktorú F′(x) = f(x). <b>Neurčitý integrál</b> (neurčitý integrál) ∫f(x) dx = F(x) + C sú všetky primitívne funkcie, líšia sa o konštantu C. Výsledok vždy overíš derivovaním: (F + C)′ musí dať f.",
+  "Súčet integruješ po členoch a konštantu vyberieš pred integrál: ∫(a·f + b·g) dx = a∫f dx + b∫g dx. Súčin ani podiel takto <b>nerozdelíš</b>, výraz najprv uprav. Odmocniny a zlomky prepíš na mocniny a použi ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C pre n ≠ −1.",
+  "Cvičenie 8, príklad 1b: (5x² − 3)/√x = 5x<sup>3/2</sup> − 3x<sup>−1/2</sup>, integrál 5·x<sup>5/2</sup>/(5/2) − 3·x<sup>1/2</sup>/(1/2) = 2x²√x − 6√x + C. Príklad 1f: (eˣ + 1)² = e<sup>2x</sup> + 2eˣ + 1, integrál e<sup>2x</sup>/2 + 2eˣ + x + C."
+ ], c: "Aký je ∫(eˣ sin²x + 5)/sin²x dx?", a: "Rozdeľ zlomok: eˣ + 5/sin²x. Integrál je eˣ − 5cotg x + C, lebo ∫1/sin²x dx = −cotg x (príklad 1c)." },
+ { h: "2. Lineárna substitúcia a typ f′/f", p: [
+  "Ak je vo vnútri lineárna funkcia ax + b, integruješ ako obvykle a vydelíš a: ∫f(ax + b) dx = F(ax + b)/a + C. Cvičenie 8, príklad 2e, 2f: ∫cos(5x − 3) dx = sin(5x − 3)/5 + C a ∫e<sup>1−2x</sup> dx = −e<sup>1−2x</sup>/2 + C.",
+  "Ak je v čitateli derivácia menovateľa, platí ∫f′(x)/f(x) dx = ln|f(x)| + C. Príklad 2a: (x³ + 1)′ = 3x², preto ∫x²/(x³ + 1) dx = (1/3)·ln|x³ + 1| + C. Príklad 2d: ∫eˣ/(eˣ + 2) dx = ln(eˣ + 2) + C. Aj ∫cotg x dx = ∫cos x/sin x dx = ln|sin x| + C (príklad 1d).",
+  "Ak má čitateľ aspoň taký stupeň ako menovateľ, najprv vydeľ. Príklad 2b: x²/(x² + 1) = 1 − 1/(x² + 1), integrál x − arctg x + C. Príklad 2c: x³/(x² + 1) = x − x/(x² + 1), integrál x²/2 − (1/2)·ln(x² + 1) + C."
+ ], c: "Aký je ∫1/(x ln x) dx?", a: "(ln x)′ = 1/x, takže je to typ f′/f s f = ln x: ln|ln x| + C (príklad 1e)." },
+ { h: "3. Metóda per partes", p: [
+  "<b>Per partes</b> (metoda per partes): ∫u·v′ dx = u·v − ∫u′·v dx. Za u vyber časť, ktorá sa derivovaním zjednoduší; v′ musíš vedieť integrovať.",
+  "Mnohočlen krát eˣ, sin x alebo cos x: u = mnohočlen, každé použitie zníži jeho stupeň o 1. ln x alebo arctg x krát mnohočlen: u = ln x alebo arctg x, v′ = mnohočlen.",
+  "Cvičenie 8, príklad 3c: ∫x cos 3x dx, u = x, v′ = cos 3x, u′ = 1, v = sin 3x/3. Výsledok x·sin 3x/3 − ∫sin 3x/3 dx = x·sin 3x/3 + cos 3x/9 + C.",
+  "Príklad 3d: ∫ln²x dx, u = ln²x, v′ = 1 dá x ln²x − ∫2ln x dx, ešte raz per partes: x ln²x − 2x ln x + 2x + C. Pri ∫eˣcos x dx (príklad 3g) sa po dvoch krokoch vráti pôvodný integrál I: z I = eˣ sin x + eˣ cos x − I vyjde I = eˣ(sin x + cos x)/2 + C."
+ ], c: "Čo zvolíš za u pri ∫(x² + 1)eˣ dx?", a: "u = x² + 1, v′ = eˣ. Per partes použiješ dvakrát, výsledok (x² − 2x + 3)eˣ + C (príklad 3a)." },
+ { h: "4. Substitúcia", p: [
+  "<b>Substitúcia</b> (substituce): ak je v integráli zložená funkcia f(φ(x)) a pri nej (aspoň až na konštantu) derivácia vnútra φ′(x), polož t = φ(x), dt = φ′(x) dx: ∫f(φ(x))·φ′(x) dx = ∫f(t) dt. Na konci dosaď späť t = φ(x).",
+  "Cvičenie 8, príklad 4a: ∫x·e<sup>−x²</sup> dx, t = −x², dt = −2x dx, teda x dx = −dt/2: ∫−eᵗ/2 dt = −e<sup>−x²</sup>/2 + C.",
+  "Príklad 4b: ∫sin x/cos⁴x dx, t = cos x, dt = −sin x dx: ∫−t<sup>−4</sup> dt = t<sup>−3</sup>/3 = 1/(3cos³x) + C. Príklad 4c: ∫x√(x² + 1) dx, t = x² + 1, x dx = dt/2: (1/2)∫√t dt = (x² + 1)<sup>3/2</sup>/3 + C."
+ ], c: "Akú substitúciu použiješ pri ∫e<sup>1/x</sup>/x² dx?", a: "t = 1/x, dt = −dx/x². Integrál je −∫eᵗ dt = −e<sup>1/x</sup> + C (príklad 4d)." },
+ { h: "5. Racionálne funkcie", p: [
+  "Racionálnu funkciu P/Q integruješ v troch krokoch: ak je stupeň P aspoň stupeň Q, vydeľ; menovateľ rozlož na súčin; zlomok rozlož na <b>parciálne zlomky</b> (parciální zlomky) a každý integruj zvlášť.",
+  "Cvičenie 8, príklad 5b: 2x² + 7x + 6 = (2x + 3)(x + 2), (x + 5)/((2x + 3)(x + 2)) = A/(2x + 3) + B/(x + 2). Z x + 5 = A(x + 2) + B(2x + 3): pre x = −2 vyjde 3 = −B, B = −3; pre x = −3/2 vyjde 7/2 = A/2, A = 7. Integrál (7/2)·ln|2x + 3| − 3·ln|x + 2| + C.",
+  "Menovateľ bez reálnych koreňov doplň na štvorec a použi ∫1/(a² + t²) dt = (1/a)·arctg(t/a). Príklad 5d: (2x − 3)/(x² − 4x + 8) = (2x − 4)/(x² − 4x + 8) + 1/((x − 2)² + 4). Prvý zlomok je typ f′/f, druhý dá arctg: ln(x² − 4x + 8) + (1/2)·arctg((x − 2)/2) + C.",
+  "Príklad 5a je len lineárna substitúcia: ∫5/(2x − 3)³ dx = 5·(2x − 3)<sup>−2</sup>/(−2·2) = −5/(4(2x − 3)²) + C."
+ ], c: "Ako rozložíš 1/(x² − 1) na parciálne zlomky?", a: "1/((x − 1)(x + 1)) = (1/2)/(x − 1) − (1/2)/(x + 1). Integrál (1/2)·ln|x − 1| − (1/2)·ln|x + 1| + C." }
+],
+theory: [
+ { h: "Ktorú metódu použiť", items: ["Tabuľka a linearita, po úprave na mocniny.", "Vnútro ax + b: lineárna substitúcia, vydeľ a.", "Čitateľ je derivácia menovateľa: ln|f|.", "Mnohočlen krát eˣ, sin, cos, ln, arctg: per partes.", "Zložená funkcia a pri nej derivácia vnútra: substitúcia.", "Racionálna funkcia: delenie, rozklad, parciálne zlomky."] },
+ { h: "Kontrola", items: ["Derivácia výsledku musí dať integrovanú funkciu.", "Nezabudni + C.", "∫1/x dx = ln|x| + C, s absolútnou hodnotou."] }
+],
+traps: ["∫f·g dx ≠ ∫f dx · ∫g dx, súčin nerozdelíš.", "∫xⁿ dx = xⁿ⁺¹/(n + 1) neplatí pre n = −1, vtedy ln|x|.", "Pri lineárnej substitúcii koeficientom a delíš, nenásobíš.", "Pri substitúcii prepíš aj dx a na konci dosaď späť x."],
+examples: [
+ { t: "Cvičenie 8, príklad 1b: ∫(5x² − 3)/√x dx.", s: [
+  "Karta <b>Linearita</b>: zlomok rozdeľ na dva členy a prepíš na mocniny: 5x²/x<sup>1/2</sup> − 3/x<sup>1/2</sup> = 5x<sup>3/2</sup> − 3x<sup>−1/2</sup>.",
+  "Karta <b>Základné integrály</b>, ∫xⁿ dx = xⁿ⁺¹/(n + 1): ∫x<sup>3/2</sup> dx = x<sup>5/2</sup>/(5/2) = (2/5)x<sup>5/2</sup> a ∫x<sup>−1/2</sup> dx = x<sup>1/2</sup>/(1/2) = 2√x.",
+  "Spolu 5·(2/5)x<sup>5/2</sup> − 3·2√x = 2x<sup>5/2</sup> − 6√x + C = 2x²√x − 6√x + C."] },
+ { t: "Cvičenie 8, príklad 2a a 2e: ∫x²/(x³ + 1) dx a ∫cos(5x − 3) dx.", s: [
+  "2a, karta <b>Typ f′/f</b>: (x³ + 1)′ = 3x², čitateľ x² je tretina derivácie menovateľa.",
+  "∫x²/(x³ + 1) dx = (1/3)∫3x²/(x³ + 1) dx = (1/3)·ln|x³ + 1| + C.",
+  "2e, karta <b>Lineárna substitúcia</b>: vnútro 5x − 3, a = 5; podľa karty <b>Základné integrály</b> ∫cos x dx = sin x.",
+  "∫cos(5x − 3) dx = sin(5x − 3)/5 + C."] },
+ { t: "Cvičenie 8, príklad 3b: ∫x·e<sup>2−3x</sup> dx.", s: [
+  "Karta <b>Per partes</b>: u = x, v′ = e<sup>2−3x</sup>; u′ = 1, v = −e<sup>2−3x</sup>/3 (karta <b>Lineárna substitúcia</b>, a = −3).",
+  "∫x·e<sup>2−3x</sup> dx = −x·e<sup>2−3x</sup>/3 + (1/3)∫e<sup>2−3x</sup> dx.",
+  "(1/3)∫e<sup>2−3x</sup> dx = (1/3)·(−e<sup>2−3x</sup>/3) = −e<sup>2−3x</sup>/9.",
+  "Výsledok: −x·e<sup>2−3x</sup>/3 − e<sup>2−3x</sup>/9 + C = −(3x + 1)·e<sup>2−3x</sup>/9 + C."] },
+ { t: "Cvičenie 8, príklad 3e: ∫x²·arctg x dx.", s: [
+  "Karta <b>Per partes</b>: u = arctg x, v′ = x²; u′ = 1/(1 + x²), v = x³/3.",
+  "∫x²·arctg x dx = (x³/3)·arctg x − (1/3)∫x³/(1 + x²) dx.",
+  "Vydeľ: x³/(1 + x²) = x − x/(1 + x²). ∫x dx = x²/2 a ∫x/(1 + x²) dx = (1/2)·ln(1 + x²) (karta <b>Typ f′/f</b>, (1 + x²)′ = 2x).",
+  "Výsledok: (x³/3)·arctg x − x²/6 + (1/6)·ln(1 + x²) + C."] },
+ { t: "Cvičenie 8, príklad 4e: ∫sin²x/cos⁴x dx.", s: [
+  "Uprav: sin²x/cos⁴x = (sin²x/cos²x)·1/cos²x = tg²x · 1/cos²x.",
+  "Karta <b>Substitúcia</b>: t = tg x, dt = dx/cos²x (karta <b>Základné integrály</b>: ∫1/cos²x dx = tg x, teda (tg x)′ = 1/cos²x).",
+  "∫t² dt = t³/3.",
+  "Dosaď späť: tg³x/3 + C."] },
+ { t: "Cvičenie 8, príklad 5b: ∫(x + 5)/(2x² + 7x + 6) dx.", s: [
+  "Karta <b>Parciálne zlomky</b>: korene menovateľa sú −2 a −3/2, 2x² + 7x + 6 = (2x + 3)(x + 2).",
+  "(x + 5)/((2x + 3)(x + 2)) = A/(2x + 3) + B/(x + 2), teda x + 5 = A(x + 2) + B(2x + 3).",
+  "x = −2: 3 = B·(−1), B = −3. x = −3/2: 7/2 = A·(1/2), A = 7.",
+  "∫7/(2x + 3) dx = (7/2)·ln|2x + 3| (karta <b>Lineárna substitúcia</b>), ∫−3/(x + 2) dx = −3·ln|x + 2|.",
+  "Výsledok: (7/2)·ln|2x + 3| − 3·ln|x + 2| + C."] },
+ { t: "Cvičenie 8, príklad 5d: ∫(2x − 3)/(x² − 4x + 8) dx.", s: [
+  "Menovateľ nemá reálne korene (D = 16 − 32 &lt; 0). Jeho derivácia je 2x − 4, preto 2x − 3 = (2x − 4) + 1.",
+  "Karta <b>Typ f′/f</b>: ∫(2x − 4)/(x² − 4x + 8) dx = ln(x² − 4x + 8).",
+  "Karta <b>Doplnenie na štvorec</b>: x² − 4x + 8 = (x − 2)² + 4.",
+  "Karta <b>Integrál s a² + x²</b>, a = 2, t = x − 2: ∫1/((x − 2)² + 4) dx = (1/2)·arctg((x − 2)/2).",
+  "Výsledok: ln(x² − 4x + 8) + (1/2)·arctg((x − 2)/2) + C."] }
+],
+formulas: [
+ { n: "Primitívna funkcia", f: "F′(x) = f(x) · ∫f(x) dx = F(x) + C", w: "Neurčitý integrál sú všetky primitívne funkcie, líšia sa o konštantu C. Skúška: derivácia výsledku dá f.", v: [["F", "primitívna funkcia", "—"], ["C", "integračná konštanta", "—"]] },
+ { n: "Linearita", f: "∫(a·f + b·g) dx = a∫f dx + b∫g dx", w: "Súčet integruješ po členoch, konštantu vyberieš pred integrál. Súčin ani podiel takto nerozdelíš.", v: [["a, b", "konštanty", "—"]] },
+ { n: "Základné integrály", f: "∫xⁿ dx = xⁿ⁺¹/(n + 1) (n ≠ −1) · ∫1/x dx = ln|x| · ∫eˣ dx = eˣ · ∫sin x dx = −cos x · ∫cos x dx = sin x · ∫1/cos²x dx = tg x · ∫1/sin²x dx = −cotg x · ∫1/(1 + x²) dx = arctg x · ∫1/√(1 − x²) dx = arcsin x", w: "Ku každému pripíš + C. Odmocniny a zlomky najprv prepíš na mocniny: √x = x<sup>1/2</sup>, 1/x² = x<sup>−2</sup>.", v: [["n", "exponent", "—"]] },
+ { n: "Integrál s a² + x²", f: "∫1/(a² + x²) dx = (1/a)·arctg(x/a) + C", w: "Používa sa po doplnení menovateľa na štvorec.", v: [["a", "kladná konštanta", "—"]] },
+ { n: "Lineárna substitúcia", f: "∫f(ax + b) dx = F(ax + b)/a + C", w: "Vnútro je lineárne: integruješ ako obvykle a vydelíš koeficientom a. Napríklad ∫e<sup>ax</sup> dx = e<sup>ax</sup>/a, ∫cos ax dx = sin ax/a.", v: [["F", "primitívna funkcia k f", "—"], ["a, b", "konštanty, a ≠ 0", "—"]] },
+ { n: "Typ f′/f", f: "∫f′(x)/f(x) dx = ln|f(x)| + C", w: "Čitateľ je derivácia menovateľa. Ak sa líši len konštantou, vyber ju pred integrál.", v: [] },
+ { n: "Per partes", f: "∫u·v′ dx = u·v − ∫u′·v dx", w: "Mnohočlen krát eˣ, sin, cos: u = mnohočlen. ln x alebo arctg x krát mnohočlen: u = ln x alebo arctg x.", v: [["u", "časť, ktorú derivuješ", "—"], ["v′", "časť, ktorú integruješ", "—"]] },
+ { n: "Substitúcia", f: "∫f(φ(x))·φ′(x) dx = ∫f(t) dt, t = φ(x), dt = φ′(x) dx", w: "Na konci dosaď späť t = φ(x).", v: [["t", "nová premenná", "—"], ["φ", "vnútorná funkcia", "—"]] },
+ { n: "Parciálne zlomky", f: "(px + q)/((x − x₁)(x − x₂)) = A/(x − x₁) + B/(x − x₂) · ∫A/(x − x₁) dx = A·ln|x − x₁| + C", w: "A a B nájdeš z rovnosti čitateľov, keď dosadíš korene x₁ a x₂.", v: [["x₁, x₂", "korene menovateľa", "—"], ["A, B", "koeficienty rozkladu", "—"]] },
+ { n: "Doplnenie na štvorec", f: "x² + px + q = (x + p/2)² + q − p²/4", w: "Pri menovateli bez reálnych koreňov, potom karta Integrál s a² + x².", v: [["p, q", "koeficienty trojčlena", "—"]] }
+],
+explain: { q: "Vysvetli, ako vypočítaš ∫x·cos 3x dx.", keys: ["Je to súčin mnohočlena a kosínusu, použijem per partes", "u = x (derivovaním sa zjednoduší), v′ = cos 3x", "u′ = 1, v = sin 3x/3 (lineárna substitúcia)", "x·sin 3x/3 − ∫sin 3x/3 dx = x·sin 3x/3 + cos 3x/9 + C"] },
+quiz: [
+ { q: "Aký je ∫x⁴ dx?", o: ["x⁵/5 + C", "4x³ + C", "x⁵ + C", "x⁴/4 + C"], e: "∫xⁿ dx = xⁿ⁺¹/(n + 1) + C, pre n = 4: x⁵/5 + C.", h: "Exponent zvýš o 1 a vydeľ ním." },
+ { q: "Aký je ∫cos(5x − 3) dx?", o: ["sin(5x − 3)/5 + C", "5·sin(5x − 3) + C", "−sin(5x − 3)/5 + C", "sin(5x − 3) + C"], e: "Lineárna substitúcia: ∫f(ax + b) dx = F(ax + b)/a + C, a = 5 (príklad 2e).", h: "Vnútro je lineárne." },
+ { q: "Aký je ∫x²/(x³ + 1) dx?", o: ["(1/3)·ln|x³ + 1| + C", "ln|x³ + 1| + C", "3·ln|x³ + 1| + C", "x³/(3(x³ + 1)) + C"], e: "(x³ + 1)′ = 3x², čitateľ je tretina derivácie menovateľa: typ f′/f (príklad 2a).", h: "Zderivuj menovateľ." },
+ { q: "Čo zvolíš za u v metóde per partes pri ∫x·e<sup>2x</sup> dx?", o: ["u = x, v′ = e<sup>2x</sup>", "u = e<sup>2x</sup>, v′ = x", "u = x·e<sup>2x</sup>, v′ = 1", "per partes sa nedá použiť"], e: "Mnohočlen sa derivovaním zjednoduší (x′ = 1) a e<sup>2x</sup> vieš integrovať.", h: "Ktorú časť derivovanie zjednoduší?" },
+ { q: "Aký je ∫ln x dx?", o: ["x·ln x − x + C", "1/x + C", "ln²x/2 + C", "x·ln x + C"], e: "Per partes, u = ln x, v′ = 1: x ln x − ∫x·(1/x) dx = x ln x − x + C.", h: "Napíš ln x = 1·ln x." },
+ { q: "Aký je ∫x·e<sup>−x²</sup> dx?", o: ["−e<sup>−x²</sup>/2 + C", "e<sup>−x²</sup>/2 + C", "−2x·e<sup>−x²</sup> + C", "−e<sup>−x²</sup> + C"], e: "t = −x², dt = −2x dx, teda x dx = −dt/2 a ∫−eᵗ/2 dt = −e<sup>−x²</sup>/2 + C (príklad 4a).", h: "Substitúcia za exponent." },
+ { q: "Ako sa rozloží (x + 5)/((2x + 3)(x + 2)) na parciálne zlomky?", o: ["7/(2x + 3) − 3/(x + 2)", "3/(2x + 3) + 7/(x + 2)", "7/(2x + 3) + 3/(x + 2)", "1/(2x + 3) + 5/(x + 2)"], e: "x + 5 = A(x + 2) + B(2x + 3). Pre x = −2: B = −3. Pre x = −3/2: A = 7 (príklad 5b).", h: "Dosaď korene menovateľa." },
+ { q: "Aký je ∫x³/√(1 − x⁸) dx?", o: ["(1/4)·arcsin(x⁴) + C", "arcsin(x⁴) + C", "4·arcsin(x⁴) + C", "(1/4)·arctg(x⁴) + C"], e: "t = x⁴, dt = 4x³ dx: (1/4)∫1/√(1 − t²) dt = (1/4)·arcsin t + C (príklad 4f).", h: "x⁸ = (x⁴)²." },
+ { q: "Aký je ∫(2x − 3)/(x² − 4x + 8) dx?", o: ["ln(x² − 4x + 8) + (1/2)·arctg((x − 2)/2) + C", "ln(x² − 4x + 8) − 3·arctg(x − 2) + C", "2·ln(x² − 4x + 8) + C", "ln(x² − 4x + 8) + 2·arctg((x − 2)/2) + C"], e: "2x − 3 = (2x − 4) + 1. Prvý zlomok je typ f′/f, druhý 1/((x − 2)² + 4) dá (1/2)·arctg((x − 2)/2) (príklad 5d).", h: "Oddeľ deriváciu menovateľa a doplň na štvorec.", b: true }
+]
+},
+
+/* ---------- L9 ---------- */
+{
+id: "l9", ch: 2, title: "Určitý a nevlastný integrál", sub: "Newton–Leibniz, substitúcia s hranicami, nevlastné integrály, obsah plochy",
+lesson: [
+ { h: "1. Newtonova–Leibnizova formula", p: [
+  "<b>Určitý integrál</b> (určitý integrál) ∫<sub>a</sub><sup>b</sup> f(x) dx je číslo; pre f ≥ 0 je to obsah plochy pod grafom na ⟨a, b⟩. Vypočítaš ho cez primitívnu funkciu, <b>Newtonova–Leibnizova formula</b> (Newtonova-Leibnizova formule): ∫<sub>a</sub><sup>b</sup> f(x) dx = [F(x)]<sub>a</sub><sup>b</sup> = F(b) − F(a). Konštantu C nepíšeš, odčíta sa.",
+  "Cvičenie 9, príklad 1a: ∫<sub>−2</sub><sup>0</sup> (x² + 4x + 5) dx = [x³/3 + 2x² + 5x]<sub>−2</sub><sup>0</sup> = 0 − (−8/3 + 8 − 10) = 14/3. Príklad 1b: ∫<sub>0</sub><sup>π</sup> sin x dx = [−cos x]<sub>0</sub><sup>π</sup> = 1 − (−1) = 2.",
+  "Výmena hraníc mení znamienko a interval môžeš rozdeliť: ∫<sub>a</sub><sup>b</sup> = ∫<sub>a</sub><sup>c</sup> + ∫<sub>c</sub><sup>b</sup>. Nepárna funkcia má na ⟨−a, a⟩ integrál 0 (príklad 1c: ∫<sub>−π</sub><sup>π</sup> sin x dx = 0), párna 2∫<sub>0</sub><sup>a</sup>.",
+  "Absolútnu hodnotu rozdeľ v nulovom bode. Príklad 1d: |1 − 3x| mení predpis v x = 1/3, ∫<sub>0</sub><sup>1/3</sup> (1 − 3x) dx + ∫<sub>1/3</sub><sup>3</sup> (3x − 1) dx = 1/6 + 32/3 = 65/6."
+ ], c: "Aký je ∫<sub>1</sub><sup>e</sup> 1/x dx?", a: "[ln x]<sub>1</sub><sup>e</sup> = ln e − ln 1 = 1 − 0 = 1." },
+ { h: "2. Substitúcia a per partes s hranicami", p: [
+  "Pri <b>substitúcii</b> prepočítaj aj hranice: x = a dá t = φ(a), x = b dá t = φ(b). Späť k x sa potom nevraciaš.",
+  "Cvičenie 9, príklad 2a: ∫<sub>0</sub><sup>√3</sup> x/√(4 − x²) dx, t = 4 − x², dt = −2x dx. Hranice: x = 0 → t = 4, x = √3 → t = 1. ∫<sub>4</sub><sup>1</sup> −1/(2√t) dt = ∫<sub>1</sub><sup>4</sup> 1/(2√t) dt = [√t]<sub>1</sub><sup>4</sup> = 2 − 1 = 1.",
+  "<b>Per partes</b> s hranicami: ∫<sub>a</sub><sup>b</sup> u·v′ dx = [u·v]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> u′·v dx. Príklad 2f: ∫<sub>0</sub><sup>1</sup> x·e<sup>−x</sup> dx, u = x, v = −e<sup>−x</sup>: [−x·e<sup>−x</sup>]<sub>0</sub><sup>1</sup> + ∫<sub>0</sub><sup>1</sup> e<sup>−x</sup> dx = −1/e + (1 − 1/e) = 1 − 2/e.",
+  "Príklad 2e: ∫<sub>−1</sub><sup>1</sup> ln(x + 2) dx, u = ln(x + 2), v′ = 1, v = x + 2 (aj to je primitívna funkcia k 1): [(x + 2)·ln(x + 2)]<sub>−1</sub><sup>1</sup> − ∫<sub>−1</sub><sup>1</sup> 1 dx = 3 ln 3 − 2."
+ ], c: "Aké budú nové hranice v ∫<sub>0</sub><sup>1</sup> 2x·e<sup>x²</sup> dx pri t = x²?", a: "x = 0 → t = 0, x = 1 → t = 1. ∫<sub>0</sub><sup>1</sup> eᵗ dt = e − 1." },
+ { h: "3. Nevlastný integrál", p: [
+  "<b>Nevlastný integrál</b> (nevlastní integrál) má nekonečnú hranicu alebo funkciu, ktorá na intervale nie je ohraničená. Počíta sa ako limita: ∫<sub>a</sub><sup>∞</sup> f(x) dx = lim<sub>t→∞</sub> ∫<sub>a</sub><sup>t</sup> f(x) dx. Ak je limita konečná, integrál <b>konverguje</b>, inak <b>diverguje</b>.",
+  "Cvičenie 9, príklad 3b: ∫<sub>1</sub><sup>∞</sup> 1/x² dx = lim<sub>t→∞</sub> [−1/x]<sub>1</sub><sup>t</sup> = lim (1 − 1/t) = 1. Príklad 3a: ∫<sub>−∞</sub><sup>0</sup> eˣ dx = 1 − lim<sub>t→−∞</sub> eᵗ = 1. Príklad 3c: ∫<sub>−∞</sub><sup>∞</sup> 1/(1 + x²) dx = π/2 − (−π/2) = π.",
+  "Pri dvoch nekonečných hraniciach rozdeľ integrál v bode 0, obe časti musia konvergovať. Príklad 3d: ∫<sub>0</sub><sup>∞</sup> x/(1 + x²) dx = lim (1/2)·ln(1 + t²) = ∞, preto ∫<sub>−∞</sub><sup>∞</sup> x/(1 + x²) dx diverguje, hoci je funkcia nepárna.",
+  "Pozor na bod vo vnútri intervalu, kde funkcia nie je ohraničená. Príklad 3e: 1/x² nie je ohraničená v bode 0 ∈ ⟨−1, 2⟩. Formula bez rozdelenia dá nezmysel −3/2 (záporné číslo z kladnej funkcie), ale ∫<sub>0</sub><sup>2</sup> 1/x² dx = lim<sub>t→0⁺</sub> (1/t − 1/2) = ∞, integrál diverguje. Na porovnanie: ∫<sub>1</sub><sup>∞</sup> 1/xᵖ dx konverguje práve pre p &gt; 1, ∫<sub>0</sub><sup>1</sup> 1/xᵖ dx práve pre p &lt; 1."
+ ], c: "Konverguje ∫<sub>1</sub><sup>∞</sup> 1/√x dx?", a: "Nie: p = 1/2 ≤ 1, [2√x]<sub>1</sub><sup>t</sup> = 2√t − 2 → ∞." },
+ { h: "4. Obsah plochy", p: [
+  "Obsah plochy medzi grafmi f ≥ g na ⟨a, b⟩ je S = ∫<sub>a</sub><sup>b</sup> (f(x) − g(x)) dx, vždy horná mínus dolná funkcia. Hranice a, b sú zvyčajne x-ové súradnice priesečníkov, nájdeš ich z rovnice f(x) = g(x).",
+  "Cvičenie 9, príklad 4b: y = x² − x − 6 a y = −x² + 5x + 14. Priesečníky: 2x² − 6x − 20 = 0, x² − 3x − 10 = 0, x = −2 a x = 5. Hore je druhá parabola (v x = 0: 14 &gt; −6). S = ∫<sub>−2</sub><sup>5</sup> (−2x² + 6x + 20) dx = [−2x³/3 + 3x² + 20x]<sub>−2</sub><sup>5</sup> = 275/3 − (−68/3) = 343/3.",
+  "Príklad 4a: y = 1/(1 + x²) a y = x²/2 sa pretínajú v x = ±1 (obe hodnoty 1/2). S = ∫<sub>−1</sub><sup>1</sup> (1/(1 + x²) − x²/2) dx = [arctg x − x³/6]<sub>−1</sub><sup>1</sup> = π/2 − 1/3.",
+  "Niekedy je jednoduchšie integrovať podľa y. Príklad 4d: y² ≤ x a y ≥ x − 2, teda y² ≤ x ≤ y + 2. Priesečníky y² = y + 2: y = −1 a y = 2. S = ∫<sub>−1</sub><sup>2</sup> (y + 2 − y²) dy = 9/2."
+ ], c: "Aký je obsah plochy medzi y = x a y = x²?", a: "Priesečníky x = 0 a x = 1, hore je y = x: ∫<sub>0</sub><sup>1</sup> (x − x²) dx = 1/2 − 1/3 = 1/6." }
+],
+theory: [
+ { h: "Výpočet", items: ["Newton–Leibniz: ∫<sub>a</sub><sup>b</sup> f dx = F(b) − F(a).", "Substitúcia: prepočítaj hranice.", "Per partes: [uv]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> u′v dx.", "Nepárna funkcia na ⟨−a, a⟩: integrál 0."] },
+ { h: "Nevlastný integrál a obsah", items: ["Nekonečná hranica alebo neohraničená funkcia: limita.", "∫<sub>1</sub><sup>∞</sup> 1/xᵖ dx konverguje ⇔ p &gt; 1.", "Obsah: ∫ (horná − dolná), hranice z priesečníkov."] }
+],
+traps: ["Bod vo vnútri intervalu, kde funkcia nie je ohraničená: ∫<sub>−1</sub><sup>2</sup> 1/x² dx diverguje, nie −3/2.", "Pri substitúcii prepočítaj hranice, alebo sa vráť k x, nie oboje polovične.", "Obsah je vždy kladný: horná mínus dolná; ak sa poradie mení, rozdeľ interval.", "∫<sub>−∞</sub><sup>∞</sup> rozdeľ na dve časti, obe musia konvergovať."],
+examples: [
+ { t: "Cvičenie 9, príklad 1a: ∫<sub>−2</sub><sup>0</sup> (x² + 4x + 5) dx.", s: [
+  "Karta <b>Základné integrály</b>: primitívna funkcia F(x) = x³/3 + 2x² + 5x.",
+  "Karta <b>Newtonova–Leibnizova formula</b>: F(0) = 0, F(−2) = −8/3 + 8 − 10 = −8/3 − 2 = −14/3.",
+  "∫ = F(0) − F(−2) = 0 − (−14/3) = 14/3."] },
+ { t: "Cvičenie 9, príklad 1d: ∫<sub>0</sub><sup>3</sup> |1 − 3x| dx.", s: [
+  "1 − 3x = 0 pre x = 1/3. Na ⟨0, 1/3⟩ je |1 − 3x| = 1 − 3x, na ⟨1/3, 3⟩ je 3x − 1.",
+  "Karta <b>Vlastnosti určitého integrálu</b>: ∫<sub>0</sub><sup>3</sup> = ∫<sub>0</sub><sup>1/3</sup> + ∫<sub>1/3</sub><sup>3</sup>.",
+  "∫<sub>0</sub><sup>1/3</sup> (1 − 3x) dx = [x − 3x²/2]<sub>0</sub><sup>1/3</sup> = 1/3 − 1/6 = 1/6.",
+  "∫<sub>1/3</sub><sup>3</sup> (3x − 1) dx = [3x²/2 − x]<sub>1/3</sub><sup>3</sup> = (27/2 − 3) − (1/6 − 1/3) = 21/2 + 1/6 = 32/3.",
+  "Spolu 1/6 + 32/3 = 65/6."] },
+ { t: "Cvičenie 9, príklad 2a: ∫<sub>0</sub><sup>√3</sup> x/√(4 − x²) dx.", s: [
+  "Karta <b>Substitúcia v určitom integráli</b>: t = 4 − x², dt = −2x dx, teda x dx = −dt/2.",
+  "Nové hranice: x = 0 → t = 4; x = √3 → t = 4 − 3 = 1.",
+  "∫<sub>4</sub><sup>1</sup> −1/(2√t) dt = ∫<sub>1</sub><sup>4</sup> (1/2)·t<sup>−1/2</sup> dt (výmena hraníc zmení znamienko).",
+  "(1/2)·[2√t]<sub>1</sub><sup>4</sup> = [√t]<sub>1</sub><sup>4</sup> = 2 − 1 = 1."] },
+ { t: "Cvičenie 9, príklad 2f: ∫<sub>0</sub><sup>1</sup> x·e<sup>−x</sup> dx.", s: [
+  "Karta <b>Per partes v určitom integráli</b>: u = x, v′ = e<sup>−x</sup>; u′ = 1, v = −e<sup>−x</sup>.",
+  "[−x·e<sup>−x</sup>]<sub>0</sub><sup>1</sup> = −e<sup>−1</sup> − 0 = −1/e.",
+  "−∫<sub>0</sub><sup>1</sup> u′·v dx = ∫<sub>0</sub><sup>1</sup> e<sup>−x</sup> dx = [−e<sup>−x</sup>]<sub>0</sub><sup>1</sup> = 1 − 1/e.",
+  "Spolu −1/e + 1 − 1/e = 1 − 2/e ≈ 0,264."] },
+ { t: "Cvičenie 9, príklad 3b a 3e: ∫<sub>1</sub><sup>∞</sup> 1/x² dx a ∫<sub>−1</sub><sup>2</sup> 1/x² dx.", s: [
+  "3b, karta <b>Nevlastný integrál – nekonečná hranica</b>: ∫<sub>1</sub><sup>t</sup> x<sup>−2</sup> dx = [−1/x]<sub>1</sub><sup>t</sup> = 1 − 1/t.",
+  "lim<sub>t→∞</sub> (1 − 1/t) = 1, integrál konverguje.",
+  "3e, karta <b>Nevlastný integrál – neohraničená funkcia</b>: 1/x² nie je ohraničená v bode 0, ktorý leží v ⟨−1, 2⟩. Rozdeľ v nule.",
+  "∫<sub>0</sub><sup>2</sup> 1/x² dx = lim<sub>t→0⁺</sub> [−1/x]<sub>t</sub><sup>2</sup> = lim (1/t − 1/2) = ∞. Integrál diverguje; −3/2 z formuly bez rozdelenia je chyba."] },
+ { t: "Cvičenie 9, príklad 3f a 3g: ∫<sub>0</sub><sup>2</sup> a ∫<sub>−1</sub><sup>0</sup> 1/(x² − 4x + 3) dx.", s: [
+  "x² − 4x + 3 = (x − 1)(x − 3). Karta <b>Parciálne zlomky</b>: 1/((x − 1)(x − 3)) = (1/2)/(x − 3) − (1/2)/(x − 1).",
+  "Primitívna funkcia F(x) = (1/2)·ln|x − 3| − (1/2)·ln|x − 1|.",
+  "3f: bod x = 1 leží v ⟨0, 2⟩ a funkcia tam nie je ohraničená. Pre x → 1 ide −(1/2)·ln|x − 1| do +∞, integrál diverguje.",
+  "3g: na ⟨−1, 0⟩ koreň nie je, integrál je obyčajný. F(0) = (1/2)·ln 3 − (1/2)·ln 1 = (1/2)·ln 3, F(−1) = (1/2)·ln 4 − (1/2)·ln 2 = (1/2)·ln 2.",
+  "∫ = (1/2)·ln 3 − (1/2)·ln 2 = (1/2)·ln(3/2) ≈ 0,203."] },
+ { t: "Cvičenie 9, príklad 4b: obsah plochy medzi y = x² − x − 6 a y = −x² + 5x + 14.", s: [
+  "Priesečníky: x² − x − 6 = −x² + 5x + 14 ⇒ 2x² − 6x − 20 = 0 ⇒ x² − 3x − 10 = 0 ⇒ x = −2, x = 5.",
+  "Ktorá je hore: v x = 0 je −x² + 5x + 14 = 14 a x² − x − 6 = −6, hore je druhá parabola.",
+  "Karta <b>Obsah plochy</b>: S = ∫<sub>−2</sub><sup>5</sup> ((−x² + 5x + 14) − (x² − x − 6)) dx = ∫<sub>−2</sub><sup>5</sup> (−2x² + 6x + 20) dx.",
+  "F(x) = −2x³/3 + 3x² + 20x; F(5) = −250/3 + 75 + 100 = 275/3; F(−2) = 16/3 + 12 − 40 = −68/3.",
+  "S = 275/3 − (−68/3) = 343/3 ≈ 114,3."] },
+ { t: "Cvičenie 9, príklad 4d: obsah množiny y² ≤ x, y ≥ x − 2.", s: [
+  "Vyjadri x: y² ≤ x ≤ y + 2. Integruj podľa y, ľavá hranica x = y², pravá x = y + 2.",
+  "Priesečníky: y² = y + 2 ⇒ y² − y − 2 = 0 ⇒ y = −1, y = 2.",
+  "Karta <b>Obsah plochy</b> (podľa y): S = ∫<sub>−1</sub><sup>2</sup> (y + 2 − y²) dy = [y²/2 + 2y − y³/3]<sub>−1</sub><sup>2</sup>.",
+  "(2 + 4 − 8/3) − (1/2 − 2 + 1/3) = 10/3 + 7/6 = 9/2."] }
+],
+formulas: [
+ { n: "Newtonova–Leibnizova formula", f: "∫<sub>a</sub><sup>b</sup> f(x) dx = [F(x)]<sub>a</sub><sup>b</sup> = F(b) − F(a)", w: "F je ľubovoľná primitívna funkcia k f, konštanta C sa odčíta.", v: [["a, b", "dolná a horná hranica", "—"], ["F", "primitívna funkcia k f", "—"]] },
+ { n: "Vlastnosti určitého integrálu", f: "∫<sub>a</sub><sup>b</sup> = −∫<sub>b</sub><sup>a</sup> · ∫<sub>a</sub><sup>b</sup> = ∫<sub>a</sub><sup>c</sup> + ∫<sub>c</sub><sup>b</sup> · nepárna f: ∫<sub>−a</sub><sup>a</sup> f dx = 0 · párna f: ∫<sub>−a</sub><sup>a</sup> f dx = 2∫<sub>0</sub><sup>a</sup> f dx", w: "Výmena hraníc mení znamienko; interval rozdelíš bodom c, napríklad nulovým bodom výrazu v |…|.", v: [["c", "deliaci bod", "—"]] },
+ { n: "Základné integrály", f: "∫xⁿ dx = xⁿ⁺¹/(n + 1) · ∫1/x dx = ln|x| · ∫eˣ dx = eˣ · ∫sin x dx = −cos x · ∫cos x dx = sin x · ∫1/(1 + x²) dx = arctg x · ∫f′/f dx = ln|f|", w: "Z levelu Neurčitý integrál.", v: [["n", "exponent, n ≠ −1", "—"]] },
+ { n: "Lineárna substitúcia", f: "∫f(ax + b) dx = F(ax + b)/a", w: "Z levelu Neurčitý integrál: napríklad ∫e<sup>kx</sup> dx = e<sup>kx</sup>/k, ∫cos kx dx = sin kx/k.", v: [["a, b", "konštanty, a ≠ 0", "—"]] },
+ { n: "Substitúcia v určitom integráli", f: "∫<sub>a</sub><sup>b</sup> f(φ(x))·φ′(x) dx = ∫<sub>φ(a)</sub><sup>φ(b)</sup> f(t) dt", w: "Spolu s premennou prepočítaš aj hranice, späť k x sa nevraciaš.", v: [["t = φ(x)", "nová premenná", "—"]] },
+ { n: "Per partes v určitom integráli", f: "∫<sub>a</sub><sup>b</sup> u·v′ dx = [u·v]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> u′·v dx", w: "Výber u a v′ ako pri neurčitom integráli.", v: [["u", "časť, ktorú derivuješ", "—"], ["v′", "časť, ktorú integruješ", "—"]] },
+ { n: "Parciálne zlomky", f: "1/((x − x₁)(x − x₂)) = A/(x − x₁) + B/(x − x₂)", w: "Z levelu Neurčitý integrál; A a B dostaneš dosadením koreňov.", v: [["x₁, x₂", "korene menovateľa", "—"]] },
+ { n: "Nevlastný integrál – nekonečná hranica", f: "∫<sub>a</sub><sup>∞</sup> f(x) dx = lim<sub>t→∞</sub> ∫<sub>a</sub><sup>t</sup> f(x) dx · ∫<sub>−∞</sub><sup>∞</sup> = ∫<sub>−∞</sub><sup>0</sup> + ∫<sub>0</sub><sup>∞</sup>", w: "Konečná limita: konverguje. Nekonečná alebo žiadna: diverguje. Pri ∫<sub>−∞</sub><sup>∞</sup> musia konvergovať obe časti.", v: [["t", "pomocná hranica", "—"]] },
+ { n: "Nevlastný integrál – neohraničená funkcia", f: "f neohraničená v b: ∫<sub>a</sub><sup>b</sup> f(x) dx = lim<sub>t→b⁻</sub> ∫<sub>a</sub><sup>t</sup> f(x) dx", w: "Bod vo vnútri intervalu, kde f nie je ohraničená, rozdeľ a obe časti počítaj zvlášť.", v: [["b", "bod, kde f nie je ohraničená", "—"]] },
+ { n: "Integrály 1/xᵖ", f: "∫<sub>1</sub><sup>∞</sup> 1/xᵖ dx = 1/(p − 1) pre p &gt; 1, inak diverguje · ∫<sub>0</sub><sup>1</sup> 1/xᵖ dx = 1/(1 − p) pre p &lt; 1, inak diverguje", w: "Porovnávacie integrály pre nekonečno a pre nulu.", v: [["p", "exponent", "—"]] },
+ { n: "Limity na krajoch", f: "lim<sub>t→−∞</sub> eᵗ = 0 · lim<sub>t→∞</sub> e<sup>−t</sup> = 0 · lim<sub>t→±∞</sub> arctg t = ±π/2 · lim<sub>t→∞</sub> ln t = ∞ · lim<sub>t→0⁺</sub> 1/t = ∞", w: "Potrebné pri nevlastných integráloch.", v: [] },
+ { n: "Obsah plochy", f: "S = ∫<sub>a</sub><sup>b</sup> (f(x) − g(x)) dx, f ≥ g na ⟨a, b⟩", w: "Horná mínus dolná funkcia, hranice z priesečníkov f(x) = g(x). Podľa y: S = ∫ (pravá − ľavá) dy.", v: [["f, g", "horná a dolná funkcia", "—"], ["a, b", "x-ové súradnice priesečníkov", "—"]] }
+],
+explain: { q: "Vysvetli, ako vypočítaš obsah plochy medzi y = x² a y = 2x.", keys: ["Priesečníky z x² = 2x: x = 0 a x = 2", "Na ⟨0, 2⟩ je hore priamka 2x (v x = 1: 2 &gt; 1)", "S = ∫ od 0 do 2 (2x − x²) dx = [x² − x³/3] od 0 do 2", "= 4 − 8/3 = 4/3"] },
+quiz: [
+ { q: "Aký je ∫<sub>0</sub><sup>π</sup> sin x dx?", o: ["2", "0", "1", "−2"], e: "[−cos x]<sub>0</sub><sup>π</sup> = −cos π + cos 0 = 1 + 1 = 2 (príklad 1b).", h: "Primitívna funkcia k sin x je −cos x." },
+ { q: "Aký je ∫<sub>−π</sub><sup>π</sup> sin x dx?", o: ["0", "2", "4", "−2"], e: "sin x je nepárna a interval je súmerný, kladná a záporná časť sa vyrušia (príklad 1c).", h: "Nepárna funkcia na ⟨−a, a⟩." },
+ { q: "Aký je ∫<sub>−2</sub><sup>0</sup> (x² + 4x + 5) dx?", o: ["14/3", "−14/3", "26/3", "2"], e: "F = x³/3 + 2x² + 5x; F(0) − F(−2) = 0 − (−14/3) = 14/3 (príklad 1a).", h: "F(0) − F(−2)." },
+ { q: "Aký je ∫<sub>1</sub><sup>∞</sup> 1/x² dx?", o: ["1", "diverguje", "0", "1/2"], e: "lim<sub>t→∞</sub> [−1/x]<sub>1</sub><sup>t</sup> = lim (1 − 1/t) = 1 (príklad 3b).", h: "p = 2 &gt; 1." },
+ { q: "Aký je ∫<sub>−1</sub><sup>2</sup> 1/x² dx?", o: ["diverguje", "−3/2", "3/2", "1/2"], e: "1/x² nie je ohraničená v bode 0 ∈ ⟨−1, 2⟩ a ∫<sub>0</sub><sup>2</sup> 1/x² dx = ∞. −3/2 je chybný výsledok formuly bez rozdelenia (príklad 3e).", h: "Je funkcia ohraničená na celom intervale?" },
+ { q: "Pre ktoré p konverguje ∫<sub>1</sub><sup>∞</sup> 1/xᵖ dx?", o: ["p &gt; 1", "p ≥ 1", "p &lt; 1", "pre každé p &gt; 0"], e: "Pre p &gt; 1 vyjde 1/(p − 1). Pre p = 1 je to lim ln t = ∞, pre p &lt; 1 tiež ∞.", h: "Skús p = 1: ∫1/x dx." },
+ { q: "Ako sa zmenia hranice v ∫<sub>0</sub><sup>√3</sup> x/√(4 − x²) dx pri t = 4 − x²?", o: ["z 4 do 1", "z 0 do √3", "z 0 do 1", "z 4 do 0"], e: "x = 0 → t = 4 − 0 = 4, x = √3 → t = 4 − 3 = 1 (príklad 2a).", h: "Dosaď hranice do t = 4 − x²." },
+ { q: "Aký je obsah plochy medzi y = x a y = x²?", o: ["1/6", "1/2", "1/3", "5/6"], e: "Priesečníky 0 a 1, hore je y = x: ∫<sub>0</sub><sup>1</sup> (x − x²) dx = 1/2 − 1/3 = 1/6.", h: "Horná mínus dolná medzi priesečníkmi." },
+ { q: "Aký je ∫<sub>0</sub><sup>1</sup> x·e<sup>−x</sup> dx?", o: ["1 − 2/e", "1 − 1/e", "1/e", "2/e − 1"], e: "Per partes: [−x·e<sup>−x</sup>]<sub>0</sub><sup>1</sup> + ∫<sub>0</sub><sup>1</sup> e<sup>−x</sup> dx = −1/e + 1 − 1/e (príklad 2f).", h: "u = x, v′ = e<sup>−x</sup>.", b: true }
+]
+},
+
+/* ---------- L10 ---------- */
+{
+id: "l10", ch: 2, title: "Číselné a mocninné rady", sub: "súčet radu, kritériá konvergencie, alternujúce rady, obor konvergencie",
+lesson: [
+ { h: "1. Číselný rad a geometrický rad", p: [
+  "<b>Číselný rad</b> (číselná řada) Σ<sub>n=1</sub><sup>∞</sup> aₙ je nekonečný súčet. <b>Čiastočný súčet</b> (částečný součet) je sₙ = a₁ + … + aₙ. Rad <b>konverguje</b> so súčtom s, ak lim sₙ = s je konečná; inak <b>diverguje</b>.",
+  "<b>Nutná podmienka</b>: ak rad konverguje, potom aₙ → 0. Ak aₙ ↛ 0, rad diverguje. Opačne to neplatí: harmonický rad Σ1/n má 1/n → 0, a predsa diverguje.",
+  "<b>Geometrický rad</b> (geometrická řada) Σ<sub>n=0</sub><sup>∞</sup> qⁿ = 1 + q + q² + … = 1/(1 − q) pre |q| &lt; 1, pre |q| ≥ 1 diverguje. Všeobecne je súčet prvý člen/(1 − q). Cvičenie 10, príklad 1a: Σ<sub>n=1</sub><sup>∞</sup> 1/5<sup>n−1</sup> = 1 + 1/5 + 1/25 + … = 1/(1 − 1/5) = 5/4.",
+  "Príklad 1b: Σ<sub>n=1</sub><sup>∞</sup> (1 + 3ⁿ)/4ⁿ = Σ(1/4)ⁿ + Σ(3/4)ⁿ = (1/4)/(3/4) + (3/4)/(1/4) = 1/3 + 3 = 10/3. Príklad 1e: Σ<sub>n=1</sub><sup>∞</sup> (−1)ⁿ/5ⁿ má q = −1/5 a prvý člen −1/5, súčet (−1/5)/(6/5) = −1/6."
+ ], c: "Aký je súčet Σ<sub>n=0</sub><sup>∞</sup> (2/3)ⁿ?", a: "Prvý člen je 1, q = 2/3: 1/(1 − 2/3) = 3." },
+ { h: "2. Teleskopický rad", p: [
+  "Ak sa člen dá rozložiť na rozdiel, v čiastočnom súčte sa vnútorné členy odčítajú. Cvičenie 10, príklad 1c: 1/(n² + n) = 1/(n(n + 1)) = 1/n − 1/(n + 1).",
+  "sₙ = (1 − 1/2) + (1/2 − 1/3) + … + (1/n − 1/(n + 1)) = 1 − 1/(n + 1) → 1. Súčet je 1.",
+  "Príklad 1d: 1/(n(n + 1)(n + 2)) = (1/2)·(1/(n(n + 1)) − 1/((n + 1)(n + 2))), preto sₙ = (1/2)·(1/2 − 1/((n + 1)(n + 2))) → 1/4."
+ ], c: "Aký je súčet Σ<sub>n=1</sub><sup>∞</sup> 1/(n(n + 2))?", a: "1/(n(n + 2)) = (1/2)(1/n − 1/(n + 2)); zostanú prvé dva členy (1/2)(1 + 1/2) = 3/4." },
+ { h: "3. Kritériá pre rady s kladnými členmi", p: [
+  "<b>Porovnávacie kritérium</b> (srovnávací kritérium, SK): 0 ≤ aₙ ≤ bₙ. Ak Σbₙ konverguje, konverguje aj Σaₙ; ak Σaₙ diverguje, diverguje aj Σbₙ. Porovnávaš s geometrickým radom alebo s Σ1/nᵖ, ktorý konverguje práve pre p &gt; 1. Cvičenie 10, príklad 2a: 1/(n·2ⁿ) ≤ 1/2ⁿ, konverguje. Príklad 2g: 1/(3n − 1) ≥ 1/(3n) a Σ1/(3n) diverguje, teda diverguje. Príklad 2m: arctg n/n ≥ (π/4)/n, diverguje.",
+  "<b>Podielové kritérium</b> (podílové, d'Alembertovo, PK): q = lim aₙ₊₁/aₙ. Pre q &lt; 1 rad konverguje, pre q &gt; 1 diverguje, q = 1 nerozhodne. Hodí sa pri n!, aⁿ a nᵖ·aⁿ. Príklad 2h: aₙ = n/2ⁿ, aₙ₊₁/aₙ = (n + 1)/(2n) → 1/2, konverguje. Príklad 2n: n⁵/5ⁿ, q = 1/5, konverguje.",
+  "<b>Odmocninové kritérium</b> (odmocninové, Cauchyho, OK): q = lim ⁿ√aₙ, rozhoduje sa rovnako. Hodí sa, keď je celý člen n-tou mocninou. Príklad 2c: ⁿ√((1/2 + 1/n)ⁿ) = 1/2 + 1/n → 1/2, konverguje. Príklad 2b: ⁿ√aₙ = 1/arctg n → 2/π &lt; 1, konverguje.",
+  "<b>Integrálne kritérium</b> (integrální, IK): ak je f kladná a nerastúca a aₙ = f(n), potom Σaₙ a ∫<sub>1</sub><sup>∞</sup> f(x) dx súčasne konvergujú alebo divergujú. Príklad 2e: ∫<sub>2</sub><sup>∞</sup> 1/(x ln x) dx = lim ln(ln t) − ln(ln 2) = ∞, diverguje. Príklad 2f: ∫<sub>2</sub><sup>∞</sup> 1/(x ln²x) dx = 1/ln 2, konverguje. Pri ln n sčítavaj od n = 2, lebo ln 1 = 0."
+ ], c: "Konverguje Σ<sub>n=1</sub><sup>∞</sup> 1/(1 + n²)?", a: "Áno: 1/(1 + n²) ≤ 1/n² a Σ1/n² konverguje (p = 2 &gt; 1). Integrálne kritérium dá to isté: ∫<sub>1</sub><sup>∞</sup> 1/(1 + x²) dx = π/4 (príklad 2i)." },
+ { h: "4. Alternujúce rady", p: [
+  "<b>Alternujúci rad</b> (alternující řada) Σ(−1)ⁿaₙ s aₙ ≥ 0 strieda znamienka. <b>Leibnizovo kritérium</b>: ak je aₙ nerastúca a aₙ → 0, rad konverguje.",
+  "Rad <b>konverguje absolútne</b> (absolutně), ak konverguje Σ|aₙ|; absolútne konvergentný rad konverguje. Ak Σaₙ konverguje, ale Σ|aₙ| diverguje, konverguje <b>neabsolútne</b> (neabsolutně, relatívne).",
+  "Cvičenie 10, príklad 3a: Σ(−1)<sup>n+1</sup>·n/(n² + 1). n/(n² + 1) klesá k 0, podľa Leibniza rad konverguje. Σn/(n² + 1) diverguje (integrálne kritérium: (1/2)·ln(1 + t²) → ∞). Výsledok: konverguje neabsolútne.",
+  "Príklad 3b: 1/(2n − 1)² ≤ 1/n², konverguje absolútne. Príklad 3c: 3n/(9n − 5) → 1/3 ≠ 0, diverguje podľa nutnej podmienky. Príklady 3d, 3e, 3f (v zadaní bez výsledku) konvergujú neabsolútne: ⁿ√3 − 1, 1/(n − ln n) aj 1/√(n + 1) klesajú k 0, ale ⁿ√3 − 1 ≥ (ln 3)/n, 1/(n − ln n) ≥ 1/n a 1/√(n + 1) ≥ 1/(n + 1), takže Σ|aₙ| diverguje."
+ ], c: "Ako konverguje Σ(−1)ⁿ/n²?", a: "Absolútne: Σ1/n² konverguje (p = 2 &gt; 1)." },
+ { h: "5. Mocninné rady", p: [
+  "<b>Mocninný rad</b> (mocninná řada) Σaₙ(x − x₀)ⁿ so stredom x₀ konverguje vo vnútri intervalu (x₀ − R, x₀ + R) a mimo neho diverguje. <b>Polomer konvergencie</b> (poloměr konvergence) je R = lim |aₙ/aₙ₊₁|, prípadne R = 1/lim ⁿ√|aₙ|.",
+  "<b>Obor konvergencie</b> (obor konvergence): oba krajné body x₀ ± R vyšetri zvlášť, po dosadení dostaneš číselný rad. Cvičenie 10, príklad 4d: Σ(x − 1)ⁿ/n, aₙ = 1/n, R = lim (n + 1)/n = 1, stred 1, interval (0, 2). x = 2: Σ1/n diverguje. x = 0: Σ(−1)ⁿ/n konverguje (Leibniz). Obor ⟨0, 2).",
+  "Príklad 4a: Σ5ⁿxⁿ, R = 1/5; na krajoch Σ1ⁿ aj Σ(−1)ⁿ divergujú (člen nejde k 0), obor (−1/5, 1/5). Príklad 4c: Σ(x + 3)ⁿ/n², R = 1, na oboch krajoch konverguje (Σ1/n²), obor ⟨−4, −2⟩. Príklad 4f: Σ(x + 1)ⁿ/(n·3ⁿ), R = 3, stred −1, obor ⟨−4, 2) (vo výsledkoch zadania je preklep ⟨−2, −2⟩). Príklad 4b: Σn³xⁿ/n!, R = ∞, obor ℝ; príklad 4g: Σnⁿxⁿ, R = 0, obor {0}.",
+  "<b>Súčet mocninného radu</b> cez geometrický rad: Σ<sub>n=0</sub><sup>∞</sup> xⁿ = 1/(1 − x) pre |x| &lt; 1. Integrovaním dostaneš Σ<sub>n=1</sub><sup>∞</sup> xⁿ/n = −ln(1 − x), derivovaním a vynásobením x dostaneš Σ<sub>n=1</sub><sup>∞</sup> n·xⁿ = x/(1 − x)². Príklad 5: Σ1/(n·2ⁿ) = −ln(1 − 1/2) = ln 2 a Σn/2ⁿ = (1/2)/(1/2)² = 2."
+ ], c: "Aký je polomer konvergencie Σxⁿ/n!?", a: "R = lim (1/n!)/(1/(n + 1)!) = lim (n + 1) = ∞, rad konverguje pre každé x." }
+],
+theory: [
+ { h: "Postup pri číselnom rade", items: ["Najprv nutná podmienka: aₙ ↛ 0 ⇒ diverguje.", "Geometrický alebo teleskopický rad: rovno súčet.", "n! alebo aⁿ: podielové; celý člen na n-tú: odmocninové.", "Zlomok s mocninami n: porovnaj s Σ1/nᵖ.", "f(n) s ln: integrálne.", "Striedavé znamienka: Leibniz, potom Σ|aₙ|."] },
+ { h: "Mocninný rad", items: ["R = lim |aₙ/aₙ₊₁|.", "Vnútri (x₀ − R, x₀ + R) konverguje absolútne.", "Krajné body dosaď a vyšetri zvlášť."] }
+],
+traps: ["aₙ → 0 nestačí na konvergenciu (Σ1/n diverguje).", "Pri q = 1 podielové ani odmocninové kritérium nerozhodne.", "Geometrický rad od n = 1 má súčet q/(1 − q), nie 1/(1 − q).", "Neabsolútna konvergencia nie je divergencia: Σ(−1)ⁿ/n konverguje."],
+examples: [
+ { t: "Cvičenie 10, príklad 1b: Σ<sub>n=1</sub><sup>∞</sup> (1 + 3ⁿ)/4ⁿ.", s: [
+  "Rozdeľ na dva rady: Σ1/4ⁿ + Σ3ⁿ/4ⁿ = Σ(1/4)ⁿ + Σ(3/4)ⁿ.",
+  "Karta <b>Geometrický rad</b>: q = 1/4, prvý člen (n = 1) je 1/4, súčet (1/4)/(1 − 1/4) = 1/3.",
+  "q = 3/4, prvý člen 3/4, súčet (3/4)/(1 − 3/4) = 3.",
+  "Spolu 1/3 + 3 = 10/3."] },
+ { t: "Cvičenie 10, príklad 1c: Σ<sub>n=1</sub><sup>∞</sup> 1/(n² + n).", s: [
+  "Karta <b>Teleskopický rad</b> (k = 1): 1/(n(n + 1)) = 1/n − 1/(n + 1); skúška: (n + 1 − n)/(n(n + 1)).",
+  "sₙ = (1 − 1/2) + (1/2 − 1/3) + … + (1/n − 1/(n + 1)) = 1 − 1/(n + 1).",
+  "Karta <b>Číselný rad a čiastočný súčet</b>: lim sₙ = 1, rad konverguje so súčtom 1."] },
+ { t: "Cvičenie 10, príklad 2h a 2k: Σn/2ⁿ a Σn!/2<sup>n²</sup>.", s: [
+  "Karta <b>Podielové kritérium</b>. 2h: aₙ₊₁/aₙ = ((n + 1)/2<sup>n+1</sup>)·(2ⁿ/n) = (n + 1)/(2n) → 1/2 &lt; 1, konverguje.",
+  "2k: aₙ₊₁/aₙ = ((n + 1)!/n!)·(2<sup>n²</sup>/2<sup>(n+1)²</sup>) = (n + 1)/2<sup>2n+1</sup>, lebo (n + 1)² − n² = 2n + 1.",
+  "(n + 1)/2<sup>2n+1</sup> → 0 &lt; 1, konverguje."] },
+ { t: "Cvičenie 10, príklad 2b a 2d: Σ(1/arctg n)ⁿ a Σ1/(ln n)ⁿ.", s: [
+  "Karta <b>Odmocninové kritérium</b>: celý člen je n-tou mocninou.",
+  "2b: ⁿ√aₙ = 1/arctg n → 1/(π/2) = 2/π ≈ 0,64 &lt; 1, konverguje (karta <b>Limity v kritériách</b>).",
+  "2d: sčítavaj od n = 2 (ln 1 = 0). ⁿ√aₙ = 1/ln n → 0 &lt; 1, konverguje."] },
+ { t: "Cvičenie 10, príklad 2e a 2f: Σ1/(n ln n) a Σ1/(n ln²n).", s: [
+  "Karta <b>Integrálne kritérium</b>: f(x) = 1/(x ln x) a 1/(x ln²x) sú pre x ≥ 2 kladné a klesajúce.",
+  "2e: substitúcia u = ln x, du = dx/x: ∫<sub>2</sub><sup>t</sup> dx/(x ln x) = ln(ln t) − ln(ln 2) → ∞, rad diverguje.",
+  "2f: ∫<sub>2</sub><sup>t</sup> dx/(x ln²x) = [−1/ln x]<sub>2</sub><sup>t</sup> = 1/ln 2 − 1/ln t → 1/ln 2, konečné, rad konverguje."] },
+ { t: "Cvičenie 10, príklad 3a a 3c: alternujúce rady.", s: [
+  "3a: Σ(−1)<sup>n+1</sup>·n/(n² + 1). Karta <b>Leibnizovo kritérium</b>: n/(n² + 1) → 0 a klesá, rad konverguje.",
+  "Karta <b>Absolútna konvergencia</b>: Σn/(n² + 1). ∫<sub>1</sub><sup>t</sup> x/(x² + 1) dx = (1/2)·ln(t² + 1) − (1/2)·ln 2 → ∞ (karta <b>Integrálne kritérium</b>), Σ|aₙ| diverguje.",
+  "Výsledok 3a: konverguje neabsolútne.",
+  "3c: Σ(−1)ⁿ·3n/(9n − 5): |aₙ| = 3n/(9n − 5) → 3/9 = 1/3 ≠ 0, karta <b>Nutná podmienka</b>: diverguje."] },
+ { t: "Cvičenie 10, príklad 4d: obor konvergencie Σ<sub>n=1</sub><sup>∞</sup> (x − 1)ⁿ/n.", s: [
+  "Karta <b>Polomer konvergencie</b>: aₙ = 1/n, R = lim (1/n)/(1/(n + 1)) = lim (n + 1)/n = 1.",
+  "Stred x₀ = 1, rad konverguje na (1 − 1, 1 + 1) = (0, 2).",
+  "Karta <b>Obor konvergencie</b>: x = 2 dá Σ1/n, harmonický rad, diverguje.",
+  "x = 0 dá Σ(−1)ⁿ/n, podľa Leibniza konverguje.",
+  "Obor konvergencie ⟨0, 2)."] },
+ { t: "Cvičenie 10, príklad 5a: Σ<sub>n=1</sub><sup>∞</sup> xⁿ/n a Σ<sub>n=1</sub><sup>∞</sup> 1/(n·2ⁿ).", s: [
+  "Karta <b>Súčet cez geometrický rad</b>: Σ<sub>n=0</sub><sup>∞</sup> tⁿ = 1/(1 − t) pre |t| &lt; 1.",
+  "Integruj od 0 do x po členoch: Σ<sub>n=0</sub><sup>∞</sup> x<sup>n+1</sup>/(n + 1) = ∫<sub>0</sub><sup>x</sup> dt/(1 − t) = −ln(1 − x).",
+  "Po posune indexu Σ<sub>n=1</sub><sup>∞</sup> xⁿ/n = −ln(1 − x).",
+  "x = 1/2: Σ1/(n·2ⁿ) = −ln(1/2) = ln 2 ≈ 0,693."] }
+],
+formulas: [
+ { n: "Číselný rad a čiastočný súčet", f: "Σ<sub>n=1</sub><sup>∞</sup> aₙ = lim<sub>n→∞</sub> sₙ, sₙ = a₁ + a₂ + … + aₙ", w: "Konečná limita: rad konverguje a s je jeho súčet. Inak diverguje.", v: [["aₙ", "n-tý člen", "—"], ["sₙ", "čiastočný súčet", "—"]] },
+ { n: "Nutná podmienka", f: "Σaₙ konverguje ⇒ lim aₙ = 0 · lim aₙ ≠ 0 ⇒ Σaₙ diverguje", w: "Opak neplatí: aₙ → 0 nestačí (Σ1/n diverguje).", v: [] },
+ { n: "Geometrický rad", f: "Σ<sub>n=0</sub><sup>∞</sup> qⁿ = 1/(1 − q) pre |q| &lt; 1 · súčet = prvý člen/(1 − q)", w: "Pre |q| ≥ 1 diverguje. Od n = 1: Σ<sub>n=1</sub><sup>∞</sup> qⁿ = q/(1 − q).", v: [["q", "kvocient, podiel susedných členov", "—"]] },
+ { n: "Teleskopický rad", f: "1/(n(n + k)) = (1/k)·(1/n − 1/(n + k))", w: "V čiastočnom súčte sa vnútorné členy odčítajú, zostanú prvé a posledné.", v: [["k", "posun v menovateli", "—"]] },
+ { n: "Rad Σ1/nᵖ", f: "Σ<sub>n=1</sub><sup>∞</sup> 1/nᵖ konverguje ⇔ p &gt; 1 · Σ1/n (harmonický) diverguje", w: "Najčastejší rad na porovnanie.", v: [["p", "exponent", "—"]] },
+ { n: "Porovnávacie kritérium", f: "0 ≤ aₙ ≤ bₙ: Σbₙ konv. ⇒ Σaₙ konv. · Σaₙ div. ⇒ Σbₙ div.", w: "Väčší konvergentný rad potiahne menší, menší divergentný potiahne väčší.", v: [["aₙ, bₙ", "členy porovnávaných radov", "—"]], x: ["užitočné odhady: arctg n ≥ π/4 pre n ≥ 1 · eᵘ − 1 ≥ u, teda ⁿ√3 − 1 = e<sup>(ln 3)/n</sup> − 1 ≥ (ln 3)/n · ln n &lt; n"] },
+ { n: "Podielové kritérium", f: "q = lim<sub>n→∞</sub> aₙ₊₁/aₙ: q &lt; 1 konverguje · q &gt; 1 diverguje · q = 1 nerozhodne", w: "Pre rady s kladnými členmi, hodí sa pri n!, aⁿ a nᵖ.", v: [["q", "limita podielu susedných členov", "—"]], x: ["(n + 1)!/n! = n + 1"] },
+ { n: "Odmocninové kritérium", f: "q = lim<sub>n→∞</sub> ⁿ√aₙ: q &lt; 1 konverguje · q &gt; 1 diverguje · q = 1 nerozhodne", w: "Keď je celý člen n-tou mocninou.", v: [["q", "limita n-tej odmocniny", "—"]] },
+ { n: "Integrálne kritérium", f: "f kladná a nerastúca, aₙ = f(n): Σaₙ konv. ⇔ ∫<sub>1</sub><sup>∞</sup> f(x) dx konv.", w: "Rad a nevlastný integrál majú rovnaké správanie, hodnoty sa líšia.", v: [["f", "funkcia, z ktorej vznikne člen aₙ = f(n)", "—"]] },
+ { n: "Integrály v integrálnom kritériu", f: "∫1/(x ln x) dx = ln(ln x) · ∫1/(x ln²x) dx = −1/ln x · ∫x/(x² + 1) dx = (1/2)·ln(x² + 1) · ∫1/(1 + x²) dx = arctg x", w: "Substitúcia u = ln x (du = dx/x) alebo typ f′/f z levelu Neurčitý integrál.", v: [["u", "nová premenná", "—"]] },
+ { n: "Leibnizovo kritérium", f: "Σ(−1)ⁿaₙ, aₙ ≥ 0 nerastúca a aₙ → 0 ⇒ konverguje", w: "Pre alternujúce rady.", v: [["aₙ", "absolútna hodnota člena", "—"]] },
+ { n: "Absolútna konvergencia", f: "Σ|aₙ| konv. ⇒ Σaₙ konv. (absolútne) · Σaₙ konv., Σ|aₙ| div. ⇒ neabsolútne", w: "Najprv Σ|aₙ| kritériami pre kladné rady, potom Leibniz.", v: [] },
+ { n: "Limity v kritériách", f: "lim arctg n = π/2 · lim ln n = ∞ · lim (n + c)/n = 1 · lim (an + b)/(cn + d) = a/c", w: "Z levelu Limita a spojitosť.", v: [["a, b, c, d", "konštanty", "—"]] },
+ { n: "Polomer konvergencie", f: "Σaₙ(x − x₀)ⁿ: R = lim<sub>n→∞</sub> |aₙ/aₙ₊₁| = 1/lim ⁿ√|aₙ|", w: "Konverguje pre |x − x₀| &lt; R, diverguje pre |x − x₀| &gt; R. R = ∞: celé ℝ, R = 0: len x₀.", v: [["x₀", "stred radu", "—"], ["R", "polomer konvergencie", "—"]] },
+ { n: "Obor konvergencie", f: "(x₀ − R, x₀ + R) a krajné body x₀ ± R vyšetrené zvlášť", w: "Na krajoch dosaď x, dostaneš číselný rad (často Σ1/nᵖ alebo alternujúci).", v: [] },
+ { n: "Súčet cez geometrický rad", f: "Σ<sub>n=0</sub><sup>∞</sup> xⁿ = 1/(1 − x) · Σ<sub>n=1</sub><sup>∞</sup> xⁿ/n = −ln(1 − x) · Σ<sub>n=1</sub><sup>∞</sup> n·xⁿ = x/(1 − x)²", w: "Druhý vznikne integrovaním, tretí derivovaním a vynásobením x; platia pre |x| &lt; 1.", v: [["x", "premenná, |x| &lt; 1", "—"]], x: ["Σ<sub>n=1</sub><sup>∞</sup> (−1)<sup>n+1</sup>xⁿ/n = ln(1 + x) (dosaď −x)"] }
+],
+explain: { q: "Vysvetli, ako rozhodneš o konvergencii Σ<sub>n=1</sub><sup>∞</sup> n/2ⁿ.", keys: ["Členy sú kladné a je tam 2ⁿ, použijem podielové kritérium", "aₙ₊₁/aₙ = (n + 1)/2<sup>n+1</sup> · 2ⁿ/n = (n + 1)/(2n)", "Limita je 1/2", "1/2 &lt; 1, rad konverguje (súčet je 2)"] },
+quiz: [
+ { q: "Aký je súčet Σ<sub>n=1</sub><sup>∞</sup> 1/5<sup>n−1</sup>?", o: ["5/4", "1/4", "5", "1/5"], e: "Geometrický rad s prvým členom 1 a q = 1/5: 1/(1 − 1/5) = 5/4 (príklad 1a).", h: "Prvý člen/(1 − q)." },
+ { q: "Aký je súčet Σ<sub>n=1</sub><sup>∞</sup> 1/(n(n + 1))?", o: ["1", "1/2", "diverguje", "2"], e: "1/(n(n + 1)) = 1/n − 1/(n + 1), sₙ = 1 − 1/(n + 1) → 1 (príklad 1c).", h: "Teleskopický rad." },
+ { q: "Ktorý rad diverguje?", o: ["Σ1/n", "Σ1/n²", "Σ1/2ⁿ", "Σn/2ⁿ"], e: "Harmonický rad Σ1/n diverguje, hoci 1/n → 0. Ostatné konvergujú.", h: "Σ1/nᵖ konverguje len pre p &gt; 1." },
+ { q: "Čo vieš o rade Σaₙ, ak lim aₙ = 1/3?", o: ["diverguje", "konverguje", "konverguje so súčtom 1/3", "nedá sa rozhodnúť"], e: "Nutná podmienka konvergencie je aₙ → 0. Tu aₙ ↛ 0, rad diverguje.", h: "Nutná podmienka." },
+ { q: "Čo dá podielové kritérium pre Σn⁵/5ⁿ?", o: ["q = 1/5, konverguje", "q = 1, nerozhodne", "q = 5, diverguje", "q = 0, konverguje"], e: "aₙ₊₁/aₙ = ((n + 1)/n)⁵·(1/5) → 1/5 &lt; 1 (príklad 2n).", h: "((n + 1)/n)⁵ → 1." },
+ { q: "Ako konverguje Σ(−1)<sup>n+1</sup>/√(n + 1)?", o: ["neabsolútne", "absolútne", "diverguje", "nedá sa rozhodnúť"], e: "Leibniz: 1/√(n + 1) klesá k 0, rad konverguje. Σ1/√(n + 1) diverguje (1/√(n + 1) ≥ 1/(n + 1)), konvergencia je neabsolútna (príklad 3f).", h: "Leibniz a potom Σ|aₙ|." },
+ { q: "Aký je polomer konvergencie Σ5ⁿxⁿ?", o: ["1/5", "5", "1", "∞"], e: "R = lim 5ⁿ/5<sup>n+1</sup> = 1/5 (príklad 4a).", h: "R = lim |aₙ/aₙ₊₁|." },
+ { q: "Aký je súčet Σ<sub>n=1</sub><sup>∞</sup> n/2ⁿ?", o: ["2", "1", "1/2", "ln 2"], e: "Σn·xⁿ = x/(1 − x)², pre x = 1/2: (1/2)/(1/4) = 2 (príklad 5b).", h: "Derivácia geometrického radu." },
+ { q: "Aký je obor konvergencie Σ<sub>n=1</sub><sup>∞</sup> (x − 1)ⁿ/n?", o: ["⟨0, 2) · 0 patrí, 2 nepatrí", "(0, 2) · 0 nepatrí, 2 nepatrí", "⟨0, 2⟩ · 0 patrí, 2 patrí", "(0, 2⟩ · 0 nepatrí, 2 patrí"], e: "R = 1, stred 1. Pre x = 2 je to Σ1/n (diverguje), pre x = 0 Σ(−1)ⁿ/n (konverguje podľa Leibniza) (príklad 4d).", h: "Polomer, potom oba krajné body.", b: true }
+]
 }
 ],
 boss: []
@@ -555,6 +872,11 @@ const maLin = (cs, vars) => cs.map((c, i) => `${i ? (c < 0 ? " − " : " + ") : 
 const maPoly = cs => cs.map((c, i) => [c, cs.length - 1 - i]).filter(([c]) => c).map(([c, p], j) => `${j ? (c < 0 ? " − " : " + ") : (c < 0 ? "−" : "")}${Math.abs(c) === 1 && p ? "" : maC(Math.abs(c))}${p ? "x" + (p > 1 ? sup(p) : "") : ""}`).join("") || "0";   // mnohočlen od najvyššej mocniny: maPoly([1, -3, 0, 4]) = x³ − 3x² + 4
 const maF = r => r ? `(x ${r > 0 ? "−" : "+"} ${maC(Math.abs(r))})` : "x";   // koreňový činiteľ (x − r)
 const maUniq = (cands, n) => cands.filter((x, i, a) => a.indexOf(x) === i).slice(0, n);   // rôzne možnosti, správna ostáva prvá
+const maK = (p, q) => { const f = maFr(p, q); return f === "1" ? "" : f === "−1" ? "−" : f.includes("/") ? (f[0] === "−" ? `−(${f.slice(1)})·` : `(${f})·`) : f + "·"; };   // koeficient pred výrazom: maK(3, 2) = (3/2)·, maK(-1, 1) = −
+const maAbs = r => r ? `|x ${r > 0 ? "−" : "+"} ${maC(Math.abs(r))}|` : "|x|";   // |x − r|
+const maJoin = ts => ts.filter(t => t && t !== "0").map((t, i) => i === 0 ? t : t[0] === "−" ? " − " + t.slice(1) : " + " + t).join("") || "0";   // členy súčtu so správnymi znamienkami
+const maMono = (n, d, p) => { if (!n) return ""; const [nn, dd] = maFr(n, d).split("/"), c = nn === "1" ? "" : nn === "−1" ? "−" : nn; return `${c}x${p > 1 ? sup(p) : ""}${dd ? "/" + dd : ""}`; };   // člen (n/d)·xᵖ: maMono(1, 3, 3) = x³/3
+const maPar = t => t[0] === "−" ? `(${t})` : t;   // záporné číslo v zátvorke pri odčítaní
 
 /* počítacie úlohy rovnakého typu ako v zadaniach cvičení */
 GEN.ma1 = {
@@ -807,5 +1129,235 @@ GEN.ma1 = {
       `f′(x) = ${ex} + x·(−${maC(a)})·${ex} = ${ex}(1 − ${maC(a)}x).`,
       `f′ = 0 ⇒ x = 1/${maC(a)} = ${num(xm, 4)}; f′ mení znamienko z + na − ⇒ maximum.`,
       `f(${num(xm, 4)}) = ${num(xm, 4)}·e<sup>−1</sup> = ${num(v, 4)}.`), 4))); }
+ ],
+ l8: [
+  () => { const a = rnd([2, 3, 4, 5, -2, -3]), b = rnd([-5, -3, -1, 1, 2, 4]), k = rnd([1, 2, 3, 4, 6]), u = maPoly([a, b]), K = k === 1 ? "" : k, pa = a < 0 ? `(${maC(a)})` : a;
+    const V = rnd([
+      { f: `${K}cos(${u})`, F: `sin(${u})`, s: 1, t: "∫cos x dx = sin x", w: `cos(${u})` },
+      { f: `${K}sin(${u})`, F: `cos(${u})`, s: -1, t: "∫sin x dx = −cos x", w: `sin(${u})` },
+      { f: `${K}e<sup>${u}</sup>`, F: `e<sup>${u}</sup>`, s: 1, t: "∫eˣ dx = eˣ", w: `x·e<sup>${u}</sup>` },
+      { f: `${k}/(${u})`, F: `ln|${u}|`, s: 1, t: "∫1/x dx = ln|x|", w: "ln|x|" }]), ans = `${maK(V.s * k, a)}${V.F} + C`;
+    return kalk(false, hint("Vnútro je lineárne: integruj ako obvykle a vydeľ koeficientom pri x.", { q: `Vypočítaj ∫${V.f} dx.`, o: maUniq([ans, `${maK(V.s * k * a, 1)}${V.F} + C`, `${maK(-V.s * k, a)}${V.F} + C`, `${maK(V.s * k, 1)}${V.F} + C`, `${maK(V.s * k, a)}${V.w} + C`], 4), e: kroky(
+      `Karta <b>Lineárna substitúcia</b>: vnútro je ${u}, teda a = ${maC(a)} a ∫f(ax + b) dx = F(ax + b)/a + C.`,
+      `Karta <b>Základné integrály</b>: ${V.t}${k > 1 ? `; konštantu ${k} vyber pred integrál (karta <b>Linearita</b>)` : ""}.`,
+      `∫${V.f} dx = ${k > 1 ? k + "·" : ""}${V.s < 0 ? `(−${V.F})` : V.F}/${pa} + C = ${ans}.`) })); },
+  () => { const n = rnd([2, 3, 4]); let k; do { k = rnd([1, 2, 3, 4, 5, 6, 8]); } while (k === n);
+    const c = rnd([-4, -1, 1, 2, 3, 5]), den = maPoly([1].concat(Array(n - 1).fill(0), [c])), xn1 = n > 2 ? `x${sup(n - 1)}` : "x", nu = `${k === 1 ? "" : k}${xn1}`, kn = maFr(k, n), kp = kn.includes("/") ? `(${kn})` : kn, lnD = `ln|${den}| + C`, ans = maK(k, n) + lnD;
+    return kalk(false, hint("Čitateľ je až na konštantu derivácia menovateľa.", { q: `Vypočítaj ∫${nu}/(${den}) dx.`, o: maUniq([ans, maK(k * n, 1) + lnD, maK(k, 1) + lnD, maK(k, n + 1) + lnD, `${maK(k, n)}ln|${xn1}| + C`], 4), e: kroky(
+      `Karta <b>Typ f′/f</b>: derivácia menovateľa je (${den})′ = ${n}${xn1}.`,
+      `Čitateľ ${nu} = ${kp}·${n}${xn1}, konštantu ${kn} vyber pred integrál (karta <b>Linearita</b>).`,
+      `∫${nu}/(${den}) dx = ${kp}·∫${n}${xn1}/(${den}) dx = ${ans}.`) })); },
+  () => { const kind = rnd(["exp", "sin", "cos"]);
+    if (kind === "exp") { const a = rnd([2, 3, -2, -3]), b = rnd([-2, -1, 0, 1, 3]), P = maPoly([1, b]), Pu = b ? `(${P})` : "x", E = `e<sup>${maC(a)}x</sup>`, pa = a < 0 ? `(${maC(a)})` : a, a2 = a * a, R = (c1, d) => `(${maPoly([a, c1])})·${E}/${d} + C`, ans = R(a * b - 1, a2);
+      return kalk(false, hint("Per partes: u = mnohočlen, v′ = exponenciála.", { q: `Vypočítaj ∫${Pu}·${E} dx.`, o: maUniq([ans, R(a * b + 1, a2), `${maK(1, a)}${Pu}·${E} + C`, `(${maPoly([1, b - 1])})·${E} + C`, R(a * b - 1, Math.abs(a))], 4), e: kroky(
+        `Karta <b>Per partes</b>: u = ${P}, v′ = ${E}; u′ = 1, v = ${E}/${pa} (karta <b>Lineárna substitúcia</b>).`,
+        `∫${Pu}·${E} dx = ${Pu}·${E}/${pa} − (1/${pa})·∫${E} dx.`,
+        `(1/${pa})·∫${E} dx = ${E}/${a2}.`,
+        maS(`Spolu ${E}·(${Pu}/${pa} − 1/${a2}) = (${a}·${Pu} − 1)·${E}/${a2} = ${ans}.`)) })); }
+    const a = rnd([2, 3, 4, 5]), s = kind === "sin", A = `${a}x`, a2 = a * a, T = (c1, f1, sg, f2, d2) => `${c1}x·${f1} ${A}/${a} ${sg} ${f2} ${A}/${d2} + C`;
+    const ans = s ? T("−", "cos", "+", "sin", a2) : T("", "sin", "+", "cos", a2);
+    const wr = s ? [T("", "cos", "+", "sin", a2), T("−", "cos", "−", "sin", a2), T("−", "cos", "+", "sin", a), T("−", "sin", "+", "cos", a2)] : [T("", "sin", "−", "cos", a2), T("−", "sin", "+", "cos", a2), T("", "sin", "+", "cos", a), T("", "cos", "+", "sin", a2)];
+    return kalk(false, hint("Per partes: u = x, v′ = goniometrická funkcia.", { q: `Vypočítaj ∫x·${kind} ${A} dx.`, o: maUniq([ans].concat(wr), 4), e: kroky(
+      `Karta <b>Per partes</b>: u = x, v′ = ${kind} ${A}; u′ = 1, v = ${s ? "−cos" : "sin"} ${A}/${a} (karta <b>Lineárna substitúcia</b>).`,
+      `∫x·${kind} ${A} dx = ${s ? "−" : ""}x·${s ? "cos" : "sin"} ${A}/${a} ${s ? "+" : "−"} (1/${a})·∫${s ? "cos" : "sin"} ${A} dx.`,
+      `(1/${a})·∫${s ? "cos" : "sin"} ${A} dx = ${s ? "" : "−"}${s ? "sin" : "cos"} ${A}/${a2} (karta <b>Základné integrály</b>).`,
+      `Výsledok: ${ans}.`) })); },
+  () => { let r1, r2; do { r1 = rnd([-4, -3, -2, -1, 0, 1, 2, 3]); r2 = rnd([-3, -2, -1, 1, 2, 4]); } while (r1 === r2);
+    const A = maNz(), B = maNz(), P = maPoly([A + B, -(A * r2 + B * r1)]), Pp = P.includes("x") ? `(${P})` : P, D = maPoly([1, -(r1 + r2), r1 * r2]), L = (c, r) => `${maK(c, 1)}ln${maAbs(r)}`, I = (c1, c2, s1, s2) => maJoin([L(c1, s1), L(c2, s2)]) + " + C", ans = I(A, B, r1, r2);
+    return kalk(false, hint("Rozlož menovateľ na súčin a zlomok na parciálne zlomky.", { q: `Vypočítaj ∫${Pp}/(${D}) dx.`, o: maUniq([ans, I(B, A, r1, r2), I(-A, -B, r1, r2), I(A, -B, r1, r2), r1 + r2 ? I(A, B, -r1, -r2) : I(2 * A, 2 * B, r1, r2), I(-B, A, r1, r2)], 4), e: kroky(
+      `Karta <b>Parciálne zlomky</b>: ${D} = ${maF(r1)}${maF(r2)}, korene ${maC(r1)} a ${maC(r2)}.`,
+      `${Pp}/(${D}) = A/${maF(r1)} + B/${maF(r2)}, teda ${P} = A·${maF(r2)} + B·${maF(r1)}.`,
+      maS(`Dosaď x = ${r1}: ${A * (r1 - r2)} = A·(${r1 - r2}) ⇒ A = ${A}. Dosaď x = ${r2}: ${B * (r2 - r1)} = B·(${r2 - r1}) ⇒ B = ${B}.`),
+      `∫A/(x − x₁) dx = A·ln|x − x₁|, výsledok ${ans}.`) })); },
+  () => { const V = rnd([
+      () => { const a = rnd([2, 0.5, -1]), b = rnd([0.6, 1.2, 1.5, 2]), ex = { 2: "2x", 0.5: "0,5x", "-1": "−x" }[a], E = `e<sup>${ex}</sup>`, vs = { 2: `${E}/2`, 0.5: `2${E}`, "-1": `−${E}` }[a];
+        const FT = { 2: (t, e) => `${t}·e<sup>${e}</sup>/2 − e<sup>${e}</sup>/4`, 0.5: (t, e) => `2·${t}·e<sup>${e}</sup> − 4e<sup>${e}</sup>`, "-1": (t, e) => `−${t}·e<sup>${e}</sup> − e<sup>${e}</sup>` }[a], Fs = FT("x", ex).replace("2·x", "2x");
+        const C = 1 / (a * a), Cs = maFr(1, a * a), Ft = x => Math.exp(a * x) * (a * x - 1) / (a * a), v = Ft(b) + C;
+        return { f: `x·${E}`, x0: 0, b, v, w: [Ft(b), b * Math.exp(a * b), -v], s: [
+          `Karta <b>Per partes</b>: u = x, v′ = ${E}; u′ = 1, v = ${vs} (karta <b>Lineárna substitúcia</b>).`,
+          `F(x) = x·${vs} − ∫${vs} dx = ${Fs} + C.`,
+          `F(0) = 0 − ${Cs} + C = 0 ⇒ C = ${Cs}.`,
+          `F(${maC(b)}) = ${FT(maC(b), maC(+(a * b).toFixed(2)))} + ${Cs} = ${num(v, 4)}.`] }; },
+      () => { const b = rnd([2.5, 3.2, 4.7, 6, 0.4]), v = b * Math.log(b) - b + 1;
+        return { f: "ln x", x0: 1, b, v, w: [b * Math.log(b) - b, Math.log(b), 1 / b], s: [
+          "Karta <b>Per partes</b>: ln x = 1·ln x, u = ln x, v′ = 1; u′ = 1/x, v = x.",
+          "F(x) = x·ln x − ∫x·(1/x) dx = x·ln x − x + C.",
+          "F(1) = 1·ln 1 − 1 + C = −1 + C = 0 ⇒ C = 1.",
+          `F(${maC(b)}) = ${maC(b)}·ln ${maC(b)} − ${maC(b)} + 1 = ${num(v, 4)}.`] }; },
+      () => { const c = rnd([1, 2, 4, 9]), b = rnd([1.5, 2, 3, 0.8]), v = 0.5 * Math.log((b * b + c) / c);
+        return { f: `x/(x² + ${c})`, x0: 0, b, v, w: [0.5 * Math.log(b * b + c), Math.log((b * b + c) / c), b / (b * b + c)], s: [
+          `Karta <b>Typ f′/f</b>: (x² + ${c})′ = 2x, teda F(x) = (1/2)·ln(x² + ${c}) + C.`,
+          c === 1 ? "F(0) = (1/2)·ln 1 + C = C = 0." : `F(0) = (1/2)·ln ${c} + C = 0 ⇒ C = −(1/2)·ln ${c}.`,
+          `F(${maC(b)}) = (1/2)·ln(${maC(b)}² + ${c})${c === 1 ? "" : ` − (1/2)·ln ${c} = (1/2)·ln(${maC(+(b * b + c).toFixed(2))}/${c})`} = ${num(v, 4)}.`] }; }
+    ])();
+    return kalk(true, hint("Najprv primitívna funkcia, konštantu C urči z podmienky F(x₀) = 0.", mk(`F je primitívna funkcia k f(x) = ${V.f}, pre ktorú F(${maC(V.x0)}) = 0. Vypočítaj F(${maC(V.b)}).`, V.v, "", V.w, kroky(...V.s), 4))); },
+  () => { const kind = rnd(["e", "cos", "sin", "poly"]);
+    if (kind === "e") { const a = rnd([1, 2, 3, -1, -2]), k = rnd([1, 2, 4, 6]), ax2 = `${a === 1 ? "" : a === -1 ? "−" : maC(a)}x²`, E = `e<sup>${ax2}</sup>`, f = `${k === 1 ? "" : k}x·${E}`, ans = `${maK(k, 2 * a)}${E} + C`;
+      return kalk(false, hint("Substitúcia za exponent, v dt sa objaví x dx.", { q: `Vypočítaj ∫${f} dx.`, o: maUniq([ans, `${maK(2 * a * k, 1)}${E} + C`, `${maK(k, a)}${E} + C`, `${maK(-k, 2 * a)}${E} + C`, `${maK(k, 2 * a)}x²·${E} + C`], 4), e: kroky(
+        `Karta <b>Substitúcia</b>: t = ${ax2}, dt = ${maC(2 * a)}x dx, teda x dx = ${maK(1, 2 * a)}dt.`,
+        `∫${f} dx = ${maK(k, 2 * a)}∫eᵗ dt = ${maK(k, 2 * a)}eᵗ + C (karta <b>Základné integrály</b>).`,
+        `Dosaď späť t = ${ax2}: ${ans}.`) })); }
+    if (kind === "poly") { const n = rnd([2, 3, 4]), c = rnd([1, 2, 3, 5, -1, -4]), D = maPoly([1, 0, c]), ans = `(${D})${sup(n + 1)}/${2 * (n + 1)} + C`;
+      return kalk(false, hint("Substitúcia t = obsah zátvorky, dt = 2x dx.", { q: `Vypočítaj ∫x·(${D})${sup(n)} dx.`, o: maUniq([ans, `(${D})${sup(n + 1)}/${n + 1} + C`, `(${D})${sup(n)}/${2 * n} + C`, `x²·(${D})${sup(n + 1)}/${2 * (n + 1)} + C`], 4), e: kroky(
+        `Karta <b>Substitúcia</b>: t = ${D}, dt = 2x dx, teda x dx = dt/2.`,
+        `∫x·(${D})${sup(n)} dx = (1/2)·∫t${sup(n)} dt = (1/2)·t${sup(n + 1)}/${n + 1} + C (karta <b>Základné integrály</b>).`,
+        `Dosaď späť t = ${D}: ${ans}.`) })); }
+    const n = rnd([2, 3, 4, 5]), g = kind, h = g === "cos" ? "sin" : "cos", sg = g === "cos" ? "−" : "", P = m => `${g}${sup(m)}x`, ans = `${sg}${P(n + 1)}/${n + 1} + C`;
+    return kalk(false, hint(`Substitúcia t = ${g} x, v integráli je aj jeho derivácia.`, { q: `Vypočítaj ∫${h} x·${P(n)} dx.`, o: maUniq([ans, `${sg ? "" : "−"}${P(n + 1)}/${n + 1} + C`, `${sg}${P(n + 1)}/${n} + C`, `${sg}${h}${sup(n + 1)}x/${n + 1} + C`], 4), e: kroky(
+      `Karta <b>Substitúcia</b>: t = ${g} x, dt = ${g === "cos" ? "−sin x" : "cos x"} dx, teda ${h} x dx = ${g === "cos" ? "−dt" : "dt"}.`,
+      `∫${h} x·${P(n)} dx = ${sg}∫t${sup(n)} dt = ${sg}t${sup(n + 1)}/${n + 1} + C (karta <b>Základné integrály</b>).`,
+      `Dosaď späť t = ${g} x: ${ans}.`) })); }
+ ],
+ l9: [
+  () => { const a = rnd([-2, -1, 0, 1]), b = a + rnd([1, 2, 3]), p = rnd([3, -3, 6, 1, -1]), q = rnd([-4, -2, 2, 4, 6, 1]), r = rnd([-5, -2, 1, 3, 5]);
+    const F6 = t => 2 * p * t ** 3 + 3 * q * t * t + 6 * r * t, Fs = maJoin([maMono(p, 3, 3), maMono(q, 2, 2), maMono(r, 1, 1)]), sub = t => t ? `${maJoin([maFr(p * t ** 3, 3), maFr(q * t * t, 2), maFr(r * t, 1)])} = ${maFr(F6(t), 6)}` : "0", ans = maFr(F6(b) - F6(a), 6), f = t => p * t * t + q * t + r;
+    return kalk(false, hint("Primitívna funkcia po členoch, potom F(b) − F(a).", { q: `Vypočítaj ∫<sub>${maC(a)}</sub><sup>${maC(b)}</sup> (${maPoly([p, q, r])}) dx.`, o: maUniq([ans, maFr(F6(a) - F6(b), 6), maFr(F6(b), 6), maFr(F6(b) + F6(a), 6), maC(f(b) - f(a)), maFr(F6(b) - F6(a) + 6, 6), maFr(F6(b) - F6(a) - 6, 6), maFr(2 * (F6(b) - F6(a)), 6), maFr(F6(b) - F6(a) + 12, 6), maFr(F6(b) - F6(a) - 12, 6)], 4), e: kroky(
+      `Karta <b>Základné integrály</b>, ∫xⁿ dx = xⁿ⁺¹/(n + 1): F(x) = ${Fs}.`,
+      `F(${maC(b)}) = ${sub(b)}; F(${maC(a)}) = ${sub(a)}.`,
+      `Karta <b>Newtonova–Leibnizova formula</b>: F(${maC(b)}) − F(${maC(a)}) = ${maFr(F6(b), 6)} − ${maPar(maFr(F6(a), 6))} = ${ans}.`) })); },
+  () => { const x1 = rnd([-3, -2, -1, 0, 1]), d = rnd([1, 2, 3, 4]), x2 = x1 + d, m = rnd([-2, -1, 0, 1, 2]), k = rnd([-3, -1, 0, 2, 4]), sg = rnd([1, -1]);
+    const par = [sg, -sg * (x1 + x2) + m, sg * x1 * x2 + k], P = maPoly(par), L = maPoly([m, k]), mid = (x1 + x2) / 2, pv = par[0] * mid * mid + par[1] * mid + par[2], lv = m * mid + k;
+    const G = t => -2 * t ** 3 + 3 * (x1 + x2) * t * t - 6 * x1 * x2 * t, ans = maFr(d ** 3, 6);
+    return kalk(false, hint("Priesečníky z rovnosti funkcií, potom ∫ (horná − dolná) dx.", { q: `Vypočítaj obsah plochy ohraničenej krivkami y = ${P} a y = ${L}.`, o: maUniq([ans, maFr(d ** 3, 3), maFr(d ** 2, 2), maFr(d ** 3, 2), maFr(d ** 3 + 6, 6)], 4), e: kroky(
+      `Priesečníky: ${P} = ${L} ⇒ ${maPoly([sg, -sg * (x1 + x2), sg * x1 * x2])} = 0 ⇒ x = ${maC(x1)}, x = ${maC(x2)}.`,
+      `Ktorá je hore: v x = ${maC(mid)} je parabola ${maC(pv)} a priamka ${maC(lv)}, hore je ${sg < 0 ? "parabola" : "priamka"}.`,
+      `Karta <b>Obsah plochy</b>: S = ∫<sub>${maC(x1)}</sub><sup>${maC(x2)}</sup> (${maPoly([-1, x1 + x2, -x1 * x2])}) dx, F(x) = ${maJoin([maMono(-1, 3, 3), maMono(x1 + x2, 2, 2), maMono(-x1 * x2, 1, 1)])}.`,
+      `S = F(${maC(x2)}) − F(${maC(x1)}) = ${maFr(G(x2), 6)} − ${maPar(maFr(G(x1), 6))} = ${ans}.`) })); },
+  () => { const V = rnd([
+      () => { const k = rnd([0.5, 2, -1, -0.5]), b = rnd([1, 1.5, 2, 3]), E = `e<sup>${k === -1 ? "−" : maC(k)}x</sup>`, pk = k < 0 ? `(${maC(k)})` : maC(k), ekb = Math.exp(k * b), v = (ekb - 1) / k;
+        return { q: `∫<sub>0</sub><sup>${maC(b)}</sup> ${E} dx`, v, w: [ekb / k, ekb - 1], s: [
+          `Karty <b>Základné integrály</b> a <b>Lineárna substitúcia</b>: F(x) = ${E}/${pk}.`,
+          `Karta <b>Newtonova–Leibnizova formula</b>: F(${maC(b)}) − F(0) = (e<sup>${maC(+(k * b).toFixed(2))}</sup> − e⁰)/${pk}.`,
+          `= (${num(ekb, 4)} − 1)/${pk} = ${num(v, 4)}.`] }; },
+      () => { const c = rnd([1, 2, 3]), a = rnd([0, 1]), b = rnd([2, 4, 5]), v = Math.log((b + c) / (a + c));
+        return { q: `∫<sub>${a}</sub><sup>${b}</sup> 1/(x + ${c}) dx`, v, w: [Math.log(b + c), 1 / (a + c) - 1 / (b + c)], s: [
+          `Karty <b>Základné integrály</b> (∫1/x dx = ln|x|) a <b>Lineárna substitúcia</b>: F(x) = ln|x + ${c}|.`,
+          `Karta <b>Newtonova–Leibnizova formula</b>: F(${b}) − F(${a}) = ln ${b + c} − ln ${a + c}${a + c === 1 ? ` = ln ${b + c}` : ` = ln(${b + c}/${a + c})`}.`,
+          `= ${num(v, 4)}.`] }; },
+      () => { const k = rnd([2, 3, 0.5]), b = rnd([0.4, 0.7, 1.2]), v = Math.sin(k * b) / k;
+        return { q: `∫<sub>0</sub><sup>${maC(b)}</sup> cos ${maC(k)}x dx`, v, w: [Math.sin(k * b), k * Math.sin(k * b)], s: [
+          `Karty <b>Základné integrály</b> a <b>Lineárna substitúcia</b>: F(x) = sin ${maC(k)}x/${maC(k)}.`,
+          `Karta <b>Newtonova–Leibnizova formula</b>: F(${maC(b)}) − F(0) = sin(${maC(+(k * b).toFixed(2))})/${maC(k)} − sin 0/${maC(k)}.`,
+          `V radiánoch: ${num(Math.sin(k * b), 4)}/${maC(k)} = ${num(v, 4)}.`] }; },
+      () => { const b = rnd([2, 3, 1.5, 4]), v = Math.atan(b) - Math.PI / 4;
+        return { q: `∫<sub>1</sub><sup>${maC(b)}</sup> 1/(1 + x²) dx`, v, w: [Math.atan(b), Math.atan(b) - 1], s: [
+          "Karta <b>Základné integrály</b>: F(x) = arctg x.",
+          `Karta <b>Newtonova–Leibnizova formula</b>: F(${maC(b)}) − F(1) = arctg ${maC(b)} − arctg 1 = arctg ${maC(b)} − π/4.`,
+          `V radiánoch: ${num(Math.atan(b), 4)} − ${num(Math.PI / 4, 4)} = ${num(v, 4)}.`] }; }
+    ])();
+    return kalk(true, hint("F(b) − F(a); goniometrické funkcie počítaj v radiánoch.", mk(`Vypočítaj ${V.q}.`, V.v, "", V.w, kroky(...V.s), 4))); },
+  () => { const kind = rnd(["inf", "inf", "exp", "zero"]), k = rnd([1, 2, 3, 4, 6]), opts = ans => maUniq([ans, "diverguje", maC(k), maFr(2 * k, 1), "0", maFr(k, 2)], 4);
+    if (kind === "exp") { const a = rnd([1, 2, 3, 4]), at = `${a === 1 ? "" : a}`, E = `e<sup>−${at}x</sup>`, ans = maFr(k, a);
+      return kalk(false, hint("Nekonečná hranica: integruj do t a urob limitu t → ∞.", { q: `Vypočítaj ∫<sub>0</sub><sup>∞</sup> ${k === 1 ? "" : k}${E} dx.`, o: opts(ans), e: kroky(
+        "Karta <b>Nevlastný integrál – nekonečná hranica</b>: ∫<sub>0</sub><sup>∞</sup> = lim<sub>t→∞</sub> ∫<sub>0</sub><sup>t</sup>.",
+        `Karta <b>Lineárna substitúcia</b>: F(x) = ${maK(-k, a)}${E}.`,
+        `∫<sub>0</sub><sup>t</sup> = F(t) − F(0) = ${maK(-k, a)}e<sup>−${at}t</sup> + ${ans}.`,
+        `lim<sub>t→∞</sub> e<sup>−${at}t</sup> = 0 (karta <b>Limity na krajoch</b>), integrál konverguje k ${ans}.`) })); }
+    const inf = kind === "inf", [p, ps] = inf ? rnd([[2, "x²"], [3, "x³"], [4, "x⁴"], [1, "x"], [0.5, "√x"]]) : rnd([[0.5, "√x"], [0.5, "√x"], [1, "x"], [2, "x²"]]), conv = inf ? p > 1 : p < 1, ans = conv ? (inf ? maFr(k, p - 1) : maFr(2 * k, 1)) : "diverguje";
+    const [kk, dd] = (maFr(k, Math.max(p - 1, 1)) + "/1").split("/"), dn = p > 1 ? `${dd === "1" ? "" : dd}x${p - 1 > 1 ? sup(p - 1) : ""}` : "", F = p === 1 ? `${k === 1 ? "" : k + "·"}ln x` : p === 0.5 ? `${2 * k}√x` : `−${kk}/${dd === "1" ? dn : `(${dn})`}`, Ft = F.replace(/x/g, "t");
+    const prim = `Primitívna funkcia: ${p === 1 ? `∫${k}/x dx = ${F}` : p === 0.5 ? `${k}/√x = ${k === 1 ? "" : k}x<sup>−1/2</sup>, F(x) = ${F}` : `${k}/${ps} = ${k === 1 ? "" : k}x<sup>−${p}</sup>, F(x) = ${k === 1 ? "" : k}x<sup>−${p - 1}</sup>/(−${p - 1}) = ${F}`} (karta <b>Základné integrály</b>).`;
+    if (inf) return kalk(false, hint("Nekonečná hranica: integruj do t a urob limitu t → ∞.", { q: `Vypočítaj ∫<sub>1</sub><sup>∞</sup> ${k}/${ps} dx.`, o: opts(ans), e: kroky(
+      "Karta <b>Nevlastný integrál – nekonečná hranica</b>: ∫<sub>1</sub><sup>∞</sup> = lim<sub>t→∞</sub> ∫<sub>1</sub><sup>t</sup>.",
+      prim,
+      `∫<sub>1</sub><sup>t</sup> = F(t) − F(1) = ${p === 1 ? `${Ft} − 0` : p === 0.5 ? `${Ft} − ${2 * k}` : `${Ft} + ${ans}`}.`,
+      conv ? `lim<sub>t→∞</sub>: prvý člen → 0, integrál konverguje k ${ans} (karta <b>Integrály 1/xᵖ</b>: p = ${p} &gt; 1).` : `lim<sub>t→∞</sub> ${p === 1 ? "ln t" : "√t"} = ∞, integrál diverguje (karta <b>Integrály 1/xᵖ</b>: p = ${maC(p)} ≤ 1).`) }));
+    return kalk(false, hint("Funkcia nie je ohraničená v nule: integruj od t a urob limitu t → 0⁺.", { q: `Vypočítaj ∫<sub>0</sub><sup>1</sup> ${k}/${ps} dx.`, o: opts(ans), e: kroky(
+      "Karta <b>Nevlastný integrál – neohraničená funkcia</b>: funkcia nie je ohraničená v bode 0, ∫<sub>0</sub><sup>1</sup> = lim<sub>t→0⁺</sub> ∫<sub>t</sub><sup>1</sup>.",
+      prim,
+      `∫<sub>t</sub><sup>1</sup> = F(1) − F(t) = ${p === 1 ? `0 − ${Ft}` : p === 0.5 ? `${2 * k} − ${Ft}` : `−${k} + ${k}/t`}.`,
+      conv ? `lim<sub>t→0⁺</sub> √t = 0, integrál konverguje k ${ans} (karta <b>Integrály 1/xᵖ</b>: p = 0,5 &lt; 1).` : `lim<sub>t→0⁺</sub> ${p === 1 ? "(−ln t)" : "1/t"} = ∞, integrál diverguje (karta <b>Integrály 1/xᵖ</b>: p = ${p} ≥ 1).`) })); },
+  () => { const V = rnd([
+      () => { const b = rnd([0.5, 1.5, 2, 2.5]), eb = Math.exp(b), v = (b - 1) * eb + 1, B = maC(b);
+        return { q: `∫<sub>0</sub><sup>${B}</sup> x·eˣ dx`, v, w: [b * eb, (b - 1) * eb], s: [
+          "Karta <b>Per partes v určitom integráli</b>: u = x, v′ = eˣ; u′ = 1, v = eˣ.",
+          `[x·eˣ]<sub>0</sub><sup>${B}</sup> − ∫<sub>0</sub><sup>${B}</sup> eˣ dx = ${B}·e<sup>${B}</sup> − 0 − (e<sup>${B}</sup> − 1).`,
+          `= (${B} − 1)·e<sup>${B}</sup> + 1 = ${num(v, 4)}.`] }; },
+      () => { const b = rnd([2, 3, 5, 1.5]), v = b * Math.log(b) - b + 1, B = maC(b);
+        return { q: `∫<sub>1</sub><sup>${B}</sup> ln x dx`, v, w: [b * Math.log(b) - b, b * Math.log(b)], s: [
+          "Karta <b>Per partes v určitom integráli</b>: ln x = 1·ln x, u = ln x, v′ = 1; u′ = 1/x, v = x.",
+          `[x·ln x]<sub>1</sub><sup>${B}</sup> − ∫<sub>1</sub><sup>${B}</sup> 1 dx = ${B}·ln ${B} − 1·ln 1 − (${B} − 1).`,
+          `= ${num(v, 4)}.`] }; },
+      () => { const b = rnd([1, 2, 0.5, 2.5]), sn = rnd([true, false]), v = sn ? Math.sin(b) - b * Math.cos(b) : Math.cos(b) + b * Math.sin(b) - 1, B = maC(b);
+        return { q: `∫<sub>0</sub><sup>${B}</sup> x·${sn ? "sin" : "cos"} x dx`, v, w: sn ? [-b * Math.cos(b), Math.sin(b)] : [b * Math.sin(b), Math.cos(b) + b * Math.sin(b)], s: sn ? [
+          "Karta <b>Per partes v určitom integráli</b>: u = x, v′ = sin x; u′ = 1, v = −cos x.",
+          `[−x·cos x]<sub>0</sub><sup>${B}</sup> + ∫<sub>0</sub><sup>${B}</sup> cos x dx = −${B}·cos ${B} + sin ${B}.`,
+          `V radiánoch: ${num(v, 4)}.`] : [
+          "Karta <b>Per partes v určitom integráli</b>: u = x, v′ = cos x; u′ = 1, v = sin x.",
+          `[x·sin x]<sub>0</sub><sup>${B}</sup> − ∫<sub>0</sub><sup>${B}</sup> sin x dx = ${B}·sin ${B} + [cos x]<sub>0</sub><sup>${B}</sup> = ${B}·sin ${B} + cos ${B} − 1.`,
+          `V radiánoch: ${num(v, 4)}.`] }; }
+    ])();
+    return kalk(true, hint("Per partes s hranicami: [u·v] − ∫u′·v dx.", mk(`Vypočítaj ${V.q}.`, V.v, "", V.w, kroky(...V.s), 4))); },
+  () => { const plus = rnd([true, false]), k = rnd([1, 2, 3]), K = k === 1 ? "" : k, [d, u2, us] = rnd(plus ? [[9, 16, "4"], [16, 9, "3"], [36, 64, "8"], [64, 36, "6"], [1, 3, "√3"], [4, 5, "√5"], [9, 7, "√7"], [1, 8, "2√2"]] : [[4, 3, "√3"], [25, 9, "3"], [25, 16, "4"], [100, 36, "6"], [100, 64, "8"], [169, 25, "5"], [169, 144, "12"]]);
+    const T = plus ? u2 + d : d - u2, hi = Math.sqrt(plus ? T : d), lo = Math.sqrt(plus ? d : T), ans = maC(k * (hi - lo)), rad = plus ? `x² + ${d}` : `${d} − x²`, Kd = K ? K + "·" : "";
+    return kalk(false, hint(`Substitúcia t = ${rad}; nezabudni prepočítať hranice.`, { q: `Vypočítaj ∫<sub>0</sub><sup>${us}</sup> ${K}x/√(${rad}) dx.`, o: maUniq([ans, maC(k * (hi + lo)), maC(k * hi), maC(2 * k * (hi - lo)), maC(k * (hi * hi - lo * lo)), maC(k * (hi - lo) + 1), maC(k * (hi - lo) / 2), maC(k * (hi * hi + lo * lo))], 4), e: kroky(
+      `Karta <b>Substitúcia v určitom integráli</b>: t = ${rad}, dt = ${plus ? "" : "−"}2x dx, teda x dx = ${plus ? "" : "−"}dt/2.`,
+      `Nové hranice: x = 0 → t = ${d}; x = ${us} → t = ${plus ? `${u2} + ${d}` : `${d} − ${u2}`} = ${T}.`,
+      plus ? `∫<sub>${d}</sub><sup>${T}</sup> ${k}/(2√t) dt = ${Kd}[√t]<sub>${d}</sub><sup>${T}</sup>, lebo ∫t<sup>−1/2</sup> dt = 2√t (karta <b>Základné integrály</b>).` : `∫<sub>${d}</sub><sup>${T}</sup> −${k}/(2√t) dt = ∫<sub>${T}</sub><sup>${d}</sup> ${k}/(2√t) dt = ${Kd}[√t]<sub>${T}</sub><sup>${d}</sup> (výmena hraníc zmení znamienko; ∫t<sup>−1/2</sup> dt = 2√t).`,
+      `${Kd}(${hi} − ${lo}) = ${ans}.`) })); }
+ ],
+ l10: [
+  () => { const q = rnd([2, 3, 4, 5]), p = rnd([-2, -1, 1, 2, 3].filter(v => Math.abs(v) < q)), s = rnd([0, 1]), c = rnd([1, 2, 3]), Q = maFr(p, q), C = c === 1 ? "" : c + "·";
+    const term = p === 1 ? `${c}/${q}ⁿ` : p === -1 ? `${C}(−1)ⁿ/${q}ⁿ` : `${C}(${Q})ⁿ`, first = s ? maFr(c * p, q) : maC(c), ans = maFr(c * (s ? p : q), q - p);
+    return kalk(false, hint("Geometrický rad: súčet = prvý člen/(1 − q).", { q: `Vypočítaj súčet Σ<sub>n=${s}</sub><sup>∞</sup> ${term}.`, o: maUniq([ans, maFr(c * (s ? q : p), q - p), maFr(c * q, q + p), "diverguje", maFr(c * (q - p), q)], 4), e: kroky(
+      `Karta <b>Geometrický rad</b>: kvocient q = ${Q}, |q| &lt; 1, rad konverguje.`,
+      `Prvý člen (n = ${s}): ${s ? `${C}(${Q})¹ = ${first}` : `${C}(${Q})⁰ = ${first}`}.`,
+      `Súčet = prvý člen/(1 − q) = ${first}/(1 − (${Q})) = ${first}/(${maFr(q - p, q)}) = ${ans}.`) })); },
+  () => { const k = rnd([1, 2, 3]), c = rnd([1, 2, 3, 4, 6]), H = [[1, 1], [3, 2], [11, 6]][k - 1], Hs = ["1", "1 + 1/2", "1 + 1/2 + 1/3"][k - 1], ans = maFr(c * H[0], k * H[1]), ck = maFr(c, k), cp = ck.includes("/") ? `(${ck})` : ck, den = rnd([`n(n + ${k})`, `n² + ${k === 1 ? "" : k}n`]);
+    return kalk(false, hint("Rozlož člen na rozdiel dvoch zlomkov, v čiastočnom súčte sa vnútorné členy odčítajú.", { q: `Vypočítaj súčet Σ<sub>n=1</sub><sup>∞</sup> ${c}/(${den}).`, o: maUniq([ans, ck, maFr(c * H[0], H[1]), "diverguje", maFr(c, k + 1), maFr(2 * c * H[0], k * H[1])], 4), e: kroky(
+      `Karta <b>Teleskopický rad</b>: ${c}/(n(n + ${k})) = ${cp}·(1/n − 1/(n + ${k})).`,
+      `V sₙ sa každý člen −1/(n + ${k}) odčíta s kladným členom o ${k} ďalej. Zostanú kladné ${Hs} a ${k === 1 ? "jeden záporný člen" : k + " záporné členy"} na konci, tie idú k 0.`,
+      `Karta <b>Číselný rad a čiastočný súčet</b>: lim sₙ = ${cp}·(${Hs}) = ${ans}.`) })); },
+  () => { const kind = rnd(["np", "an", "fact", "factInv"]), m = rnd([2, 3, 4, 5]), p = rnd([1, 2, 3, 5]), P = p > 1 ? sup(p) : "", P1 = sup(p + 1);
+    const V = {
+      np: { t: `n${P}/${m}ⁿ`, q: maFr(1, m), c: true, s: [`aₙ₊₁/aₙ = ((n + 1)${P}/${m}<sup>n+1</sup>)·(${m}ⁿ/n${P}) = ((n + 1)/n)${P}·1/${m}.`, `(n + 1)/n → 1 (karta <b>Limity v kritériách</b>), teda q = 1/${m}.`] },
+      an: { t: `${m}ⁿ/n${P1}`, q: maC(m), c: false, s: [`aₙ₊₁/aₙ = (${m}<sup>n+1</sup>/(n + 1)${P1})·(n${P1}/${m}ⁿ) = ${m}·(n/(n + 1))${P1}.`, `n/(n + 1) → 1 (karta <b>Limity v kritériách</b>), teda q = ${m}.`] },
+      fact: { t: `${m}ⁿ/n!`, q: "0", c: true, s: [`aₙ₊₁/aₙ = (${m}<sup>n+1</sup>/(n + 1)!)·(n!/${m}ⁿ) = ${m}/(n + 1), lebo (n + 1)!/n! = n + 1.`, `${m}/(n + 1) → 0, teda q = 0.`] },
+      factInv: { t: `n!/${m}ⁿ`, q: "∞", c: false, s: [`aₙ₊₁/aₙ = ((n + 1)!/${m}<sup>n+1</sup>)·(${m}ⁿ/n!) = (n + 1)/${m}, lebo (n + 1)!/n! = n + 1.`, `(n + 1)/${m} → ∞, teda q = ∞.`] } }[kind];
+    const ans = `q = ${V.q}, ${V.c ? "konverguje" : "diverguje"}`;
+    return kalk(false, hint("Vypočítaj limitu podielu aₙ₊₁/aₙ a porovnaj s 1.", { q: `Rozhodni podielovým kritériom o konvergencii radu Σ<sub>n=1</sub><sup>∞</sup> ${V.t}.`, o: maUniq([ans, "q = 1, nerozhodne", `q = ${maC(m)}, diverguje`, `q = ${maFr(1, m)}, konverguje`, "q = 0, konverguje", "q = ∞, diverguje"], 4), e: kroky(
+      "Karta <b>Podielové kritérium</b>: q = lim aₙ₊₁/aₙ.",
+      ...V.s,
+      `q ${V.c ? "&lt; 1 ⇒ rad konverguje" : "&gt; 1 ⇒ rad diverguje"}.`) })); },
+  () => { const p = rnd([0, 1, 2]), R = rnd([1, 2, 3, 4, 5]), x0 = rnd([-3, -2, -1, 0, 1, 2]), L = maC(x0 - R), U = maC(x0 + R), X = x0 ? `(${maPoly([1, -x0])})ⁿ` : "xⁿ", np = ["", "n", "n²"][p], den = R === 1 ? np : np ? `${np}·${R}ⁿ` : `${R}ⁿ`, term = den ? `${X}/${den.includes("·") ? `(${den})` : den}` : X;
+    const iv = (l, r) => `${l}${L}, ${U}${r} · ${L} ${l === "⟨" ? "patrí" : "nepatrí"}, ${U} ${r === "⟩" ? "patrí" : "nepatrí"}`, br = [["(", ")"], ["⟨", ")"], ["⟨", "⟩"], ["(", "⟩"]], ans = iv(...br[p]), an = R === 1 ? ["1", "1/n", "1/n²"][p] : ["1/", "1/(n·", "1/(n²·"][p] + `${R}ⁿ` + (p ? ")" : ""), rs = ["", "(n + 1)/n", "((n + 1)/n)²"][p], ratio = R === 1 ? (rs || "1") : rs ? `${R}·${rs}` : `${R}`;
+    return kalk(false, hint("Polomer z lim |aₙ/aₙ₊₁|, potom oba krajné body dosaď a vyšetri zvlášť.", { q: `Urči obor konvergencie mocninného radu Σ<sub>n=1</sub><sup>∞</sup> ${term}.`, o: [ans].concat(br.filter((_, i) => i !== p).map(b => iv(...b))), e: kroky(
+      `Karta <b>Polomer konvergencie</b>: aₙ = ${an}, |aₙ/aₙ₊₁| = ${ratio} → R = ${R}.`,
+      `Stred x₀ = ${maC(x0)}, rad konverguje na (${L}, ${U}).`,
+      `Karta <b>Obor konvergencie</b>: x = ${U} dá Σ${["1", "1/n", "1/n²"][p]}, ${["diverguje (člen nejde k 0)", "harmonický rad, diverguje", "konverguje (p = 2 &gt; 1)"][p]}.`,
+      `x = ${L} dá Σ(−1)ⁿ${["", "/n", "/n²"][p]}, ${["diverguje (člen nejde k 0)", "konverguje podľa Leibniza", "konverguje absolútne"][p]}.`,
+      `Obor konvergencie ${ans.split(" · ")[0]}.`) })); },
+  () => { const kind = rnd(["ln", "ln", "n", "alt"]), [pp, qq] = rnd(kind === "alt" ? [[1, 2], [1, 3], [1, 4], [2, 3], [3, 4], [1, 5], [2, 5]] : [[1, 2], [1, 3], [1, 4], [2, 3], [3, 4], [1, 5], [2, 5], [-1, 2], [-1, 3]]), x = pp / qq, X = maFr(pp, qq), Xp = `(${X})`;
+    const V = {
+      ln: { t: pp === 1 ? `1/(n·${qq}ⁿ)` : `${Xp}ⁿ/n`, v: -Math.log(1 - x), w: [Math.log(1 + x), x / (1 - x)], s: ["Karta <b>Súčet cez geometrický rad</b>: Σ<sub>n=1</sub><sup>∞</sup> xⁿ/n = −ln(1 − x) pre |x| &lt; 1.", `Tu x = ${X}${pp === 1 ? `, lebo 1/(n·${qq}ⁿ) = (1/${qq})ⁿ/n` : ""}.`, `Súčet = −ln(1 − ${Xp}) = −ln(${maFr(qq - pp, qq)}) = ${num(-Math.log(1 - x), 4)}.`] },
+      n: { t: pp === 1 ? `n/${qq}ⁿ` : `n·${Xp}ⁿ`, v: x / (1 - x) ** 2, w: [x / (1 - x), 1 / (1 - x) ** 2], s: ["Karta <b>Súčet cez geometrický rad</b>: Σ<sub>n=1</sub><sup>∞</sup> n·xⁿ = x/(1 − x)² pre |x| &lt; 1.", `Tu x = ${X}.`, `Súčet = ${Xp}/(1 − ${Xp})² = ${Xp}/(${maFr(qq - pp, qq)})² = ${num(x / (1 - x) ** 2, 4)}.`] },
+      alt: { t: pp === 1 ? `(−1)<sup>n+1</sup>/(n·${qq}ⁿ)` : `(−1)<sup>n+1</sup>·${Xp}ⁿ/n`, v: Math.log(1 + x), w: [-Math.log(1 - x), x / (1 + x)], s: ["Karta <b>Súčet cez geometrický rad</b>: Σ<sub>n=1</sub><sup>∞</sup> (−1)<sup>n+1</sup>xⁿ/n = ln(1 + x) pre |x| &lt; 1.", `Tu x = ${X}.`, `Súčet = ln(1 + ${Xp}) = ln(${maFr(qq + pp, qq)}) = ${num(Math.log(1 + x), 4)}.`] } }[kind];
+    return kalk(true, hint("Rozpoznaj rad odvodený od geometrického radu a dosaď x.", mk(`Vypočítaj súčet Σ<sub>n=1</sub><sup>∞</sup> ${V.t}.`, V.v, "", V.w, kroky(...V.s), 4))); },
+  () => { const kind = rnd(["abs", "abs", "neabs", "neabs", "div"]), c = rnd([1, 2, 3]), m = rnd([2, 3, 4]);
+    const V = {
+      abs: rnd([
+        { t: "1/n²", r: "Σ1/n² konverguje (karta <b>Rad Σ1/nᵖ</b>, p = 2 &gt; 1)" },
+        { t: "1/n³", r: "Σ1/n³ konverguje (karta <b>Rad Σ1/nᵖ</b>, p = 3 &gt; 1)" },
+        { t: `1/(2n + ${c})²`, r: `1/(2n + ${c})² ≤ 1/n² a Σ1/n² konverguje (karty <b>Porovnávacie kritérium</b> a <b>Rad Σ1/nᵖ</b>)` },
+        { t: `1/${m}ⁿ`, r: `geometrický rad s q = 1/${m}, |q| &lt; 1, konverguje (karta <b>Geometrický rad</b>)` }]),
+      neabs: rnd([
+        { t: "1/n", r: "Σ1/n je harmonický rad, diverguje (karta <b>Rad Σ1/nᵖ</b>)" },
+        { t: "1/√n", r: "1/√n ≥ 1/n a Σ1/n diverguje (karty <b>Porovnávacie kritérium</b> a <b>Rad Σ1/nᵖ</b>)" },
+        { t: `1/(n + ${c})`, r: `1/(n + ${c}) ≥ 1/(${c + 1}n) a Σ1/(${c + 1}n) diverguje (karty <b>Porovnávacie kritérium</b> a <b>Rad Σ1/nᵖ</b>)` },
+        { t: `1/√(n + ${c})`, r: `1/√(n + ${c}) ≥ 1/(n + ${c}) ≥ 1/(${c + 1}n) a Σ1/(${c + 1}n) diverguje (karty <b>Porovnávacie kritérium</b> a <b>Rad Σ1/nᵖ</b>)` },
+        { t: `n/(n² + ${c === 3 ? 1 : c})`, r: `n/(n² + ${c === 3 ? 1 : c}) ≥ 1/(${(c === 3 ? 1 : c) + 1}n) a Σ1/(${(c === 3 ? 1 : c) + 1}n) diverguje (karty <b>Porovnávacie kritérium</b> a <b>Rad Σ1/nᵖ</b>)` }]),
+      div: rnd([
+        { t: `${c === 1 ? "" : c}n/(${m}n + ${c})`, l: maFr(c, m) },
+        { t: `${c === 1 ? "" : c}n/(${m}n − 1)`, l: maFr(c, m) },
+        { t: `(n + ${c})/(${m}n)`, l: maFr(1, m) }]) }[kind];
+    const OPT = ["konverguje absolútne", "konverguje neabsolútne", "diverguje, členy nejdú k 0", "diverguje, lebo Σ|aₙ| diverguje"], ans = OPT[["abs", "neabs", "div"].indexOf(kind)];
+    return kalk(false, hint("Najprv nutná podmienka, potom Σ|aₙ|, nakoniec Leibniz.", { q: `Ako konverguje rad Σ<sub>n=1</sub><sup>∞</sup> (−1)ⁿ${V.t.startsWith("1/") ? V.t.slice(1) : "·" + V.t}?`, o: [ans].concat(OPT.filter(x => x !== ans)), e: kind === "div" ? kroky(
+      `Karta <b>Nutná podmienka</b>: |aₙ| = ${V.t} → ${V.l} ≠ 0 (karta <b>Limity v kritériách</b>).`,
+      "Členy nejdú k 0, rad diverguje. Leibniz ani Σ|aₙ| tu netreba.") : kind === "abs" ? kroky(
+      `Karta <b>Absolútna konvergencia</b>: Σ|aₙ| = Σ${V.t}.`,
+      `${V.r[0].toUpperCase() + V.r.slice(1)}.`,
+      "Σ|aₙ| konverguje, rad konverguje absolútne.") : kroky(
+      `Karta <b>Leibnizovo kritérium</b>: aₙ = ${V.t} je kladné, klesá a ide k 0, rad konverguje.`,
+      `Karta <b>Absolútna konvergencia</b>: Σ|aₙ| = Σ${V.t}; ${V.r}.`,
+      "Rad konverguje, ale nie absolútne: konverguje neabsolútne.") })); }
  ]
 };
