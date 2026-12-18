@@ -24,7 +24,7 @@ try {
 } catch (e) {}
 function persist(){ try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} }
 
-let ui = { route: "mapa", tab: "teoria", quiz: null, open: [], sel: [], cnt: 10 };
+let ui = { route: "mapa", tab: "teoria", quiz: null, open: [], sel: [], cnt: 10, find: "", wrongs: false };
 const app = document.getElementById("app");
 
 function subj(){ return SUBJECTS.find(s => s.id === save.subject) || SUBJECTS[0]; }
@@ -75,14 +75,16 @@ function drawBoss(ci){
   take(pool, nGen).forEach(p => { const id = gid(p[0], p[1]); gen[id] = p[0].gen[p[1]](); ids.push(id); });
   return { ids, gen };
 }
-/* vlastný tréning: n otázok z vybraných levelov */
+/* vlastný tréning: n otázok z vybraných levelov aj s ich otázkami zo skúšobného testu; n = "all" je drill, každá otázka raz */
 function drawCustom(sel, n){
   const s = subj(), gen = {}; let ids = [];
   s.levels.filter(l => sel.includes(l.id)).forEach(l => {
     l.quiz.forEach((q, i) => ids.push(l.id + ":" + i));
     l.gen.forEach((f, k) => { const id = gid(l, k); gen[id] = f(); ids.push(id); });
   });
-  ids = take(ids, n); Object.keys(gen).forEach(k => { if (!ids.includes(k)) delete gen[k]; });
+  s.boss.forEach((q, i) => { if (q.lv && sel.includes(q.lv)) ids.push("boss:" + i); });
+  if (n !== "all") ids = take(ids, n);
+  Object.keys(gen).forEach(k => { if (!ids.includes(k)) delete gen[k]; });
   return { ids, gen };
 }
 /* skúšanie vzorcov: k názvu vybrať správny vzorec spomedzi vzorcov toho istého levelu */
@@ -122,6 +124,27 @@ function drawRep(){
   });
   return { ids, gen };
 }
+/* hľadanie: text bez HTML, diakritiky a veľkých písmen; NFKD zmení aj x² na x2 a aₙ na an */
+function plain(t){ return t.replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+/* všetky otázky a karty Vzorce predmetu so štítkom levelu */
+function findItems(){
+  const s = subj(), tag = lv => { const i = s.levels.findIndex(l => l.id === lv); return `L${i + 1} · ${s.levels[i].title}`; }, out = [];
+  s.levels.forEach(l => {
+    l.quiz.forEach(q => out.push({ tag: tag(l.id), q }));
+    l.formulas.forEach(f => out.push({ tag: tag(l.id) + " · vzorec", f }));
+  });
+  s.boss.forEach(q => out.push({ tag: q.lv ? tag(q.lv) + " · skúšobný test" : "Skúšobný test", q }));
+  return out;
+}
+function findText(x){ return plain(x.q ? [x.q.q, x.q.o[0], x.q.e].concat(ui.wrongs ? x.q.o.slice(1) : []).join(" ") : [x.f.n, x.f.f, x.f.w].concat(x.f.x || [], (x.f.v || []).flat()).join(" ")); }
+function findCard(x){
+  if (x.f) return `<div class="fcard"><span class="muted small">${x.tag}</span><span class="n">${x.f.n}</span><span class="f">${x.f.f}</span>${forms(x.f)}<span class="w">${x.f.v ? "<b>Na čo:</b> " : ""}${x.f.w}</span>${varList(x.f)}</div>`;
+  return `<div class="card miss"><span class="muted small">${x.tag}</span><p><b>${x.q.q}</b></p><p class="a">${x.q.o[0]}</p>${ui.wrongs ? x.q.o.slice(1).map(o => `<p class="wrong">✗ ${o}</p>`).join("") : ""}<p class="small">${x.q.e}</p></div>`;
+}
+function findResults(){
+  const words = plain(ui.find).split(/\s+/).filter(Boolean), hits = findItems().filter(x => { const t = findText(x); return words.every(w => t.includes(w)); });
+  return `<p class="muted small" aria-live="polite">${words.length ? "Nájdené: " + hits.length : "Všetko: " + hits.length}</p>` + (hits.length ? hits.map(findCard).join("") : `<div class="card"><p>Nič sa nenašlo. Skús iné alebo menej slov.</p></div>`);
+}
 function drawMiss(){ const d = sd(); return { ids: d.miss.filter(x => getQ(x)), gen: Object.assign({}, d.gq) }; }
 function qMax(z){ return z.items.reduce((a, it) => a + (getQ(it.id).b ? 20 : 10), 0); }
 function nextBtn(z){
@@ -137,6 +160,7 @@ function render(){
   if (r === "kviz" && ui.quiz) return renderQuiz();
   if (r === "chyby") return renderMiss();
   if (r === "trening") return renderTrening();
+  if (r === "hladanie") return renderFind();
   const lvl = subj().levels.find(l => l.id === r);
   if (lvl) return renderLevel(lvl);
   if (lvl) ui.route = "mapa";
@@ -190,8 +214,10 @@ function renderMap(){
   const due = repDue().length, later = Object.keys(d.rep).length - due;
   h += `<div class="card row spread"><div><h3>Opakovanie na dnes</h3><p class="muted small">${due ? due + " otázok čaká" : later ? "Dnes nič nečaká. Naplánované na ďalšie dni: " + later + "." : "Zatiaľ prázdne. Pokazená otázka sa sem vráti hneď, na druhý deň a po troch dňoch."}</p></div>
         ${due ? `<button class="btn" data-act="rep">Spustiť</button>` : ""}</div>`;
-  h += `<div class="card row spread"><div><h3>Vlastný tréning</h3><p class="muted small">Vyber si témy a počet otázok. Bez vplyvu na odomykanie levelov.</p></div>
+  h += `<div class="card row spread"><div><h3>Vlastný tréning</h3><p class="muted small">Vyber si témy a počet otázok, alebo drill: všetky otázky raz. Bez vplyvu na odomykanie levelov.</p></div>
         <button class="btn sec" data-act="go" data-id="trening">Nastaviť</button></div>`;
+  h += `<div class="card row spread"><div><h3>Hľadanie</h3><p class="muted small">Otázky so správnou odpoveďou a karty Vzorce celého predmetu. Diakritika nevadí.</p></div>
+        <button class="btn sec" data-act="go" data-id="hladanie">Hľadať</button></div>`;
   h += `<div class="card row spread"><div><h3>Denník chýb</h3><p class="muted small">${d.miss.length ? d.miss.length + " otázok na zopakovanie" : "Zatiaľ prázdny. Sem padnú otázky, v ktorých sa pomýliš."}</p></div>
         <button class="btn sec" data-act="go" data-id="chyby">Otvoriť</button></div>`;
   h += `<div class="card small"><h3>Pravidlá</h3><p class="muted">Správna odpoveď dáva 10 XP, boss otázka 20 XP. Výklad a vzorce všetkých levelov sú otvorené. ${s.open ? "Kvízy aj skúšobný test sú otvorené hneď, bez odomykania." : "Kvíz ďalšieho levelu sa odomkne, keď kvíz predošlého spravíš aspoň na 75 %."} 100 % v jednom pokuse bez nápovedy je zlatá značka „zvládnuté“. Skúšobný test ${s.open ? "" : "kapitoly sa odomkne, keď máš kvízy všetkých jej levelov aspoň na 75 %, a "}beží na čas, bez vysvetlení počas testu. Kvíz môžeš opakovať, koľkokrát chceš, a v každom kvíze sa môžeš vrátiť na predošlé otázky. Nápoveda v kvíze ukáže postup, správna odpoveď s ňou dá polovicu XP a neráta sa do 100 %. Pokazená otázka sa vráti v Opakovaní na dnes: hneď, na druhý deň a po troch dňoch. Po troch správnych odpovediach z neho vypadne.</p></div>`;
@@ -263,7 +289,7 @@ function renderQuiz(){
   let h = `<button class="back" data-act="quit">← Ukončiť</button>
     <div class="card q pop">
       <div class="row spread meta"><span>${title} · otázka ${z.i + 1}/${z.items.length}</span><span class="num" id="timer">${z.kind === "boss" && z.end ? clock(z.end - Date.now()) : z.right + " správne"}</span></div>
-      <div class="qnav">${z.items.map((x, k) => qnButton(z, x, k)).join("")}</div>
+      ${z.items.length > 30 ? `<div class="row"><button class="btn sec" data-act="goq" data-id="${z.i - 1}" ${z.i === 0 ? "disabled" : ""}>← Predošlá</button><div class="xpbar grow" role="img" aria-label="Otázka ${z.i + 1} z ${z.items.length}"><i style="width:${Math.round(100 * (z.i + 1) / z.items.length)}%"></i></div></div>` : `<div class="qnav">${z.items.map((x, k) => qnButton(z, x, k)).join("")}</div>`}
       ${q.b ? `<span><span class="tag">BOSS · dvojnásobné body</span></span>` : ""}
       ${q.calc === undefined ? "" : `<span><span class="tag ${q.calc ? "tag-kalk" : "tag-nokalk"}" data-calc="${q.calc ? "on" : "off"}">${q.calc ? "S kalkulačkou" : "Bez kalkulačky"}</span></span>`}
       <p class="text">${q.q}</p>
@@ -314,7 +340,7 @@ function renderResult(){
   }
   if (z.hinted) h += `<p class="muted small">S nápovedou: ${z.hinted}. Tieto otázky sa vrátia v opakovaní, aby si ich skúsil sám.</p>`;
   if (z.wrong.length && z.kind !== "chyby") h += `<p class="muted small">${z.wrong.length} otázok je v denníku chýb.</p>`;
-  h += nextBtn(z) + (z.wrong.length ? `<button class="btn wide" data-act="retrywrong">Precvičiť len chybné otázky (${z.wrong.length})</button>` : "") + `<div class="row">${(z.kind === "chyby" && !sd().miss.length) || (z.kind === "opak" && !repDue().length) ? "" : `<button class="btn" data-act="again">Skúsiť znova</button>`}
+  h += nextBtn(z) + (z.wrong.length ? `<button class="btn wide" data-act="retrywrong">Precvičiť len chybné otázky (${z.wrong.length})</button>` : "") + `<div class="row">${(z.kind === "chyby" && !sd().miss.length) || (z.kind === "opak" && !repDue().length) ? "" : `<button class="btn" data-act="again">${z.kind === "vlastny" && ui.cnt === "all" ? "Ďalšie kolo" : "Skúsiť znova"}</button>`}
     ${sd().miss.length ? `<button class="btn sec" data-act="go" data-id="chyby">Denník chýb</button>` : ""}
     <button class="btn sec" data-act="go" data-id="mapa">Mapa levelov</button></div></div>`;
   app.innerHTML = h;
@@ -332,14 +358,22 @@ function renderMiss(){
   app.innerHTML = h;
 }
 
+function renderFind(){
+  const v = ui.find.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  app.innerHTML = `<button class="back" data-act="go" data-id="mapa">← Mapa levelov</button><h1>Hľadanie</h1>
+    <div class="findbar"><input id="find" class="find-in" type="search" placeholder="Hľadaj v otázkach a vzorcoch" aria-label="Hľadaj v otázkach a vzorcoch" autocomplete="off" value="${v}">
+    <button class="chip" aria-pressed="${ui.wrongs}" data-act="wrongs">Aj nesprávne možnosti</button></div>
+    <div id="found" class="found">${findResults()}</div>`;
+}
+
 function renderTrening(){
   const s = subj(), ok = ui.sel.length > 0;
   let h = `<button class="back" data-act="go" data-id="mapa">← Mapa levelov</button><h1>Vlastný tréning</h1>
     <div class="card q"><h3>Témy</h3><div class="chips">` +
     s.levels.map((l, i) => `<button class="chip" aria-pressed="${ui.sel.includes(l.id)}" data-act="sel" data-id="${l.id}">L${i + 1} · ${l.title}</button>`).join("") +
-    `</div><h3>Počet otázok</h3><div class="chips">` +
-    [10, 20, 30].map(n => `<button class="chip" aria-pressed="${ui.cnt === n}" data-act="cnt" data-id="${n}">${n}</button>`).join("") +
-    `</div><p class="muted small">${ok ? "Otázky sa vylosujú z vybraných tém vrátane počítacích úloh s novými číslami." : "Vyber aspoň jednu tému."}</p>
+    `</div><button class="btn sec" data-act="selall">${ui.sel.length === s.levels.length ? "Zrušiť výber" : "Vybrať všetky témy"}</button><h3>Počet otázok</h3><div class="chips">` +
+    [10, 20, 30, "all"].map(n => `<button class="chip" aria-pressed="${ui.cnt === n}" data-act="cnt" data-id="${n}">${n === "all" ? "Všetky" : n}</button>`).join("") +
+    `</div><p class="muted small">${!ok ? "Vyber aspoň jednu tému." : ui.cnt === "all" ? `Drill: každá otázka z vybraných tém raz v náhodnom poradí, počítacie úlohy s novými číslami. Spolu ${drawCustom(ui.sel, "all").ids.length} otázok, po poslednej môžeš spustiť ďalšie kolo.` : "Otázky sa vylosujú z vybraných tém vrátane počítacích úloh s novými číslami."}</p>
     <button class="btn wide" data-act="trenuj" ${ok ? "" : "disabled"}>Spustiť tréning</button></div>`;
   app.innerHTML = h;
 }
@@ -375,7 +409,9 @@ app.addEventListener("click", ev => {
   else if (act === "retrywrong" && z) { startQuiz("oprava", z.lid, { ids: z.wrong.slice(), gen: z.gen }); }
   else if (act === "fquiz") { startQuiz("vzorce", id, drawFormulas(s.levels.find(x => x.id === id))); }
   else if (act === "sel") { ui.sel = ui.sel.includes(id) ? ui.sel.filter(x => x !== id) : ui.sel.concat(id); render(); }
-  else if (act === "cnt") { ui.cnt = +id; render(); }
+  else if (act === "wrongs") { ui.wrongs = !ui.wrongs; b.setAttribute("aria-pressed", ui.wrongs); document.getElementById("found").innerHTML = findResults(); }
+  else if (act === "selall") { ui.sel = ui.sel.length === s.levels.length ? [] : s.levels.map(l => l.id); render(); }
+  else if (act === "cnt") { ui.cnt = id === "all" ? "all" : +id; render(); }
   else if (act === "trenuj") { if (ui.sel.length) startQuiz("vlastny", null, drawCustom(ui.sel, ui.cnt)); }
   else if (act === "pick" && z && z.kind === "boss") { z.items[z.i].pick = +id; if (z.i + 1 < z.items.length) z.i++; render(); window.scrollTo(0, 0); }
   else if (act === "hint" && z) { z.items[z.i].hinted = true; render(); }
@@ -392,13 +428,14 @@ app.addEventListener("click", ev => {
 });
 /* text vlastného vysvetlenia sa ukladá priebežne, bez prekreslenia stránky */
 app.addEventListener("input", ev => {
+  if (ev.target.id === "find") { ui.find = ev.target.value; document.getElementById("found").innerHTML = findResults(); return; }
   if (ev.target.id !== "exp") return;
   const d = sd(), lid = ev.target.dataset.lid; d.explain[lid] = d.explain[lid] || { text: "", got: null }; d.explain[lid].text = ev.target.value; persist();
 });
 window.addEventListener("hashchange", () => {
   const h = location.hash.replace("#", "");
   if (ui.route === "kviz") return;
-  if (h && h !== ui.route && (h === "mapa" || h === "chyby" || subj().levels.some(l => l.id === h))) { ui.route = h; ui.quiz = null; ui.open = []; render(); }
+  if (h && h !== ui.route && (h === "mapa" || h === "chyby" || h === "hladanie" || subj().levels.some(l => l.id === h))) { ui.route = h; ui.quiz = null; ui.open = []; render(); }
 });
 
 /* odpočet skúšobného testu */
@@ -411,7 +448,7 @@ setInterval(() => {
 /* ---------- štart (so zachovaním stavu pri novej verzii stránky) ---------- */
 function start(data){
   if (data && data.route) ui = Object.assign(ui, data);
-  else { const h = location.hash.replace("#", ""); if (h === "chyby" || subj().levels.some(l => l.id === h)) ui.route = h; }
+  else { const h = location.hash.replace("#", ""); if (h === "chyby" || h === "hladanie" || subj().levels.some(l => l.id === h)) ui.route = h; }
   if (ui.route === "kviz" && !ui.quiz) ui.route = "mapa";
   render();
 }
