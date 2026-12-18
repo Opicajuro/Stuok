@@ -16,7 +16,8 @@ Gamifikovaná študijná hra na prípravu na písomky: levely s výkladom, vzorc
 - **Skúšobný test kapitoly** sa odomkne, keď máš kvízy všetkých jej levelov aspoň na 75 %. Beží na čas, bez vysvetlení, s počtom otázok a bodmi ako na ostrom teste. Na otázky sa dá vrátiť a odpoveď zmeniť až do odovzdania.
 - **Denník chýb** zbiera otázky, v ktorých si sa pomýlil. **Opakovanie na dnes** ich vracia hneď, na druhý deň a po troch dňoch, kým nemajú tri správne odpovede.
 - **Kalkulačka** vpravo dole je v každom predmete: píšeš výraz (napr. `1/(2350*1,602e-19*0,183)`, `sqrt`, `ln`, `exp`, `sin`), výsledok vidíš hneď a posledné výpočty ostávajú v histórii.
-- **Vlastný tréning**: vyber si témy a počet otázok, bez vplyvu na odomykanie.
+- **Vlastný tréning**: vyber si témy a počet otázok, bez vplyvu na odomykanie. Počet **Všetky** je drill: každá otázka z vybraných tém raz v náhodnom poradí, potom ďalšie kolo.
+- **Hľadanie** prehľadá otázky so správnou odpoveďou a vysvetlením a karty Vzorce celého predmetu, na prepnutie aj nesprávne možnosti. Na diakritike ani poradí slov nezáleží.
 
 Postup sa ukladá v prehliadači (`localStorage`, kľúč `studyquest.v2`), teda zvlášť pre každé zariadenie a adresu.
 

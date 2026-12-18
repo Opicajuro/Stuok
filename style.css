@@ -210,6 +210,13 @@ main:has(> .hud){padding-left:calc(var(--rail-w) + 14px)}
 .big{font-family:var(--display); font-weight:800; font-size:3rem; line-height:1; background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent}
 .miss{display:flex; flex-direction:column; gap:4px}
 .miss .a{color:var(--good); font-weight:700}
+.miss .wrong{color:var(--bad)}
+/* hľadanie: pole drží hore pri posúvaní */
+.grow{flex:1}
+.findbar{position:sticky; top:0; z-index:5; margin:0 -14px; padding:8px 14px; background:var(--paper); display:flex; flex-direction:column; gap:8px; align-items:flex-start}
+.find-in{font:inherit; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); width:100%}
+.find-in:focus{outline:2px solid var(--accent-2); outline-offset:1px}
+.found{display:flex; flex-direction:column; gap:8px}
 .pop{animation:pop .2s ease-out}
 @keyframes pop{from{transform:translateY(4px); opacity:.7} to{transform:none; opacity:1}}
 @media (prefers-reduced-motion: reduce){ .pop{animation:none} .xpbar i,.chip,.btn{transition:none} }
