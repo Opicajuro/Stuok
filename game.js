@@ -54,21 +54,26 @@ function shuffle(n){ const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; 
 
 function go(route){ ui.route = route; ui.open = []; if (route !== "kviz") ui.quiz = null; try { if (/^https?:$/.test(location.protocol)) location.hash = route; } catch (e) {} render(); window.scrollTo(0, 0); }
 function startQuiz(kind, lid, draw){
-  ui.quiz = { kind, lid, gen: draw.gen || {}, items: shuffle(draw.ids.length).map(k => ({ id: draw.ids[k], order: shuffle(4), pick: null })), i: 0, picked: null, xp: 0, right: 0, hinted: 0, wrong: [], done: false };
+  ui.quiz = { kind, lid, gen: draw.gen || {}, items: (draw.ordered ? [...draw.ids.keys()] : shuffle(draw.ids.length)).map(k => ({ id: draw.ids[k], order: shuffle(4), pick: null })), i: 0, picked: null, xp: 0, right: 0, hinted: 0, wrong: [], done: false };
   if (kind === "boss" && exam(lid).minutes) ui.quiz.end = Date.now() + exam(lid).minutes * 60000;
   ui.route = "kviz"; render(); window.scrollTo(0, 0);
 }
 function gid(l, k){ return "g:" + l.id + ":" + k + ":" + Math.random().toString(36).slice(2, 8); }
 function take(arr, n){ return shuffle(arr.length).slice(0, n).map(k => arr[k]); }
-/* kvíz levelu: všetky boss otázky + 6 losovaných z ostatných + 4 počítacie úlohy s novými číslami */
+/* úloha zo skúšobného testu (exam.tasks) niektorej kapitoly */
+function examTask(l, k){ return subj().chapters.some(c => c.exam && c.exam.tasks && c.exam.tasks.some(t => t[0] === l.id && t[1] === k)); }
+/* kvíz levelu: všetky boss otázky + 6 losovaných z ostatných + 4 počítacie úlohy s novými číslami, úlohy skúškového typu vždy */
 function drawLevel(l){
   const all = l.quiz.map((q, i) => i), ids = take(all.filter(i => !l.quiz[i].b), 6).concat(all.filter(i => l.quiz[i].b)).map(i => l.id + ":" + i), gen = {};
-  take(l.gen.map((f, k) => k), 4).forEach(k => { const id = gid(l, k); gen[id] = l.gen[k](); ids.push(id); });
+  const ks = l.gen.map((f, k) => k), must = ks.filter(k => examTask(l, k));
+  must.concat(take(ks.filter(k => !must.includes(k)), 4 - must.length)).forEach(k => { const id = gid(l, k); gen[id] = l.gen[k](); ids.push(id); });
   return { ids, gen };
 }
-/* skúšobný test kapitoly: otázky z jej levelov a zo spoločnej zásoby boss + tretina počítacích úloh */
+/* skúšobný test kapitoly: otázky z jej levelov a zo spoločnej zásoby boss + tretina počítacích úloh;
+   s exam.tasks presne tieto počítacie úlohy v poradí ako na ostrom teste */
 function drawBoss(ci){
   const s = subj(), ex = exam(ci), gen = {}, pool = [], fixed = [];
+  if (ex.tasks) return { ids: ex.tasks.map(([lid, k]) => { const l = s.levels.find(x => x.id === lid), id = gid(l, k); gen[id] = l.gen[k](); return id; }), gen, ordered: true };
   s.boss.forEach((q, i) => { if (q.lv ? ex.levels.includes(q.lv) : +ci === 0) fixed.push("boss:" + i); });
   s.levels.filter(l => ex.levels.includes(l.id)).forEach(l => { l.quiz.forEach((q, i) => fixed.push(l.id + ":" + i)); l.gen.forEach((f, k) => pool.push([l, k])); });
   const nGen = Math.min(pool.length, Math.round(ex.n / 3)), ids = take(fixed, ex.n - nGen);

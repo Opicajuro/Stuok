@@ -11,7 +11,7 @@
 - V kvíze je správna odpoveď vždy prvá v poli `o`. Nové otázky pridávaj na koniec zoznamu, lebo id otázky je jej poradie a používa ho uložený postup (denník chýb, opakovanie).
 - Texty po slovensky, české odborné termíny v zátvorke, značenie ako v prednáškach (φ potenciál, J moment zotrvačnosti, ε uhlové zrýchlenie, f trenie, ε<sub>r</sub> relatívna permitivita).
 - Každý vzorec a každá konštanta, ktorú level používa vo výklade, kvíze, príkladoch alebo generátoroch, musí byť na karte Vzorce toho levelu. Značky sú vždy tie z prednášky (napr. τ dĺžková hustota, β odpor prostredia, r\* hmotný stred).
-- Počítacie úlohy majú čísla počítateľné z hlavy, na teste nie je kalkulačka (platí pre Fyziku 1; v Materiáloch v elektrotechnike je kalkulačka povolená).
+- Počítacie úlohy majú čísla počítateľné z hlavy, na teste nie je kalkulačka (platí pre Fyziku 1 a Matematiku 1; v Materiáloch v elektrotechnike je kalkulačka povolená). Skúška z Matematiky 1 je 2 hodiny, 5 príkladov po 14 b, bez kalkulačky; úlohy jej skúšobného testu sú náročné a celé počítateľné z hlavy.
 - Vysvetlenie každej počítacej úlohy (aj generovanej) je postup po krokoch: ktorá karta zo Vzorcov, prevody jednotiek, dosadenie s číslami, výsledok.
 - Každá počítacia úloha je označená `kalk(true, …)` (S kalkulačkou) alebo `kalk(false, …)` (Bez kalkulačky, čísla z hlavy) a každý level s výpočtami má oba druhy celých príkladov.
 - Počítacie úlohy v kvíze sú rovnakého typu ako príklady zo zadaní predmetu (cvičenia, riešené príklady z prednášok), len s inými číslami alebo funkciami.
