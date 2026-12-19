@@ -21,7 +21,7 @@
     name: "Matematika 1",
     note: "krátky popis",
     chapters: [{ name: "Kapitola 1 · názov testu", note: "rozsah",
-                 exam: { n: 15, minutes: 35, points: [0, ..., 11] } }],   // exam: null = kapitola bez skúšobného testu; points[i] = body za i správnych; levels: [...] = test z iných levelov než z tejto kapitoly
+                 exam: { n: 15, minutes: 35, points: [0, ..., 11] } }],   // exam: null = kapitola bez skúšobného testu; points[i] = body za i správnych; levels: [...] = test z iných levelov než z tejto kapitoly; tasks: [["l7", 6], ...] = presne tieto počítacie úlohy (level, index v GEN) v tomto poradí
     levels: [{
       id: "l1", ch: 0,              // ch = index do chapters
       title: "Názov levelu", sub: "podtitul",
