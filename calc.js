@@ -1,6 +1,7 @@
 /* Vstavaná vedecká kalkulačka, dostupná v každom predmete (tlačidlo vpravo dole); pri úlohe „Bez kalkulačky“ sa schová.
    Výraz sa vyhodnocuje vlastným parserom (bez eval): + − × ÷ ^, zátvorky, čísla s e-notáciou a desatinnou čiarkou,
-   funkcie sqrt cbrt ln log exp sin cos tan asin acos atan abs, konštanty pi a e. */
+   absolútna hodnota |…|, funkcie sqrt cbrt ln log exp sin cos tan asin acos atan abs, konštanty pi a e; calcEval(výraz, { x: 2 }) dosadí premenné;
+   calcRaw je to isté bez kontroly konečnosti (kontrola krokových úloh: výraz nedefinovaný v bode je nesprávna odpoveď, nie chyba zápisu). */
 
 const CALC_FN = {
   sqrt: Math.sqrt, cbrt: Math.cbrt, ln: Math.log, log: Math.log10, exp: Math.exp, abs: Math.abs,
@@ -10,7 +11,7 @@ const CALC_CONST = { pi: Math.PI, e: Math.E };
 
 /* rozklad výrazu na tokeny: čísla, mená, operátory, zátvorky */
 function calcTokens(src){
-  const s = src.replace(/,/g, ".").replace(/[·×]/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/π/g, "pi").replace(/√/g, "sqrt");
+  const s = src.replace(/,/g, ".").replace(/[·×]/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/²/g, "^2").replace(/³/g, "^3").replace(/⁴/g, "^4");
   const out = [];
   let i = 0;
   while (i < s.length){
@@ -20,19 +21,19 @@ function calcTokens(src){
     if (num) { out.push({ t: "n", v: parseFloat(num[0]) }); i += num[0].length; continue; }
     const name = /^[a-z]+/i.exec(s.slice(i));
     if (name) { out.push({ t: "id", v: name[0].toLowerCase() }); i += name[0].length; continue; }
-    if ("+-*/^()".includes(c)) { out.push({ t: c }); i++; continue; }
+    if ("+-*/^()|".includes(c)) { out.push({ t: c }); i++; continue; }
     throw new Error(`neznámy znak „${c}“`);
   }
   return out;
 }
 
 /* rekurzívny zostup: výraz = súčet členov, člen = súčin mocnín, mocnina sprava asociatívna, implicitné násobenie (2pi, 3(…)) */
-function calcEval(src){
+function calcRaw(src, vars){
   const tk = calcTokens(src);
   if (!tk.length) throw new Error("prázdny výraz");
-  let p = 0;
+  let p = 0, bars = 0;   // bars = počet otvorených |…|, zatváracia čiara nie je začiatok ďalšieho činiteľa
   const peek = () => tk[p], eat = t => { if (!tk[p] || tk[p].t !== t) throw new Error(`chýba „${t}“`); p++; };
-  const startsFactor = x => x && (x.t === "n" || x.t === "id" || x.t === "(");
+  const startsFactor = x => x && (x.t === "n" || x.t === "id" || x.t === "(" || (x.t === "|" && !bars));
   function expr(){ let v = term(); while (peek() && (peek().t === "+" || peek().t === "-")) { const o = tk[p++].t; const r = term(); v = o === "+" ? v + r : v - r; } return v; }
   function term(){
     let v = unary();
@@ -44,17 +45,22 @@ function calcEval(src){
     }
   }
   function unary(){ if (peek() && peek().t === "-") { p++; return -unary(); } if (peek() && peek().t === "+") { p++; return unary(); } return power(); }
-  function power(){ const b = atom(); if (peek() && peek().t === "^") { p++; return Math.pow(b, unary()); } return b; }
+  /* e^2x a sin 2x by sa dali čítať dvoma spôsobmi, preto chyba zápisu namiesto tichého e^2·x alebo sin(2)·x */
+  function power(){ const b = atom(); if (peek() && peek().t === "^") { p++; const v = Math.pow(b, unary()); if (peek() && peek().t === "id") throw new Error("exponent daj do zátvorky, napr. e^(2x), alebo násob hviezdičkou: x^2*ln(x)"); return v; } return b; }
   function atom(){
     const x = tk[p++];
     if (!x) throw new Error("neúplný výraz");
     if (x.t === "n") return x.v;
     if (x.t === "(") { const v = expr(); eat(")"); return v; }
+    if (x.t === "|") { bars++; const v = expr(); eat("|"); bars--; return Math.abs(v); }
     if (x.t === "id"){
+      if (vars && x.v in vars) return vars[x.v];
       if (x.v in CALC_CONST) return CALC_CONST[x.v];
       if (x.v in CALC_FN){
         if (peek() && peek().t === "(") { p++; const v = expr(); eat(")"); return CALC_FN[x.v](v); }
-        return CALC_FN[x.v](power());
+        const v = power();
+        if (startsFactor(peek())) throw new Error(`argument funkcie daj do zátvorky, napr. ${x.v}(2x)`);
+        return CALC_FN[x.v](v);
       }
       throw new Error(`neznáma funkcia „${x.v}“`);
     }
@@ -62,9 +68,9 @@ function calcEval(src){
   }
   const v = expr();
   if (p < tk.length) throw new Error(`nečakaný znak „${tk[p].t === "n" ? tk[p].v : tk[p].t}“`);
-  if (!isFinite(v)) throw new Error("výsledok nie je konečné číslo");
   return v;
 }
+function calcEval(src, vars){ const v = calcRaw(src, vars); if (!isFinite(v)) throw new Error("výsledok nie je konečné číslo"); return v; }
 
 /* panel kalkulačky: tlačidlo vpravo dole a vysúvací panel; žije mimo #app, takže ho prekresľovanie hry nemaže */
 const calcUI = { open: false, locked: false, hist: [] };

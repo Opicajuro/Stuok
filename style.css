@@ -205,6 +205,18 @@ main:has(> .hud){padding-left:calc(var(--rail-w) + 14px)}
 .opts + div:has(.verdict){background:var(--card); border-left:4px solid var(--line); border-radius:4px; padding:10px 14px; display:flex; flex-direction:column; gap:4px}
 .opts + div:has(.verdict.ok){border-left-color:var(--good)}
 .opts + div:has(.verdict.no){border-left-color:var(--bad)}
+/* kroková úloha: kroky pod sebou, vstup ako do kalkulačky, lišta znakov pre mobil */
+.steps{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px}
+.step{background:var(--paper); border-left:4px solid var(--line); border-radius:4px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; overflow-wrap:anywhere}
+.step.ok{border-left-color:var(--good)} .step.no{border-left-color:var(--bad)}
+.sin{font:inherit; font-family:var(--mono); font-size:16px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); flex:1; min-width:0}
+.sin:focus{outline:2px solid var(--accent-2); outline-offset:1px}
+.syms{display:flex; flex-wrap:wrap; gap:6px}
+.sym{border:0; background:var(--raised); color:var(--ink); border-radius:6px; min-width:44px; min-height:44px; padding:6px 10px; font-family:var(--mono); font-weight:700}
+.sym:hover{background:var(--hover)}
+.err{color:var(--bad)}
+.sum{background:var(--card); border-left:4px solid var(--line); border-radius:4px; padding:10px 14px; display:flex; flex-direction:column; gap:4px}
+.sum.ok{border-left-color:var(--good)} .sum.no{border-left-color:var(--bad)}
 .verdict{font-weight:800}
 .verdict.ok{color:var(--good)} .verdict.no{color:var(--bad)}
 .big{font-family:var(--display); font-weight:800; font-size:3rem; line-height:1; background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent}

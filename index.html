@@ -21,7 +21,7 @@
     name: "Matematika 1",
     note: "krátky popis",
     chapters: [{ name: "Kapitola 1 · názov testu", note: "rozsah",
-                 exam: { n: 15, minutes: 35, points: [0, ..., 11] } }],   // exam: null = kapitola bez skúšobného testu; points[i] = body za i správnych; levels: [...] = test z iných levelov než z tejto kapitoly; tasks: [["l7", 6], ...] = presne tieto počítacie úlohy (level, index v GEN) v tomto poradí
+                 exam: { n: 15, minutes: 35, points: [0, ..., 11] } }],   // exam: null = kapitola bez skúšobného testu; points[i] = body za i správnych; max: 70 = body z krokových úloh; levels: [...] = test z iných levelov než z tejto kapitoly; tasks: [["l7", 6], ...] = presne tieto počítacie úlohy (level, index v GEN) v tomto poradí
     levels: [{
       id: "l1", ch: 0,              // ch = index do chapters
       title: "Názov levelu", sub: "podtitul",
@@ -37,6 +37,10 @@
       // Voliteľné: počítacie úlohy s náhodnými číslami sú v tom istom súbore ako GEN.<id> = { <idLevelu>: [...] },
       // pole funkcií; každá vráti kalk(true|false, hint("nápoveda", mk(otázka, správnaHodnota, "jednotka", [zléHodnoty], kroky("krok 1", "krok 2", …)))).
       // kalk(true, …) = „S kalkulačkou“, kalk(false, …) = „Bez kalkulačky“ (kalkulačka sa pri úlohe schová). Každý level má mať oba druhy.
+      // Kroková úloha (príklad po krokoch, napr. skúška MA1): generátor vráti { q, steps: [krok, …], e: kroky(…) } bez poľa o.
+      // krok = { p: "čo zadať", a: "odpoveď v syntaxi kalkulačky" alebo o: ["SPRÁVNA", "zlá", …], x: [body] = výraz v x porovnaný v týchto bodoch,
+      //          c: true = primitívna funkcia (až na konštantu), s: "správna odpoveď na zobrazenie", h: "nápoveda ku kroku", e: "postup kroku", b: body }.
+      // V kvíze sa krok kontroluje hneď, v skúšobnom teste pri odovzdaní; exam.max = súčet bodov krokov všetkých úloh (napr. 70).
       // Hotové ilustrácie { pic: "názov", cap } pridáva súbor predmetu cez Object.assign(PICS, { názov: `<svg>…` }).
     }],
     boss: [ rovnaký tvar ako quiz, bez b; voliteľne lv: "l7" = otázka patrí len ku kapitole s týmto levelom ]
