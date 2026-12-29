@@ -40,7 +40,7 @@ function clock(ms){ const t = Math.max(0, Math.ceil(ms / 1000)); return Math.flo
 function totals(){
   const s = subj(), d = sd();
   let max = 0, xp = 0;
-  s.chapters.forEach((c, ci) => { if (c.exam) { max += 100; xp += Math.min(100, Math.round(100 * (d.exam[ci] || 0) / c.exam.n)); } });
+  s.chapters.forEach((c, ci) => { if (c.exam) { max += 100; xp += Math.min(100, Math.round(100 * (d.exam[ci] || 0) / (c.exam.max || c.exam.n))); } });
   s.levels.forEach(l => { max += 100; xp += d.best[l.id] || 0; });
   return { xp, max, pct: Math.round(100 * xp / max) };
 }
@@ -61,6 +61,14 @@ function startQuiz(kind, lid, draw){
 function gid(l, k){ return "g:" + l.id + ":" + k + ":" + Math.random().toString(36).slice(2, 8); }
 function take(arr, n){ return shuffle(arr.length).slice(0, n).map(k => arr[k]); }
 /* úloha zo skúšobného testu (exam.tasks) niektorej kapitoly */
+/* krok krokovej úlohy (q.steps): v je index výberu (správna 0) alebo text výrazu; syntaktickú chybu vyhodí ako výnimku s popisom.
+   Číslo sa porovná priamo, výraz v x v bodoch st.x, primitívna funkcia (st.c) až na konštantu; nedefinovaná hodnota je nesprávna odpoveď. */
+function stepOk(st, v){
+  if (st.o) return v === 0;
+  const src = st.c ? v.replace(/\+\s*c\s*$/i, "") : v;
+  const d = (st.x || [undefined]).map(x => { const vars = x === undefined ? undefined : { x }, w = calcEval(st.a, vars); return [calcRaw(src, vars) - w, Math.max(1, Math.abs(w))]; });
+  return d.every(([t, m]) => Math.abs(t - (st.c ? d[0][0] : 0)) <= 1e-6 * m);
+}
 function examTask(l, k){ return subj().chapters.some(c => c.exam && c.exam.tasks && c.exam.tasks.some(t => t[0] === l.id && t[1] === k)); }
 /* kvíz levelu: všetky boss otázky + 6 losovaných z ostatných + 4 počítacie úlohy s novými číslami, úlohy skúškového typu vždy */
 function drawLevel(l){
@@ -73,7 +81,12 @@ function drawLevel(l){
    s exam.tasks presne tieto počítacie úlohy v poradí ako na ostrom teste */
 function drawBoss(ci){
   const s = subj(), ex = exam(ci), gen = {}, pool = [], fixed = [];
-  if (ex.tasks) return { ids: ex.tasks.map(([lid, k]) => { const l = s.levels.find(x => x.id === lid), id = gid(l, k); gen[id] = l.gen[k](); return id; }), gen, ordered: true };
+  if (ex.tasks) {
+    const ids = ex.tasks.map(([lid, k]) => { const l = s.levels.find(x => x.id === lid), id = gid(l, k); gen[id] = l.gen[k](); return id; });
+    const sum = ids.reduce((a, id) => a + stepScore(gen[id], {}).max, 0);
+    if (sum !== ex.max) throw new Error(`Skúšobný test: súčet bodov krokov ${sum}, exam.max ${ex.max}`);
+    return { ids, gen, ordered: true };
+  }
   s.boss.forEach((q, i) => { if (q.lv ? ex.levels.includes(q.lv) : +ci === 0) fixed.push("boss:" + i); });
   s.levels.filter(l => ex.levels.includes(l.id)).forEach(l => { l.quiz.forEach((q, i) => fixed.push(l.id + ":" + i)); l.gen.forEach((f, k) => pool.push([l, k])); });
   const nGen = Math.min(pool.length, Math.round(ex.n / 3)), ids = take(fixed, ex.n - nGen);
@@ -204,11 +217,11 @@ function renderMap(){
         <span class="pct num">${p} %</span></button>`;
     });
     if (c.exam) {
-      const ex = c.exam, best = Math.min(d.exam[ci] || 0, ex.n);
+      const ex = c.exam, top = ex.max || ex.n, best = Math.min(d.exam[ci] || 0, top);
       h += bossUnlocked(ci) ? `<button class="lvl boss" data-act="boss" data-id="${ci}">
         <span class="no">T</span>
-        <span><span class="t">Skúšobný test</span><br><span class="muted small">${ex.n} otázok, ${ex.minutes} minút${ex.points ? ", body ako na ostrom teste" : ""}</span></span>
-        <span class="pct num">${best}/${ex.n}</span></button>`
+        <span><span class="t">Skúšobný test</span><br><span class="muted small">${ex.n} ${ex.max ? `príkladov po krokoch, ${ex.max} bodov` : "otázok"}, ${ex.minutes} minút${ex.points || ex.max ? ", body ako na ostrom teste" : ""}</span></span>
+        <span class="pct num">${pts(best)}/${top}${ex.max ? " b" : ""}</span></button>`
       : `<button class="lvl boss locked" disabled>
         <span class="no">T</span>
         <span><span class="t">Skúšobný test</span><br><span class="muted small">Zamknuté. Najprv sprav kvízy všetkých levelov tejto kapitoly aspoň na 75 %.</span></span>
@@ -282,8 +295,8 @@ function renderLevel(l){
 /* číslo otázky v rade: v teste zodpovedaná/nie, v kvíze dobre/zle; v kvíze sa dá ísť len po aktuálnu otázku */
 function qnButton(z, x, k){
   const open = z.items.findIndex(y => y.pick === null), front = open < 0 ? z.items.length - 1 : open;
-  const st = x.pick === null ? "" : z.kind === "boss" ? " ans" : x.order[x.pick] === 0 ? " good" : " bad";
-  const lab = x.pick === null ? "" : z.kind === "boss" ? ", zodpovedaná" : x.order[x.pick] === 0 ? ", správne" : ", nesprávne";
+  const st = x.pick === null ? "" : z.kind === "boss" ? " ans" : x.ok ? " good" : " bad";
+  const lab = x.pick === null ? "" : z.kind === "boss" ? ", zodpovedaná" : x.ok ? ", správne" : ", nesprávne";
   return `<button class="qn${st}" data-act="goq" data-id="${k}" aria-label="Otázka ${k + 1}${lab}"${k === z.i ? ` aria-current="true"` : ""}${z.kind !== "boss" && k > front ? " disabled" : ""}>${k + 1}</button>`;
 }
 function renderQuiz(){
@@ -298,23 +311,27 @@ function renderQuiz(){
       ${q.b ? `<span><span class="tag">BOSS · dvojnásobné body</span></span>` : ""}
       ${q.calc === undefined ? "" : `<span><span class="tag ${q.calc ? "tag-kalk" : "tag-nokalk"}" data-calc="${q.calc ? "on" : "off"}">${q.calc ? "S kalkulačkou" : "Bez kalkulačky"}</span></span>`}
       <p class="text">${q.q}</p>
-      ${it.hinted ? `<div class="hint"><b>Nápoveda</b><p>${q.h}</p><p class="muted small">Správna odpoveď s nápovedou dá polovicu XP, neráta sa do 100 % a otázka sa vráti v opakovaní.</p></div>` : ""}
+      ${q.steps ? renderSteps(z, it, q) : `${it.hinted ? `<div class="hint"><b>Nápoveda</b><p>${q.h}</p><p class="muted small">Správna odpoveď s nápovedou dá polovicu XP, neráta sa do 100 % a otázka sa vráti v opakovaní.</p></div>` : ""}
       <div class="opts">` +
       it.order.map((oi, pos) => {
         let c = "";
         if (answered) c = oi === 0 ? "ok" : (pos === z.picked ? "no" : "");
         else if (pos === it.pick) c = "sel";
         return `<button class="opt ${c}" data-act="pick" data-id="${pos}" ${answered ? "disabled" : ""}>${q.o[oi]}</button>`;
-      }).join("") + `</div>`;
-  if (q.h && !answered && !it.hinted && z.kind !== "boss") h += `<button class="btn sec" data-act="hint">Nápoveda</button>`;
+      }).join("") + `</div>`}`;
+  if (!q.steps && q.h && !answered && !it.hinted && z.kind !== "boss") h += `<button class="btn sec" data-act="hint">Nápoveda</button>`;
   if (z.kind === "boss") {
-    const left = z.items.filter(x => x.pick === null).length;
+    const left = bossLeft(z);
     h += `<div class="row spread"><button class="btn sec" data-act="goq" data-id="${z.i - 1}" ${z.i === 0 ? "disabled" : ""}>← Predošlá</button>
       <button class="btn sec" data-act="goq" data-id="${z.i + 1}" ${z.i + 1 === z.items.length ? "disabled" : ""}>Ďalšia →</button></div>
-      <button class="btn wide" data-act="submit" data-left="${left}">Odovzdať test${left ? ` · nezodpovedané: ${left}` : ""}</button>`;
+      <button class="btn wide" data-act="submit">${submitLabel(left)}</button>`;
   }
-  if (answered) {
-    const ok = it.order[z.picked] === 0;
+  if (answered && q.steps) {
+    const sc = stepScore(q, it);
+    h += `<div class="sum ${sc.ok ? "ok" : "no"}"><p class="verdict ${sc.ok ? "ok" : "no"}">${pts(sc.got)} z ${sc.max} bodov</p><p class="small">${sc.ok ? (sc.hinted ? "Všetky kroky správne, s nápovedou za polovicu bodov." : "Všetky kroky správne.") : "Úloha ide do denníka chýb, vrátiš sa k nej s novými číslami."}</p></div>
+      <button class="btn wide" data-act="next" id="next">${z.i + 1 === z.items.length ? "Zobraziť výsledok" : "Ďalšia otázka"}</button>`;
+  } else if (answered) {
+    const ok = it.ok;
     h += `<div><p class="verdict ${ok ? "ok" : "no"}">${ok ? "Správne" : "Nesprávne"}</p><p>${q.e}</p></div>
       <button class="btn wide" data-act="next" id="next">${z.i + 1 === z.items.length ? "Zobraziť výsledok" : "Ďalšia otázka"}</button>`;
   }
@@ -327,10 +344,10 @@ function renderResult(){
   const z = ui.quiz, n = z.items.length;
   let h = `<div class="card q pop">`;
   if (z.kind === "boss") {
-    const ex = exam(z.lid), pts = ex.points ? ex.points[Math.min(z.right, ex.points.length - 1)] : null, late = z.end && Date.now() >= z.end;
-    h += `<div class="day">Skúšobný test</div><div class="big num">${z.right} / ${n}</div>` + (pts === null ? "" : `<h2>${pts} z ${ex.points[ex.points.length - 1]} bodov</h2>`) +
-      `<p>${z.right * 2 >= n ? "Hranicu 50 % si splnil." : "Si pod hranicou 50 %."}${late ? " Čas vypršal, nezodpovedané otázky sa rátajú ako nesprávne." : ""}</p>` +
-      z.wrong.map(id => { const q = getQ(id); return `<div class="miss"><p><b>${q.q}</b></p><p class="a">${q.o[0]}</p><p class="small">${q.e}</p></div>`; }).join("");
+    const ex = exam(z.lid), got = bossPts(z), top = ex.max || (ex.points ? ex.points[ex.points.length - 1] : null), late = z.end && Date.now() >= z.end;
+    h += `<div class="day">Skúšobný test</div><div class="big num">${z.right} / ${n}</div>` + (got === null ? "" : `<h2>${pts(got)} z ${top} bodov</h2>`) +
+      `<p>${(ex.max ? got / ex.max : z.right / n) >= 0.5 ? "Hranicu 50 % si splnil." : "Si pod hranicou 50 %."}${late ? " Čas vypršal, nezodpovedané otázky sa rátajú ako nesprávne." : ""}</p>` +
+      z.items.filter(it => !it.ok).map(it => { const q = getQ(it.id), sc = q.steps ? stepScore(q, it) : null; return `<div class="miss"><p><b>${q.q}</b></p>${sc ? `<p class="small"><b>${pts(sc.got)} z ${sc.max} bodov</b></p>` : ""}<p class="a">${ans(q)}</p><p class="small">${q.e}</p></div>`; }).join("");
   } else if (z.kind === "oprava" || z.kind === "vzorce" || z.kind === "opak") {
     const lab = { oprava: "Oprava chýb", vzorce: "Skúšanie vzorcov", opak: "Opakovanie na dnes" }[z.kind];
     h += `<div class="day">${lab}</div><div class="big num">${z.right} / ${n}</div><p>${z.right === n ? "Všetko správne." : "Chybné otázky si môžeš hneď precvičiť znova."}${z.kind === "opak" ? " Správne zodpovedané sa vrátia zajtra alebo o tri dni, kým nemajú tri správne odpovede." : ""}</p>`;
@@ -358,7 +375,7 @@ function renderMiss(){
     h += `<div class="card"><p>Denník je prázdny. Otázky, v ktorých sa pomýliš, sa tu objavia so správnou odpoveďou a vysvetlením.</p></div>`;
   } else {
     h += `<button class="btn wide" data-act="missquiz">Precvičiť ${d.miss.length} otázok</button>`;
-    h += d.miss.map(id => { const q = getQ(id); return q ? `<div class="card miss"><p><b>${q.q}</b></p><p class="a">${q.o[0]}</p><p class="small">${q.e}</p></div>` : ""; }).join("");
+    h += d.miss.map(id => { const q = getQ(id); return q ? `<div class="card miss"><p><b>${q.q}</b></p><p class="a">${ans(q)}</p><p class="small">${q.e}</p></div>` : ""; }).join("");
   }
   app.innerHTML = h;
 }
@@ -383,19 +400,67 @@ function renderTrening(){
   app.innerHTML = h;
 }
 
+/* ---------- krokové úlohy (q.steps): príklad po krokoch ako na papieri ----------
+   it.v = odpovede krokov (text alebo index výberu), it.r = vyhodnotené kroky { ok, h }, it.hk = kroky s nápovedou, it.so = poradie možností.
+   V kvíze sa krok kontroluje hneď, v skúšobnom teste sa vyplní celý príklad a vyhodnotí pri odovzdaní. */
+const SYMS = ["x", "^", "(", ")", "/", "√(", "ln(", "e^(", "π", "|"];
+function esc(t){ return String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+function pts(x){ return String(Math.round(x * 10) / 10).replace(".", ","); }
+function ans(q){ return q.steps ? q.steps.map(t => t.s).join("<br>") : q.o[0]; }
+function stepSafe(st, v){ if (v === undefined || v === "") return false; try { return stepOk(st, v); } catch (e) { return false; } }
+function stepScore(q, it){
+  const r = it.r || [], got = q.steps.reduce((a, t, k) => a + (r[k] && r[k].ok ? (r[k].h ? t.b / 2 : t.b) : 0), 0);
+  return { got, max: q.steps.reduce((a, t) => a + t.b, 0), ok: q.steps.every((t, k) => r[k] && r[k].ok), hinted: r.some(x => x && x.h) };
+}
+function bossLeft(z){ return z.items.filter(x => x.pick === null).length; }
+function submitLabel(left){ return `Odovzdať test${left ? ` · nezodpovedané: ${left}` : ""}`; }
+function bossPts(z){ const ex = exam(z.lid); return ex.max ? z.items.reduce((a, it) => a + stepScore(getQ(it.id), it).got, 0) : ex.points ? ex.points[Math.min(z.right, ex.points.length - 1)] : null; }
+function stepDone(z, it, k, ok){
+  const q = getQ(it.id); it.r = it.r || []; it.r[k] = { ok, h: !!(it.hk && it.hk[k]) };
+  if (it.r.filter(Boolean).length === q.steps.length) { z.picked = it.pick = 0; grade(z, it, 0); persist(); }
+  render();
+  const nx = document.getElementById("s" + (k + 1)); if (nx) nx.focus({ preventScroll: true });
+}
+function renderSteps(z, it, q){
+  const boss = z.kind === "boss", r = it.r || [], v = it.v || [], n = q.steps.length;
+  let cur = 0; while (!boss && cur < n && r[cur]) cur++;
+  let h = `<p class="muted small">Píš ako do kalkulačky: 2/3, x^2, e^(2x), ln|x|, sqrt(x), π. Násobenie môžeš vynechať: 2x, 3(x + 1).</p><ol class="steps">`;
+  q.steps.forEach((t, k) => {
+    if (!boss && k > cur) return;
+    const done = !boss && r[k], now = !boss && k === cur;
+    h += `<li class="step${done ? (r[k].ok ? " ok" : " no") : ""}"><p><b>${k + 1}.</b> ${t.p} <span class="muted small">(${t.b} b)</span></p>`;
+    if (t.o) {
+      it.so = it.so || []; const ord = it.so[k] = it.so[k] || shuffle(t.o.length);
+      h += `<div class="opts">` + ord.map(oi => `<button class="opt ${done ? (oi === 0 ? "ok" : oi === v[k] ? "no" : "") : oi === v[k] ? "sel" : ""}" data-act="sopt" data-id="${k}:${oi}" ${done ? "disabled" : ""}>${t.o[oi]}</button>`).join("") + `</div>`;
+    } else if (done) h += `<p class="num">Tvoja odpoveď: ${esc(v[k])}</p>`;
+    else h += `<div class="row"><input class="sin" id="s${k}" data-k="${k}" type="text" value="${esc(v[k] === undefined ? "" : v[k])}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${boss ? "next" : "done"}" aria-label="Krok ${k + 1}: odpoveď">${now ? `<button class="btn" data-act="scheck" data-id="${k}">Skontrolovať</button>` : ""}</div>`;
+    if (now && it.err) h += `<p class="err small" role="alert">${esc(it.err)}</p>`;
+    if (now && it.hk && it.hk[k]) h += `<div class="hint"><b>Nápoveda</b><p>${t.h}</p><p class="muted small">Krok s nápovedou dá polovicu bodov.</p></div>`;
+    else if (now && t.h) h += `<button class="btn sec" data-act="shint" data-id="${k}">Nápoveda ku kroku</button>`;
+    if (done) h += `<p class="verdict ${r[k].ok ? "ok" : "no"}">${r[k].ok ? (r[k].h ? "Správne, s nápovedou" : "Správne") : "Nesprávne"}</p><p class="small"><b>Správne:</b> ${t.s}</p><p class="small">${t.e}</p>`;
+    h += `</li>`;
+  });
+  h += `</ol>`;
+  if (boss ? q.steps.some(t => !t.o) : cur < n && !q.steps[cur].o) h += `<div class="syms" aria-label="Znaky do odpovede">${SYMS.map(c => `<button class="sym" data-act="sym" data-id="${c}" aria-label="Vložiť ${c}">${c}</button>`).join("")}</div>`;
+  return h;
+}
+
 /* ---------- udalosti ---------- */
 /* vyhodnotí jednu odpoveď (pos = null znamená nezodpovedané) a zapíše denník chýb a opakovanie */
+/* kroková úloha dá XP podľa bodov; s nápovedou polovičné XP (pri kroku polovičné body), samostatnosť sa overí v opakovaní */
 function grade(z, it, pos){
-  const q = getQ(it.id), d = sd();
-  if (pos !== null && it.order[pos] === 0 && it.hinted) { z.right++; z.hinted++; z.xp += q.b ? 10 : 5; if (it.id[0] === "g") d.gq[it.id] = q; repBad(it.id); }   // s nápovedou: polovičné XP, samostatnosť sa overí v opakovaní
-  else if (pos !== null && it.order[pos] === 0) { z.right++; z.xp += q.b ? 20 : 10; d.miss = d.miss.filter(x => x !== it.id); delete d.gq[it.id]; repOk(it.id); }
-  else { z.wrong.push(it.id); if (!d.miss.includes(it.id)) d.miss.push(it.id); if (it.id[0] === "g") d.gq[it.id] = q; repBad(it.id); }
+  const q = getQ(it.id), d = sd(), base = q.b ? 20 : 10;
+  const sc = q.steps ? stepScore(q, it) : { ok: pos !== null && it.order[pos] === 0, hinted: !!it.hinted };
+  it.ok = sc.ok; z.xp += q.steps ? base * sc.got / sc.max : sc.ok ? (sc.hinted ? base / 2 : base) : 0;
+  if (sc.ok && !sc.hinted) { z.right++; d.miss = d.miss.filter(x => x !== it.id); delete d.gq[it.id]; repOk(it.id); return; }
+  if (sc.ok) { z.right++; z.hinted++; } else { z.wrong.push(it.id); if (!d.miss.includes(it.id)) d.miss.push(it.id); }
+  if (it.id[0] === "g") d.gq[it.id] = q; repBad(it.id);
 }
 function finishQuiz(){
   const z = ui.quiz, d = sd(); z.done = true;
-  if (z.kind === "boss") z.items.forEach(it => grade(z, it, it.pick));
+  if (z.kind === "boss") z.items.forEach(it => { const q = getQ(it.id); if (q.steps) it.r = q.steps.map((t, k) => ({ ok: stepSafe(t, (it.v || [])[k]), h: false })); grade(z, it, it.pick); });
   if (z.kind === "level") d.best[z.lid] = Math.max(d.best[z.lid] || 0, z.right === z.items.length && !z.hinted ? 100 : Math.min(99, Math.floor(100 * z.xp / qMax(z))));
-  if (z.kind === "boss") d.exam[z.lid] = Math.max(d.exam[z.lid] || 0, z.right);
+  if (z.kind === "boss") d.exam[z.lid] = Math.max(d.exam[z.lid] || 0, exam(z.lid).max ? bossPts(z) : z.right);
   persist(); render(); window.scrollTo(0, 0);
 }
 app.addEventListener("click", ev => {
@@ -423,7 +488,13 @@ app.addEventListener("click", ev => {
   else if (act === "exp-check") { const e = sd().explain[id] = sd().explain[id] || { text: "" }; e.got = s.levels.find(l => l.id === id).explain.keys.map(() => false); persist(); render(); }
   else if (act === "exp-key") { const [lid, i] = id.split(":"), e = sd().explain[lid]; e.got[+i] = !e.got[+i]; persist(); render(); }
   else if (act === "goq" && z) { z.i = +id; if (z.kind !== "boss") z.picked = z.items[z.i].pick; render(); window.scrollTo(0, 0); }
-  else if (act === "submit" && z) { const left = +b.dataset.left; if (left && !confirm(`Nezodpovedané otázky: ${left}. Odovzdať test aj tak?`)) return; finishQuiz(); }
+  else if (act === "sopt" && z) { const [k, oi] = id.split(":").map(Number), it = z.items[z.i]; it.v = it.v || []; if (z.kind === "boss") { it.v[k] = oi; it.pick = 0; render(); } else if (!(it.r || [])[k]) { it.v[k] = oi; stepDone(z, it, k, oi === 0); } }
+  else if (act === "scheck" && z) { const k = +id, it = z.items[z.i], val = document.getElementById("s" + k).value.trim(); if (!val) return; it.v = it.v || []; it.v[k] = val;
+    let ok; try { ok = stepOk(getQ(it.id).steps[k], val); } catch (e) { it.err = "Nerozumiem zápisu: " + e.message + ". Oprav ho, pokus sa nepočíta."; render(); document.getElementById("s" + k).focus(); return; }
+    it.err = ""; stepDone(z, it, k, ok); }
+  else if (act === "shint" && z) { const it = z.items[z.i]; it.hk = it.hk || []; it.hk[+id] = true; render(); }
+  else if (act === "sym") { const el = document.getElementById(ui.sin) || app.querySelector(".sin"); if (!el) return; el.setRangeText(id, el.selectionStart, el.selectionEnd, "end"); el.dispatchEvent(new Event("input", { bubbles: true })); el.focus(); }
+  else if (act === "submit" && z) { const left = bossLeft(z); if (left && !confirm(`Nezodpovedané otázky: ${left}. Odovzdať test aj tak?`)) return; finishQuiz(); }
   else if (act === "pick" && z && z.picked === null) { const it = z.items[z.i]; z.picked = it.pick = +id; grade(z, it, z.picked); persist(); render(); }
   else if (act === "next" && z) { if (z.i + 1 === z.items.length) finishQuiz(); else { z.i++; z.picked = z.items[z.i].pick; render(); window.scrollTo(0, 0); } }
   else if (act === "again" && z) {
@@ -433,10 +504,18 @@ app.addEventListener("click", ev => {
 });
 /* text vlastného vysvetlenia sa ukladá priebežne, bez prekreslenia stránky */
 app.addEventListener("input", ev => {
+  if (ev.target.classList.contains("sin")) {
+    const z = ui.quiz, it = z.items[z.i], k = +ev.target.dataset.k; it.v = it.v || []; it.v[k] = ev.target.value;
+    if (z.kind === "boss") { it.pick = it.v.some(x => x !== undefined && String(x).trim() !== "") ? 0 : null; app.querySelector('[data-act="submit"]').textContent = submitLabel(bossLeft(z)); }
+    return;
+  }
   if (ev.target.id === "find") { ui.find = ev.target.value; document.getElementById("found").innerHTML = findResults(); return; }
   if (ev.target.id !== "exp") return;
   const d = sd(), lid = ev.target.dataset.lid; d.explain[lid] = d.explain[lid] || { text: "", got: null }; d.explain[lid].text = ev.target.value; persist();
 });
+/* vstup krokovej úlohy: posledné pole s kurzorom dostane znaky z lišty, Enter v kvíze skontroluje krok */
+app.addEventListener("focusin", ev => { if (ev.target.classList.contains("sin")) ui.sin = ev.target.id; });
+app.addEventListener("keydown", ev => { if (ev.key !== "Enter" || !ev.target.classList.contains("sin")) return; ev.preventDefault(); const b = app.querySelector(`[data-act="scheck"][data-id="${ev.target.dataset.k}"]`); if (b) b.click(); else ev.target.blur(); });
 window.addEventListener("hashchange", () => {
   const h = location.hash.replace("#", "");
   if (ui.route === "kviz") return;

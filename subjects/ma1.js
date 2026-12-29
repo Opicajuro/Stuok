@@ -9,8 +9,8 @@ note: "BPC-MA1 · podľa zadaní cvičení · písomky 2 × 10 b, skúška 70 b"
 chapters: [
  { name: "Kapitola 1 · Funkcie a lineárna algebra", note: "Funkcie, vektory, matice a determinanty, sústavy lineárnych rovníc.", exam: null },
  { name: "Kapitola 2 · Diferenciálny počet", note: "Limita a spojitosť, derivácia, l'Hospitalovo pravidlo a priebeh funkcie.", exam: null },
- { name: "Kapitola 3 · Integrály a rady", note: "Neurčitý, určitý a nevlastný integrál, obsah plochy, číselné a mocninné rady. Skúšobný test je ako ostrá skúška: 5 príkladov po 14 b, 120 minút, bez kalkulačky.",
-   exam: { n: 5, minutes: 120, points: [0, 14, 28, 42, 56, 70], tasks: [["l7", 6], ["l7", 7], ["l8", 6], ["l9", 6], ["l6", 6]] } }
+ { name: "Kapitola 3 · Integrály a rady", note: "Neurčitý, určitý a nevlastný integrál, obsah plochy, číselné a mocninné rady. Skúšobný test je ako ostrá skúška: 5 príkladov po 14 b, 120 minút, bez kalkulačky; každý príklad rieš po krokoch, body sú za každý krok.",
+   exam: { n: 5, minutes: 120, max: 70, tasks: [["l7", 6], ["l7", 7], ["l8", 6], ["l9", 6], ["l6", 6]] } }
 ],
 levels: [
 
@@ -552,7 +552,8 @@ formulas: [
  { n: "Priebeh funkcie – postup", f: "D(f) → párnosť → nulové body → limity na krajoch D(f) → f′: monotónnosť, extrémy → f″: konvexnosť, inflexia → asymptoty → graf", w: "Poradie krokov pri vyšetrení priebehu.", v: [] },
  { n: "Podmienky definičného oboru", f: "menovateľ ≠ 0 · √u: u ≥ 0 · ln u: u &gt; 0", w: "Z levelu Funkcie: z podmienok pre všetky časti funkcie urobíš prienik. Body mimo D(f) nemôžu byť extrémy.", v: [["u", "vnútorný výraz", "—"]] },
  { n: "Typ a/0", f: "a/0⁺ = +∞ pre a &gt; 0, −∞ pre a &lt; 0 · a/0⁻ = −∞ pre a &gt; 0, +∞ pre a &lt; 0", w: "Limita v bode mimo D(f): rozhoduje znamienko čitateľa a strana, z ktorej menovateľ ide k nule. (x − a)² je z oboch strán 0⁺.", v: [["a", "limita čitateľa, a ≠ 0", "—"]] },
- { n: "Kvadratická rovnica", f: "ax² + bx + c = 0 ⇒ x = (−b ± √(b² − 4ac))/(2a)", w: "Stacionárne body, keď je v čitateli f′ kvadratický výraz.", v: [["a, b, c", "koeficienty, a ≠ 0", "—"]] }
+ { n: "Kvadratická rovnica", f: "ax² + bx + c = 0 ⇒ x = (−b ± √(b² − 4ac))/(2a)", w: "Stacionárne body, keď je v čitateli f′ kvadratický výraz.", v: [["a, b, c", "koeficienty, a ≠ 0", "—"]] },
+ { n: "Typ ∞/∞ pri racionálnej funkcii", f: "lim<sub>x→±∞</sub> (aₘxᵐ + …)/(bₙxⁿ + …) = 0 (m &lt; n) · aₘ/bₙ (m = n) · ±∞ (m &gt; n)", w: "Rozhoduje najvyššia mocnina v čitateli a v menovateli.", v: [["m, n", "stupeň čitateľa a menovateľa", "—"], ["aₘ, bₙ", "koeficienty pri najvyšších mocninách", "—"]], x: ["m &gt; n: znamienko ako (aₘ/bₙ)·x<sup>m−n</sup> v danom smere"] }
 ],
 explain: { q: "Vysvetli, ako nájdeš lokálne extrémy funkcie f(x) = x³ − 3x² − 9x + 4.", keys: ["Zderivujem: f′(x) = 3x² − 6x − 9 = 3(x + 1)(x − 3)", "Stacionárne body sú riešenia f′ = 0: x = −1 a x = 3", "Znamienko f′ je +, −, +, funkcia rastie, klesá, rastie", "Maximum v x = −1 (f = 9), minimum v x = 3 (f = −23)"] },
 quiz: [
@@ -1131,17 +1132,28 @@ GEN.ma1 = {
   () => { const [nm, a] = rnd([["exp", rnd([-2, -1, 2, 3])], ["cos", rnd([2, 3, 4])], ["ln", rnd([-2, -1, 2, 3])], ["x2exp", rnd([-2, -1, 2, 3])]]), a2 = a * a, a3 = a2 * a, F = (n, d = 1) => [n, d], ax = `${a === -1 ? "−" : maC(a)}x`, t = `(${ax})`, E = `e<sup>${ax}</sup>`, ln1 = `ln(1 ${a < 0 ? "−" : "+"} ${Math.abs(a) === 1 ? "" : Math.abs(a)}x)`;
     const ex = { f: `x·${E}`, g: E, m: 1, base: "eˣ ≈ 1 + x + x²/2 + x³/6", sub: `1 + ${t} + ${t}²/2 + ${t}³/6`, gc: [F(1), F(a), F(a2, 2), F(a3, 6)] };
     const V = {
-      exp: Object.assign({}, ex, { w: [[F(0), F(1), F(a), F(a2)], [F(0), F(1), F(a), F(a, 2)], [F(0), F(1), F(-a), F(a2, 2)]] }),
-      x2exp: Object.assign({}, ex, { f: `x²·${E}`, m: 2, w: [[F(0), F(0), F(1), F(-a)], [F(0), F(0), F(1), F(1)]] }),
-      cos: { f: `x·cos ${ax}`, g: `cos ${ax}`, m: 1, base: "cos x ≈ 1 − x²/2 + x⁴/24", sub: `1 − ${t}²/2 + ${t}⁴/24`, gc: [F(1), F(0), F(-a2, 2), F(0), F(a2 * a2, 24)], w: [[F(0), F(1), F(0), F(-a2)], [F(0), F(1), F(0), F(-a, 2)], [F(0), F(1), F(0), F(a2, 2)]] },
-      ln: { f: `x·${ln1}`, g: ln1, m: 1, base: "ln(1 + x) ≈ x − x²/2 + x³/3", sub: `${t} − ${t}²/2 + ${t}³/3`, gc: [F(0), F(a), F(-a2, 2), F(a3, 3)], w: [[F(0), F(0), F(a), F(a2, 2)], [F(0), F(0), F(a), F(-a, 2)], [F(0), F(0), F(a), F(-a2)]] }
+      exp: ex,
+      x2exp: Object.assign({}, ex, { f: `x²·${E}`, m: 2 }),
+      cos: { f: `x·cos ${ax}`, g: `cos ${ax}`, m: 1, base: "cos x ≈ 1 − x²/2 + x⁴/24", sub: `1 − ${t}²/2 + ${t}⁴/24`, gc: [F(1), F(0), F(-a2, 2), F(0), F(a2 * a2, 24)] },
+      ln: { f: `x·${ln1}`, g: ln1, m: 1, base: "ln(1 + x) ≈ x − x²/2 + x³/3", sub: `${t} − ${t}²/2 + ${t}³/3`, gc: [F(0), F(a), F(-a2, 2), F(a3, 3)] }
     }[nm];
-    const prod = Array(V.m).fill(F(0)).concat(V.gc), T = prod.slice(0, 4), hi = prod.slice(4).some(c => c[0]), mx = V.m === 1 ? "x" : "x²";
-    return kalk(false, hint("Známy rozvoj: za x dosaď ax, vynásob a nechaj mocniny najviac x³.", { q: `Urči Taylorov polynóm 3. stupňa so stredom x₀ = 0 funkcie f(x) = ${V.f}. Môžeš použiť známe rozvoje.`, o: maUniq([T, prod.slice(0, 5), [F(0)].concat(V.gc).slice(0, 4), V.gc.slice(0, 4)].concat(V.w).map(maSer), 4), e: kroky(
-      `Karta <b>Taylorove polynómy so stredom 0</b>: ${V.base}; namiesto x dosaď ${ax}.`,
-      `${V.g} ≈ ${V.sub} = ${maSer(V.gc)}.`,
-      `Vynásob ${mx}: ${V.f} ≈ ${maSer(prod)}.`,
-      `T₃ obsahuje mocniny najviac x³${hi ? ", vyššie mocniny vynechaj" : ""}: T₃(x) = ${maSer(T)}.`) })); }
+    /* gc = rozvoj vnútornej funkcie po dosadení ax do tej mocniny, ktorú uvádza karta (eˣ a ln do x³, cos do x⁴); prod = vynásobený x alebo x²; T = prvé štyri koeficienty (T₃) */
+    const prod = Array(V.m).fill(F(0)).concat(V.gc), T = prod.slice(0, 4), hi = prod.slice(4).some(c => c[0]), mx = V.m === 1 ? "x" : "x²", dg = V.gc.length - 1, X = [0.3, -0.7, 1.1, 2];
+    const gcd = (p, q) => q ? gcd(q, p % q) : Math.abs(p), pc = s => /[\/−]/.test(s) ? `(${s})` : s;
+    const asc = cs => cs.map(([n, d], p) => { const g = gcd(n, d); return !n ? "" : `${n < 0 ? "-" : "+"} ${Math.abs(n / g)}${p ? "*x" + (p > 1 ? "^" + p : "") : ""}${d / g === 1 ? "" : "/" + d / g}`; }).filter(Boolean).join(" ").replace(/^\+ /, "") || "0";   // mnohočlen v syntaxi kalkulačky
+    const [n3, d3] = T[3], g3 = gcd(6 * n3, d3), c3 = maFr(n3, d3), f3 = maFr(6 * n3, d3);
+    const steps = [
+      { p: `Rozvoj ${V.g} so stredom 0 do x${sup(dg)} vrátane (ako na karte, za x dosaď ${ax}): ${V.g} ≈`, a: asc(V.gc), x: X, s: `${V.g} ≈ ${maSer(V.gc)}`, b: 4,
+        h: `Karta <b>Taylorove polynómy so stredom 0</b>: ${V.base}. Každé x nahraď celou zátvorkou ${t} a umocňuj celú zátvorku (aj znamienko a číslo pred x).`,
+        e: `Karta <b>Taylorove polynómy so stredom 0</b>: ${V.base}; za x dosaď ${ax}: ${V.g} ≈ ${V.sub} = ${maSer(V.gc)}.` },
+      { p: `Taylorov polynóm 3. stupňa funkcie f(x) = ${V.f} so stredom 0: T₃(x) =`, a: asc(T), x: X, s: `T₃(x) = ${maSer(T)}`, b: 6,
+        h: `Rozvoj z kroku 1 vynásob ${mx} a nechaj len mocniny najviac x³.`,
+        e: `Vynásob ${mx}: ${V.f} ≈ ${mx}·(${maSer(V.gc)}) = ${maSer(prod)}. T₃ obsahuje mocniny najviac x³${hi ? ", vyššie vynechaj" : ""}: T₃(x) = ${maSer(T)}.` },
+      { p: "Kontrola cez derivácie: f‴(0) =", a: d3 / g3 === 1 ? String(6 * n3 / g3) : `${6 * n3 / g3}/${d3 / g3}`, s: `f‴(0) = 3!·${pc(c3)} = ${f3}`, b: 4,
+        h: "Karta <b>Taylorov polynóm</b>: koeficient pri x³ je f‴(0)/3!.",
+        e: `Karta <b>Taylorov polynóm</b>: koeficient pri x³ je f‴(0)/3!, v T₃ je to ${c3}, teda f‴(0) = 3!·${pc(c3)} = 6·${pc(c3)} = ${f3}.` }
+    ];
+    return kalk(false, hint("Známy rozvoj: za x dosaď ax, vynásob a nechaj mocniny najviac x³.", { q: `Urči Taylorov polynóm 3. stupňa so stredom x₀ = 0 funkcie f(x) = ${V.f}. Môžeš použiť známe rozvoje.`, steps, e: kroky(...steps.map(s => s.e), `Výsledok: T₃(x) = ${maSer(T)}, f‴(0) = ${f3}.`) })); }
  ],
  l7: [
   () => { const a = rnd([2, 3, 4, 5]), b = rnd([1, 2, 3, 5, 6]), bs = b === 1 ? "" : b, bx = b === 1 ? "x" : `(${b}x)`, bd = b === 1 ? "" : ` / ${b}`;
@@ -1187,26 +1199,50 @@ GEN.ma1 = {
       `f′(x) = ${ex} + x·(−${maC(a)})·${ex} = ${ex}(1 − ${maC(a)}x).`,
       `f′ = 0 ⇒ x = 1/${maC(a)} = ${num(xm, 4)}; f′ mení znamienko z + na − ⇒ maximum.`,
       `f(${num(xm, 4)}) = ${num(xm, 4)}·e<sup>−1</sup> = ${num(v, 4)}.`), 4))); },
-  () => { const [p, k] = rnd([[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5]]), r = Math.round(Math.hypot(p, k)), s = rnd([1, -1]), K = k * k, x0 = s * (p - r), x2 = s * (p + r), C = maC, D = `(${C(-k)}; ${C(k)})`, sg = s < 0 ? "−" : "";
-    const val = x => `${maFr(s * x, p)} − ln ${K - x * x}`, mono = (x, min) => min ? `klesá na (${C(-k)}; ${C(x)}), rastie na (${C(x)}; ${C(k)})` : `rastie na (${C(-k)}; ${C(x)}), klesá na (${C(x)}; ${C(k)})`;
-    const opt = (dm, kind, x, min) => `D(f) = ${dm} · lokálne ${kind} f(${C(x)}) = ${val(x)} · ${mono(x, min)}`, quad = maPoly([1, -2 * s * p, -K]);
-    return kalk(false, hint("D(f) z podmienky logaritmu, potom f′ = 0 a znamienko f′; koreň mimo D(f) vyhoď.", { q: `Vyšetri funkciu f(x) = ${sg}x/${p} − ln(${K} − x²): urči definičný obor, lokálne extrémy a intervaly, kde rastie a klesá.`, o: maUniq([opt(D, "minimum", x0, true), opt(D, "maximum", x0, false), opt(D, "minimum", -x0, true), opt(`⟨${C(-k)}; ${C(k)}⟩`, "minimum", x0, true)], 4), e: kroky(
-      `Karta <b>Podmienky definičného oboru</b>: ln u: u &gt; 0, teda ${K} − x² &gt; 0 ⇒ x² &lt; ${K} ⇒ D(f) = ${D}.`,
-      `Karty <b>Základné derivácie</b> a <b>Pravidlá derivovania</b> (zložená funkcia, (ln u)′ = u′/u): f′(x) = ${sg}1/${p} − (−2x)/(${K} − x²) = ${sg}1/${p} + 2x/(${K} − x²).`,
-      `Spoločný menovateľ: f′(x) = (${maPoly([-s, 2 * p, s * K])})/(${p}(${K} − x²)); čitateľ je nulový, keď ${quad} = 0.`,
-      `Karta <b>Kvadratická rovnica</b>: x = (${C(2 * s * p)} ± √(${4 * p * p} + ${4 * K}))/2 = (${C(2 * s * p)} ± ${2 * r})/2, x = ${C(x0)} alebo x = ${C(x2)}. Bod ${C(x2)} nepatrí do D(f), stacionárny bod je len x = ${C(x0)}.`,
-      `Menovateľ ${p}(${K} − x²) je na D(f) kladný, f′ mení znamienko len v ${C(x0)}. f′(0) = ${sg}1/${p} ${s > 0 ? "&gt;" : "&lt;"} 0 a 0 leží ${s > 0 ? "vpravo" : "vľavo"} od ${C(x0)}: ${mono(x0, true)} (karta <b>Monotónnosť</b>).`,
-      `Karta <b>Lokálne extrémy</b>: z − na + ⇒ lokálne minimum f(${C(x0)}) = ${maFr(s * x0, p)} − ln(${K} − ${x0 * x0}) = ${val(x0)}.`) })); },
+  () => { const [p, k] = rnd([[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5]]), r = Math.round(Math.hypot(p, k)), s = rnd([1, -1]), K = k * k, x0 = s * (p - r), x2 = s * (p + r), u0 = K - x0 * x0, C = maC, D = `(${C(-k)}; ${C(k)})`, sg = s < 0 ? "−" : "", quad = maPoly([1, -2 * s * p, -K]), X0 = maPar(C(x0));
+    const val = `${maFr(p - r, p)} − ln ${u0}`, raw = `${C(p - r)}/${p} − ln ${u0}`, mono = (a, b, x, min) => min ? `klesá na (${a}; ${x}), rastie na (${x}; ${b})` : `rastie na (${a}; ${x}), klesá na (${x}; ${b})`, ok = mono(C(-k), C(k), C(x0), true), ext = kind => ` · lokálne ${kind} v x₀`;
+    const steps = [
+      { p: "Definičný obor je D(f) = (−a; a). Zadaj a =", a: String(k), s: `a = ${k}, D(f) = ${D}`, b: 2,
+        h: `Karta <b>Podmienky definičného oboru</b>: argument logaritmu musí byť kladný. Vyrieš nerovnicu ${K} − x² &gt; 0.`,
+        e: `Karta <b>Podmienky definičného oboru</b>: ln u: u &gt; 0, teda ${K} − x² &gt; 0 ⇒ x² &lt; ${K} ⇒ |x| &lt; ${k} ⇒ D(f) = ${D}, a = ${k}.` },
+      { p: "Derivácia f′(x) =", a: `${s}/${p} + 2x/(${K} - x^2)`, x: [-2.3, -1.1, 0.35, 1.7, 2.45], s: `f′(x) = ${sg}1/${p} + 2x/(${K} − x²)`, b: 4,
+        h: `Karty <b>Základné derivácie</b> a <b>Pravidlá derivovania</b>: člen ${sg}x/${p} je konštanta krát x, ln(${K} − x²) je zložená funkcia s vnútrom u = ${K} − x². Nezabudni na deriváciu vnútra a na mínus pred ln.`,
+        e: `Karty <b>Základné derivácie</b> a <b>Pravidlá derivovania</b> (zložená funkcia: (ln u)′ = (1/u)·u′, u = ${K} − x², u′ = −2x): f′(x) = ${sg}1/${p} − (−2x)/(${K} − x²) = ${sg}1/${p} + 2x/(${K} − x²).` },
+      { p: "Stacionárny bod v D(f): x₀ =", a: String(x0), s: `x₀ = ${C(x0)} (druhý koreň ${C(x2)} nepatrí do D(f))`, b: 3,
+        h: "Karta <b>Lokálne extrémy</b>: polož f′(x) = 0. Zlož zlomky na spoločný menovateľ, čitateľ polož rovný nule (karta <b>Kvadratická rovnica</b>) a nechaj len koreň z D(f).",
+        e: `Karta <b>Lokálne extrémy</b>: f′(x) = 0. Spoločný menovateľ: f′(x) = (${maPoly([-s, 2 * p, s * K])})/(${p}(${K} − x²)), čitateľ je nulový, keď ${quad} = 0${s > 0 ? " (vynásobené −1)" : ""}. Karta <b>Kvadratická rovnica</b>: x = (${C(2 * s * p)} ± √(${4 * p * p} + ${4 * K}))/2 = (${C(2 * s * p)} ± ${2 * r})/2, x = ${C(x0)} alebo x = ${C(x2)}. Bod ${C(x2)} nepatrí do D(f) = ${D}, stacionárny bod je len x₀ = ${C(x0)}.` },
+      { p: "Monotónnosť a lokálny extrém (D(f) = (−a; a), x₀ je stacionárny bod):", o: [mono("−a", "a", "x₀", true) + ext("minimum"), mono("−a", "a", "x₀", true) + ext("maximum"), mono("−a", "a", "x₀", false) + ext("maximum"), mono("−∞", "∞", "x₀", true) + ext("minimum")], s: `${ok} · lokálne minimum v x₀ = ${C(x0)}`, b: 3,
+        h: "Karta <b>Monotónnosť</b>: urči znamienko f′ naľavo a napravo od x₀, napr. dosaď x = 0 (menovateľ je na D(f) kladný). Karta <b>Lokálne extrémy</b>: typ extrému určí, ako f′ mení znamienko.",
+        e: `Menovateľ ${p}(${K} − x²) je na D(f) kladný, f′ mení znamienko len v ${C(x0)}. f′(0) = ${sg}1/${p} ${s > 0 ? "&gt;" : "&lt;"} 0 a 0 leží ${s > 0 ? "vpravo" : "vľavo"} od ${C(x0)}: f ${ok} (karta <b>Monotónnosť</b>). Karta <b>Lokálne extrémy</b>: f′ mení znamienko z − na + ⇒ v x₀ = ${C(x0)} je lokálne minimum.` },
+      { p: "Hodnota extrému f(x₀) = (presne, s ln)", a: `${p - r}/${p} - ln(${u0})`, s: `f(${C(x0)}) = ${val}`, b: 2,
+        h: "Dosaď x₀ do pôvodnej funkcie f, nie do f′. Logaritmus nechaj v tvare ln.",
+        e: `Dosaď x₀ do f: f(${C(x0)}) = ${sg}${X0}/${p} − ln(${K} − ${X0}²) = ${raw === val ? "" : raw + " = "}${val} (lokálne minimum).` }
+    ];
+    return kalk(false, hint("D(f) z podmienky logaritmu, potom f′ = 0 a znamienko f′; koreň mimo D(f) vyhoď.", { q: `Vyšetri funkciu f(x) = ${sg}x/${p} − ln(${K} − x²): urči definičný obor, lokálne extrémy a intervaly, kde rastie a klesá.`, steps, e: kroky(...steps.map(t => t.e), `Výsledok: D(f) = ${D}; f ${ok}; lokálne minimum f(${C(x0)}) = ${val}.`) })); },
   () => { let r, b, c, N; do { r = rnd([-2, -1, 1, 2]); b = rnd([-3, -2, -1, 0, 1, 2, 3]); c = rnd([-4, -3, -2, -1, 1, 2, 3, 4]); N = r ** 3 + b * r * r + c * r; } while (!N);
-    const P = maPoly([1, b, c, 0]), Q = `${maF(r)}²`, q = b + 2 * r, R = maC(r), pl = N > 0 ? "+∞" : "−∞", mi = N > 0 ? "−∞" : "+∞", Q2 = maPoly([1, -2 * r, r * r]), Q3 = maPoly([1, -2 * r, r * r, 0]), line = m => `y = ${maPoly([1, m])}`;
-    const opt = (l1, l2, m) => `lim<sub>x→${R}⁻</sub> f(x) = ${l1}, lim<sub>x→${R}⁺</sub> f(x) = ${l2} · asymptoty x = ${R} a ${line(m)}`;
-    return kalk(false, hint("Zvislá asymptota: znamienko čitateľa delené 0⁺. Šikmá: k = lim f(x)/x, q = lim (f(x) − kx).", { q: `Urči limity funkcie f(x) = (${P})/${Q} v bode, kde nie je definovaná, a všetky jej asymptoty.`, o: maUniq([opt(pl, pl, q), opt(mi, pl, q), opt(pl, pl, b - 2 * r), opt(pl, pl, b), opt(mi, mi, q)], 4), e: kroky(
-      `Karta <b>Podmienky definičného oboru</b>: ${Q} ≠ 0 ⇒ D(f) = ℝ ∖ {${R}}.`,
-      `Čitateľ v x = ${R}: ${maJoin([maC(r ** 3), maC(b * r * r), maC(c * r)])} = ${maC(N)}. Menovateľ ${Q} je kladný a ide k 0 z oboch strán (0⁺).`,
-      `Karta <b>Typ a/0</b>: ${maC(N)}/0⁺ = ${pl}, teda lim<sub>x→${R}⁻</sub> f(x) = lim<sub>x→${R}⁺</sub> f(x) = ${pl}. Zvislá asymptota x = ${R} (karta <b>Asymptoty</b>).`,
-      `k = lim<sub>x→±∞</sub> f(x)/x = lim (${P})/(${Q3}) = 1 (podiel koeficientov pri x³).`,
-      `q = lim<sub>x→±∞</sub> (f(x) − x) = lim (${P} − (${Q3}))/(${Q2}) = lim (${maPoly([q, c - r * r, 0])})/(${Q2}) = ${maC(q)}${q ? " (podiel koeficientov pri x²)" : " (čitateľ má nižší stupeň ako menovateľ)"}.`,
-      `Šikmá asymptota ${line(q)} pre x → ∞ aj x → −∞. Spolu asymptoty x = ${R} a ${line(q)}.`) })); }
+    const P = maPoly([1, b, c, 0]), Q = `${maF(r)}²`, q = b + 2 * r, R = maC(r), pl = N > 0 ? "+∞" : "−∞", mi = N > 0 ? "−∞" : "+∞", Q2 = maPoly([1, -2 * r, r * r]), Q3 = maPoly([1, -2 * r, r * r, 0]), A = maPoly([1, q]), rp = r < 0 ? `(${R})` : R;
+    const lim = (l1, l2) => `lim<sub>x→x₀⁻</sub> f(x) = ${l1}, lim<sub>x→x₀⁺</sub> f(x) = ${l2}`, sub = maJoin([`${rp}³`, b ? `${maC(b)}·${rp}²` : "", `${maC(c)}·${rp}`]), kp = "šikmá y = kx + q";
+    const steps = [
+      { p: "Bod x₀, v ktorom f nie je definovaná: x₀ =", a: String(r), s: `x₀ = ${R}, D(f) = ℝ ∖ {${R}}`, b: 2,
+        h: "Karta <b>Podmienky definičného oboru</b>: menovateľ ≠ 0. Kedy je menovateľ nulový?",
+        e: `Karta <b>Podmienky definičného oboru</b>: menovateľ ≠ 0. ${Q} = 0 len pre x = ${R}, teda x₀ = ${R} a D(f) = ℝ ∖ {${R}}.` },
+      { p: `Limita čitateľa v bode x₀: lim<sub>x→x₀</sub> (${P}) =`, a: String(N), s: `lim<sub>x→${R}</sub> (${P}) = ${maC(N)}`, b: 2,
+        h: "Čitateľ je mnohočlen, limitu dostaneš dosadením x₀. Ak je x₀ záporné, daj ho do zátvorky a pozor na znamienka mocnín.",
+        e: `Čitateľ je mnohočlen (spojitý), limitu dostaneš dosadením x = ${R}: ${sub} = ${maJoin([maC(r ** 3), maC(b * r * r), maC(c * r)])} = ${maC(N)}.` },
+      { p: "Jednostranné limity f v bode x₀:", o: [lim(pl, pl), lim(mi, pl), lim(pl, mi), lim(mi, mi)], s: `lim<sub>x→${R}⁻</sub> f(x) = lim<sub>x→${R}⁺</sub> f(x) = ${pl}, zvislá asymptota x = ${R}`, b: 3,
+        h: "Karta <b>Typ a/0</b>: rozhoduje znamienko čitateľa z kroku 2 a to, z ktorej strany ide menovateľ k 0. Aké znamienko má druhá mocnina?",
+        e: `Karta <b>Typ a/0</b>: menovateľ ${Q} je druhá mocnina, k 0 ide z oboch strán cez kladné hodnoty (0⁺). Preto lim<sub>x→${R}⁻</sub> f(x) = lim<sub>x→${R}⁺</sub> f(x) = ${maC(N)}/0⁺ = ${pl}. Karta <b>Asymptoty</b>: limita je nekonečná, x = ${R} je zvislá asymptota.` },
+      { p: "Smernica šikmej asymptoty k =", a: "1", s: "k = 1", b: 2,
+        h: "Karta <b>Asymptoty</b>: k = lim f(x)/x. Menovateľ x(x − x₀)² roznásob a použi kartu <b>Typ ∞/∞ pri racionálnej funkcii</b>.",
+        e: `Karta <b>Asymptoty</b>: k = lim<sub>x→±∞</sub> f(x)/x = lim (${P})/(${Q3}). Karta <b>Typ ∞/∞ pri racionálnej funkcii</b>: stupne sú rovnaké (3 = 3), k = podiel koeficientov pri x³ = 1/1 = 1.` },
+      { p: "Posun šikmej asymptoty q =", a: String(q), s: `q = ${maC(q)}, šikmá asymptota y = ${A}`, b: 3,
+        h: "Karta <b>Asymptoty</b>: q = lim (f(x) − kx). Zlož f(x) − x na jeden zlomok, x(x − x₀)² roznásob a odčítaj od čitateľa.",
+        e: `Karta <b>Asymptoty</b>: q = lim<sub>x→±∞</sub> (f(x) − x). Spoločný menovateľ, x${Q} = ${Q3}: f(x) − x = (${P} − (${Q3}))/${Q} = (${maPoly([q, c - r * r, 0])})/(${Q2}). Karta <b>Typ ∞/∞ pri racionálnej funkcii</b>: ${q ? `stupne sú rovnaké (2 = 2), q = podiel koeficientov pri x² = ${maC(q)}/1 = ${maC(q)}` : "čitateľ má nižší stupeň (1 &lt; 2), q = 0"}. Šikmá asymptota y = ${A}.` },
+      { p: "Asymptoty pre x → ±∞:", o: [`${kp} pre x → ∞ aj x → −∞, vodorovná nie je`, `${kp} len pre x → ∞, pre x → −∞ žiadna`, `${kp} a navyše vodorovná y = 1`, "žiadna, lebo lim<sub>x→±∞</sub> f(x) = ±∞"], s: `šikmá asymptota y = ${A} pre x → ∞ aj x → −∞, vodorovná nie je`, b: 2,
+        h: "Karta <b>Asymptoty</b>: k a q sú limity pre x → ∞ aj pre x → −∞. Vodorovná asymptota je šikmá s k = 0.",
+        e: `Karta <b>Asymptoty</b>: k a q vyjdú pre x → −∞ rovnako ako pre x → ∞ (karta <b>Typ ∞/∞ pri racionálnej funkcii</b> pozerá len na najvyššie mocniny), šikmá asymptota y = ${A} platí v oboch smeroch. Vodorovná asymptota je šikmá s k = 0, tu k = 1, preto vodorovná nie je. To, že f(x) → ±∞ (stupeň 3 &gt; 2), neznamená, že asymptota nie je: rozhoduje f(x)/x a f(x) − kx.` }];
+    return kalk(false, hint("Zvislá asymptota: znamienko čitateľa delené 0⁺. Šikmá: k = lim f(x)/x, q = lim (f(x) − kx).", { q: `Urči limity funkcie f(x) = (${P})/${Q} v bode, kde nie je definovaná, a všetky jej asymptoty.`, steps, e: kroky(...steps.map(t => t.e),
+      `Výsledok: D(f) = ℝ ∖ {${R}}, lim<sub>x→${R}⁻</sub> f(x) = lim<sub>x→${R}⁺</sub> f(x) = ${pl}, asymptoty x = ${R} a y = ${A} (pre x → ∞ aj x → −∞).`) })); }
  ],
  l8: [
   () => { const a = rnd([2, 3, 4, 5, -2, -3]), b = rnd([-5, -3, -1, 1, 2, 4]), k = rnd([1, 2, 3, 4, 6]), u = maPoly([a, b]), K = k === 1 ? "" : k, pa = a < 0 ? `(${maC(a)})` : a;
@@ -1285,16 +1321,26 @@ GEN.ma1 = {
       `Karta <b>Substitúcia</b>: t = ${g} x, dt = ${g === "cos" ? "−sin x" : "cos x"} dx, teda ${h} x dx = ${g === "cos" ? "−dt" : "dt"}.`,
       `∫${h} x·${P(n)} dx = ${sg}∫t${sup(n)} dt = ${sg}t${sup(n + 1)}/${n + 1} + C (karta <b>Základné integrály</b>).`,
       `Dosaď späť t = ${g} x: ${ans}.`) })); },
-  () => { const [a, b] = rnd([[1, -2], [1, -1], [1, 1], [1, 2], [2, -1], [2, 1], [3, -2], [3, -1], [3, 1], [3, 2]]), j = rnd([1, 2]), m = j * b * b, A = -j * a, B = j * b, Dk = j * a * a, L = j * a, ax = maPoly([a, b]), den = maPoly([a, b, 0, 0]), xr = maFr(-b, a), pq = f => /[/−]/.test(f) ? `(${f})` : f;
-    const roz = (cA, cB) => maJoin([cA ? `${maC(cA)}/x` : "", `${maC(cB)}/x²`, `${Dk}/(${ax})`]), int = (cA, cX, cL) => maJoin([cA ? `${maK(cA, 1)}ln|x|` : "", `${maC(cX)}/x`, `${maK(cL, 1)}ln|${ax}|`]) + " + C", opt = (r1, i1) => `rozklad ${r1} · integrál ${i1}`;
-    return kalk(false, hint("x² v menovateli je dvojnásobný koreň: A/x + B/x² + D/(ax + b).", { q: `Rozlož na parciálne zlomky a vypočítaj ∫${m}/(${den}) dx.`, o: maUniq([opt(roz(A, B), int(A, -B, L)), opt(roz(0, B), int(0, -B, L)), opt(roz(A, B), int(A, B, L)), opt(roz(A, B), int(A, -B, Dk)), opt(roz(-A, B), int(-A, -B, L)), opt(roz(A, -B), int(A, B, L))], 4), e: kroky(
-      `Menovateľ: ${den} = x²(${ax}), x = 0 je dvojnásobný koreň. Karta <b>Parciálne zlomky s dvojnásobným koreňom</b>: ${m}/(x²(${ax})) = A/x + B/x² + D/(${ax}).`,
-      `Vynásob menovateľom: ${m} = A·x(${ax}) + B·(${ax}) + D·x².`,
-      `x = 0: ${m} = B·${maPar(maC(b))} ⇒ B = ${maC(B)}. x = ${xr}: ${m} = D·${pq(xr)}² = D·${pq(maFr(b * b, a * a))} ⇒ D = ${Dk}.`,
-      `Koeficienty pri x²: vľavo 0, vpravo ${a === 1 ? "" : a}A + D ⇒ 0 = ${a === 1 ? "" : a}A + ${Dk} ⇒ A = ${maC(A)}.`,
-      `Rozklad: ${roz(A, B)}.`,
-      `Integruj po členoch: ∫${maC(A)}/x dx = ${maK(A, 1)}ln|x| (karta <b>Základné integrály</b>); ∫${maC(B)}/x² dx = ${maC(B)}·(−1/x) = ${maC(-B)}/x (∫x<sup>−2</sup> dx = −1/x); ∫${Dk}/(${ax}) dx = ${a === 1 ? "" : `(${Dk}/${a})·ln|${ax}| = `}${maK(L, 1)}ln|${ax}| (karta <b>Lineárna substitúcia</b>).`,
-      `Výsledok: ${int(A, -B, L)}.`) })); }
+  () => { const [a, b] = rnd([[1, -2], [1, -1], [1, 1], [1, 2], [2, -1], [2, 1], [3, -2], [3, -1], [3, 1], [3, 2]]), j = rnd([1, 2]), m = j * b * b, A = -j * a, B = j * b, Dk = j * a * a, L = j * a, ax = maPoly([a, b]), den = maPoly([a, b, 0, 0]), xr = maFr(-b, a), pq = f => /[/−]/.test(f) ? `(${f})` : f, aa = a === 1 ? "" : a, ka = "<b>Parciálne zlomky s dvojnásobným koreňom</b>";
+    const roz = maJoin([`${maC(A)}/x`, `${maC(B)}/x²`, `${Dk}/(${ax})`]), F = maJoin([`${maK(A, 1)}ln|x|`, `${maC(-B)}/x`, `${maK(L, 1)}ln|${ax}|`]) + " + C", rov = `${m} = A·x(${ax}) + B·(${ax}) + D·x²`;
+    const cf = c => c === 1 ? "" : c === -1 ? "-" : String(c), Fa = `${cf(A)}ln|x| ${B > 0 ? "-" : "+"} ${Math.abs(B)}/x + ${cf(L)}ln|${aa}x ${b < 0 ? "-" : "+"} ${Math.abs(b)}|`;
+    /* body z troch intervalov D(f) = ℝ ∖ {0; −b/a}: jeden výraz s |…| sa od správneho líši o tú istú konštantu na celom D(f), ln bez absolútnej hodnoty v záporných bodoch neprejde */
+    const lo = Math.min(0, -b / a), hi = Math.max(0, -b / a), xs = [lo - 1.7, lo - 0.45, lo + 0.35 * (hi - lo), lo + 0.8 * (hi - lo), hi + 0.55, hi + 2.3].map(v => +v.toFixed(4));
+    const steps = [
+      { p: `Rozklad: ${m}/(x²(${ax})) = A/x + B/x² + D/(${ax}). Koeficient B (pri 1/x²) =`, a: String(B), s: `B = ${maC(B)}`, b: 3,
+        h: `Vynásob rozklad menovateľom x²(${ax}) a dosaď x = 0, členy s A a D budú nulové (karta ${ka}).`,
+        e: `Menovateľ: ${den} = x²(${ax}), x = 0 je dvojnásobný koreň. Karta ${ka}: ${m}/(x²(${ax})) = A/x + B/x² + D/(${ax}). Vynásob menovateľom: ${rov}. Dosaď x = 0: ${m} = B·${maPar(maC(b))} ⇒ B = ${b === 1 ? "" : `${m}/${maPar(maC(b))} = `}${maC(B)}.` },
+      { p: `Koeficient D (pri 1/(${ax})) =`, a: String(Dk), s: `D = ${Dk}`, b: 3,
+        h: `Do rovnosti ${rov} dosaď x, pre ktoré ${ax} = 0 (karta ${ka}).`,
+        e: `Dosaď x = ${xr}, tam ${ax} = 0 a členy s A a B sú nulové: ${m} = D·${pq(xr)}² = D·${pq(maFr(b * b, a * a))} ⇒ D = ${Dk}.` },
+      { p: "Koeficient A (pri 1/x) =", a: String(A), s: `A = ${maC(A)}`, b: 3,
+        h: `Roznásob pravú stranu ${rov} a porovnaj koeficienty pri x². Vľavo je len číslo ${m}, takže pri x² je 0; D už poznáš (karta ${ka}).`,
+        e: `Koeficienty pri x²: vľavo 0, vpravo ${aa}A + D ⇒ 0 = ${aa}A + ${Dk} ⇒ A = ${a === 1 ? "" : `−${Dk}/${a} = `}${maC(A)}. Kontrola pri x: b·A + a·B = ${maC(b)}·${maPar(maC(A))} + ${a}·${maPar(maC(B))} = 0. Rozklad: ${m}/(${den}) = ${roz}.` },
+      { p: "Primitívna funkcia F(x) = (bez + C, logaritmus píš s absolútnou hodnotou ako ln|x|)", a: Fa, x: xs, c: true, s: `F(x) = ${F}`, b: 5,
+        h: `Integruj rozklad po členoch: A/x dá A·ln|x| (karta <b>Základné integrály</b>), B/x² dá −B/x (karta ${ka}), D/(${ax}) dá ${a === 1 ? "D" : `(D/${a})`}·ln|${ax}| (karta <b>Lineárna substitúcia</b>).`,
+        e: `Integruj po členoch: ∫${maC(A)}/x dx = ${maK(A, 1)}ln|x| (karta <b>Základné integrály</b>: ∫1/x dx = ln|x|); ∫${maC(B)}/x² dx = ${B < 0 ? `−${maPar(maC(B))}/x = ` : ""}${maC(-B)}/x (karta ${ka}: ∫B/x² dx = −B/x); ∫${Dk}/(${ax}) dx = ${a === 1 ? "" : `(${Dk}/${a})·ln|${ax}| = `}${maK(L, 1)}ln|${ax}| (karta <b>Lineárna substitúcia</b>: ∫f(ax + b) dx = F(ax + b)/a). Spolu F(x) = ${F}.` }
+    ];
+    return kalk(false, hint("x² v menovateli je dvojnásobný koreň: A/x + B/x² + D/(ax + b).", { q: `Rozlož na parciálne zlomky a vypočítaj ∫${m}/(${den}) dx.`, steps, e: kroky(...steps.map(t => t.e), `Výsledok: ∫${m}/(${den}) dx = ${F}.`) })); }
  ],
  l9: [
   () => { const a = rnd([-2, -1, 0, 1]), b = a + rnd([1, 2, 3]), p = rnd([3, -3, 6, 1, -1]), q = rnd([-4, -2, 2, 4, 6, 1]), r = rnd([-5, -2, 1, 3, 5]);
@@ -1383,15 +1429,26 @@ GEN.ma1 = {
       plus ? `∫<sub>${d}</sub><sup>${T}</sup> ${k}/(2√t) dt = ${Kd}[√t]<sub>${d}</sub><sup>${T}</sup>, lebo ∫t<sup>−1/2</sup> dt = 2√t (karta <b>Základné integrály</b>).` : `∫<sub>${d}</sub><sup>${T}</sup> −${k}/(2√t) dt = ∫<sub>${T}</sub><sup>${d}</sup> ${k}/(2√t) dt = ${Kd}[√t]<sub>${T}</sub><sup>${d}</sup> (výmena hraníc zmení znamienko; ∫t<sup>−1/2</sup> dt = 2√t).`,
       `${Kd}(${hi} − ${lo}) = ${ans}.`) })); },
   () => { const sn = rnd([true, false]), w = rnd([1, 2, 3]), th = rnd([1, 2]), j = rnd([2, 3, 4, 5]), k = j * w * w, c1 = j * w, uD = th * w, sT = th === 2 ? 1 : 0, cT = th === 2 ? 0 : -1;
-    const wx = w === 1 ? "x" : `${w}x`, Us = uD === 1 ? "π" : `π/${uD}`, thS = th === 2 ? "π/2" : "π", an = sn ? -c1 * cT : c1 * sT, bn = sn ? j * sT : j * (cT - 1), fn = sn ? "sin" : "cos", I = `∫<sub>0</sub><sup>${Us}</sup>`, br = `]<sub>0</sub><sup>${Us}</sup>`;
-    const piT = (n, d) => { if (!n) return ""; const [nn, dd] = maFr(n, d).split("/"); return `${nn === "1" ? "" : nn === "−1" ? "−" : nn}π${dd ? "/" + dd : ""}`; }, R = (n, d, b, e) => maJoin([piT(n, d), maFr(b, e)]), ok = R(an, uD, bn, 1);
-    return kalk(false, hint("Per partes: u = kx, v′ = goniometrická funkcia; v hraniciach potrebuješ sin a cos v 0, π/2 a π.", { q: `Vypočítaj ${I} ${k}x·${fn} ${wx} dx.`, o: maUniq([ok, R(-an, uD, -bn, 1), R(an, uD, -bn, 1), R(an, uD, 0, 1), R(0, 1, bn, 1), R(2 * an, uD, 2 * bn, 1), R(an, 2 * uD, bn, 2)], 4), e: kroky(
-      `Karta <b>Per partes v určitom integráli</b>: u = ${k}x, v′ = ${fn} ${wx}; u′ = ${k}, v = ${sn ? "−cos" : "sin"} ${wx}${w === 1 ? "" : "/" + w} (karta <b>Lineárna substitúcia</b>).`,
-      sn ? `[u·v${br} = [−${c1}x·cos ${wx}${br} = −${c1}·(${Us})·cos ${thS} − 0 = ${piT(an, uD) || "0"} (karta <b>Hodnoty sínusu a kosínusu</b>: cos ${thS} = ${maC(cT)}).`
-         : `[u·v${br} = [${c1}x·sin ${wx}${br} = ${c1}·(${Us})·sin ${thS} − 0 = ${piT(an, uD) || "0"} (karta <b>Hodnoty sínusu a kosínusu</b>: sin ${thS} = ${sT}).`,
-      sn ? `−${I} u′·v dx = ${I} ${c1}·cos ${wx} dx = [${j}·sin ${wx}${br} = ${j}·sin ${thS} − ${j}·sin 0 = ${maC(bn)}.`
-         : `−${I} u′·v dx = −${I} ${c1}·sin ${wx} dx = [${j}·cos ${wx}${br} = ${j}·cos ${thS} − ${j}·cos 0 = ${maC(bn)}.`,
-      `Výsledok: ${an && bn ? ok : `${piT(an, uD) || "0"} ${bn < 0 ? "−" : "+"} ${Math.abs(bn)} = ${ok}`}.`) })); }
+    const wx = w === 1 ? "x" : `${w}x`, Us = uD === 1 ? "π" : `π/${uD}`, Up = uD === 1 ? "π" : `(${Us})`, thS = th === 2 ? "π/2" : "π", an = sn ? -c1 * cT : c1 * sT, bn = sn ? j * sT : j * (cT - 1), fn = sn ? "sin" : "cos", I = `∫<sub>0</sub><sup>${Us}</sup>`, br = `]<sub>0</sub><sup>${Us}</sup>`;
+    const piT = (n, d) => { if (!n) return ""; const [nn, dd] = maFr(n, d).split("/"); return `${nn === "1" ? "" : nn === "−1" ? "−" : nn}π${dd ? "/" + dd : ""}`; }, ok = maJoin([piT(an, uD), maFr(bn, 1)]), U2 = piT(an, uD) || "0";
+    const asc = t => t.replace(/−/g, "-").replace(/π/g, "pi"), vS = `${sn ? "−cos" : "sin"} ${wx}${w === 1 ? "" : "/" + w}`, vA = `${sn ? "-cos" : "sin"}(${wx})${w === 1 ? "" : "/" + w}`;
+    const lin = w === 1 ? "<b>Základné integrály</b>" : "<b>Lineárna substitúcia</b>", tv = sn ? "cos" : "sin", tvV = sn ? cT : sT;
+    const steps = [
+      { p: `Per partes s u = ${k}x, v′ = ${fn} ${wx}. Primitívna funkcia v = ∫${fn} ${wx} dx = (bez konštanty, argument do zátvorky, napr. sin(5x))`, a: vA, x: [-1.3, -0.45, 0.35, 0.9, 1.7, 2.6], c: true, s: `v = ${vS}, u′ = ${k}`,
+        h: `∫${fn} x dx je na karte <b>Základné integrály</b>${w === 1 ? "" : `, vnútornú funkciu ${wx} rieši karta <b>Lineárna substitúcia</b> s a = ${w}`}.`,
+        e: `Karta <b>Per partes v určitom integráli</b>: u = ${k}x, v′ = ${fn} ${wx}; u′ = ${k}, v = ${vS} (karta <b>Základné integrály</b>: ∫${fn} x dx = ${sn ? "−cos" : "sin"} x${w === 1 ? "" : `; karta <b>Lineárna substitúcia</b> s a = ${w}: výsledok delíš ${w}`}).`, b: 3 },
+      { p: `Hraničný člen [u·v]<sub>0</sub><sup>${Us}</sup> = (s v z kroku 1; číslo, môže vyjsť aj 0, napr. 3π/4)`, a: asc(U2), s: `[u·v]<sub>0</sub><sup>${Us}</sup> = ${U2}`,
+        h: `Do u·v = ${k}x·v dosaď x = ${Us}${w === 1 ? "" : ` (vtedy ${wx} = ${thS})`} a odčítaj hodnotu v x = 0. Hodnotu ${tv} ${thS} nájdeš na karte <b>Hodnoty sínusu a kosínusu</b>.`,
+        e: `[u·v${br} = [${k}x·(${vS})${br} = [${sn ? "−" : ""}${c1}x·${tv} ${wx}${br} = ${sn ? "−" : ""}${c1}·${Up}·${tv} ${thS} − 0 = ${sn ? "−" : ""}${c1}·${Up}·${maPar(maC(tvV))} = ${U2} (karta <b>Hodnoty sínusu a kosínusu</b>: ${tv} ${thS} = ${maC(tvV)}; v dolnej hranici x = 0 je člen 0).`, b: 4 },
+      { p: `Druhý člen −∫<sub>0</sub><sup>${Us}</sup> u′·v dx = (číslo, môže vyjsť aj 0)`, a: String(bn), s: `−∫<sub>0</sub><sup>${Us}</sup> u′·v dx = ${maC(bn)}`,
+        h: `u′ = ${k}. Integrál ${k}·v vypočítaj podľa karty ${lin} a hranice dosaď podľa karty <b>Newtonova–Leibnizova formula</b>; pozor na znamienko pred integrálom.`,
+        e: sn ? `−${I} u′·v dx = −${I} ${k}·(${vS}) dx = ${I} ${c1}·cos ${wx} dx = [${j}·sin ${wx}${br} = ${j}·sin ${thS} − ${j}·sin 0 = ${j}·${sT} − ${j}·0 = ${maC(bn)} (karty ${lin}, <b>Newtonova–Leibnizova formula</b> a <b>Hodnoty sínusu a kosínusu</b>).`
+           : `−${I} u′·v dx = −${I} ${k}·(${vS}) dx = −${I} ${c1}·sin ${wx} dx = [${j}·cos ${wx}${br} = ${j}·cos ${thS} − ${j}·cos 0 = ${j}·${maPar(maC(cT))} − ${j}·1 = ${maC(bn)} (karty ${lin}, <b>Newtonova–Leibnizova formula</b> a <b>Hodnoty sínusu a kosínusu</b>).`, b: 4 },
+      { p: `Výsledok ${I} ${k}x·${fn} ${wx} dx = (číslo)`, a: asc(ok), s: `${I} ${k}x·${fn} ${wx} dx = ${ok}`,
+        h: "Karta <b>Per partes v určitom integráli</b>: výsledok je [u·v] − ∫u′·v dx, teda súčet krokov 2 a 3.",
+        e: `Výsledok, karta <b>Per partes v určitom integráli</b>: ${I} ${k}x·${fn} ${wx} dx = [u·v${br} − ${I} u′·v dx = ${U2} ${bn < 0 ? "−" : "+"} ${Math.abs(bn)}${an && bn ? "" : ` = ${ok}`}.`, b: 3 }
+    ];
+    return kalk(false, hint("Per partes: u = kx, v′ = goniometrická funkcia; v hraniciach potrebuješ sin a cos v 0, π/2 a π.", { q: `Vypočítaj ${I} ${k}x·${fn} ${wx} dx.`, steps, e: kroky(...steps.map(t => t.e)) })); }
  ],
  l10: [
   () => { const q = rnd([2, 3, 4, 5]), p = rnd([-2, -1, 1, 2, 3].filter(v => Math.abs(v) < q)), s = rnd([0, 1]), c = rnd([1, 2, 3]), Q = maFr(p, q), C = c === 1 ? "" : c + "·";
